@@ -1,5 +1,5 @@
-import { manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=fb64f578e9';
-import { rigido, Rx } from './_rigido.js?v=fb64f578e9';
+import { herrajes, manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=b4cfff137d';
+import { rigido, Rx } from './_rigido.js?v=b4cfff137d';
 
 const TOPE = 2, BASE = 4.75, L = 520, TAPA = 1.6, R_CANO = 14.5, R_BASE = 150, R_BAND = 175;
 const ZB = TOPE, ZC = ZB + BASE, ZT = ZC + L, ZBAND = ZT + TAPA + 1.5, BORDE = 22, ALTO = ZBAND + BORDE;
@@ -58,6 +58,10 @@ export default {
       usa: ['1 · Base', '2 · Caño', '3 · Tapa', '4 · Bandeja', 'A · Tornillos ×2'],
       elegir: [{ m: ['pz.1'], t: 'La base: la chapa más pesada, con 4 topetinas de goma.' }, { m: ['pz.2'], t: 'El caño, de 52 cm: las dos puntas son iguales.' }, { m: ['pz.3'], t: 'La tapa: tiene dos escotaduras en el borde.' }, { m: ['pz.4'], t: 'La bandeja, con borde y dos asas.' }],
       cuenta: { fijo: '4 piezas · 2 tornillos' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 58 }, piezas: ordenPiezas(), resaltar: ['pz.1'], mueven: [mover('pz.1', 60)] },
+    { id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
+      subs: { a: ['Son 2 tornillos A iguales: uno fija la base y el otro, la tapa.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El destornillador es el de punta en cruz. Buscalo antes de empezar: no viene en la caja.' },
+      usa: ['Destornillador Phillips (no incluido)'], check: [[2, 'A · Tornillos'], [1, 'Phillips']],
+      cuenta: { fijo: '2 tornillos' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 }, piezas: herrajes([{ letra: 'A', n: 2, tipo: 'fresado' }], false, { destornillador: 'PHILLIPS' }), resaltar: ['h'], mueven: [mover('h', 60)] },
     paso(1, 'base', 'La base', ['Con el caño parado, apoyá la base 1 en la punta: el agujero va justo sobre el del caño.'], [manta(700, 620), ...voltear(pieAbajo())], {
       usa: ['1 · Base', '2 · Caño', 'A · Tornillo', 'Destornillador Phillips'], hw: { A: 1 }, titular: 'Las topetinas, hacia arriba', resaltar: ['base', 'A.1'], unir: ['cano'],
       subs: { a: ['Con el caño parado, apoyá la base 1 en la punta: el agujero va justo sobre el del caño.', 'Las 4 topetinas quedan mirando hacia arriba.'], b: ['Poné un tornillo A y ajustalo con el destornillador.'], tip: 'Se arma boca abajo. Que alguien sostenga la base mientras ajustás.' },

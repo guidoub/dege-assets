@@ -44,6 +44,9 @@ const tornillos = () => K.flatMap((k) => [
   cil(`T.${k}.hex`, [...PATAS[k], Z3 + CHAPA + 3], .2, 2.5, 'oscuro', { seg: 6, sinContorno: true, sinAristas: true }),
 ]);
 const nivel1 = () => [...pies(), ...esparragos(1, Z1), chapa('chapa.1', Z1)];
+const patasSolas = () => nivel1().filter((p) => !p.id.startsWith('chapa'));
+const conLargos = () => [...nivel1(), ...largos(), ...esparragos(2, Z2)];
+const conCortos = () => [...nivel2(), ...cortos()];
 const nivel2 = () => [...nivel1(), ...largos(), ...esparragos(2, Z2), chapa('chapa.2', Z2)];
 const recibidor = () => [...nivel2(), ...cortos(), chapa('chapa.3', Z3), ...tornillos()];
 
@@ -77,12 +80,12 @@ const herrajesPiezas = () => [
 const mover = (p, recorrido = 120, dir = [0, 0, 1], demora = 0) => ({ nombre: [].concat(p).join('+'), p, recorrido, dir, demora });
 const paso = (num, id, titulo, a, piezas, extra = {}) => ({
   num, id, grupo: 'Armado', titulo: `${num}. ${titulo}`, titular: titulo,
-  subs: { a, b: [], tip: '' }, usa: [], cuenta: { fijo: `Paso ${num} de 3` },
+  subs: { a, b: [], tip: '' }, usa: [], cuenta: { fijo: `Paso ${num} de 7` },
   vista: { yaw: -20, pitch: 20 }, piezas, mueven: [], resaltar: [], encuadrarTodo: false, ...extra,
 });
 
 export default {
-  id: 'ch11', version: 1, pasosManual: 3,
+  id: 'ch11', version: 1, pasosManual: 7,
   marca: {
     nombre: 'DEGË Muebles', logo: 'assets/logo-dege.png', whatsapp: '5493413349022',
     tienda: 'https://dege.com.ar/productos/recibidor1/', instagram: 'https://instagram.com/dege.muebles',
@@ -96,17 +99,17 @@ export default {
   textos: {
     titulo: 'Armá tu Recibidor CH11 · DEGË Muebles', cabecera: 'Recibidor CH11',
     ladoTitulo: 'Tu recibidor, <em>paso a paso</em>',
-    ladoCuerpo: 'Tres chapas ovaladas de 87 × 25 cm y cuatro patas de caño. Seguí los 3 pasos y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas ovaladas de 87 × 25 cm y cuatro patas de caño. Seguí los 7 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá el recibidor para girarlo', girar: 'Arrastrá para girar el recibidor',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>recibidor</em>, paso a paso',
-    datos: [['layers', '15 piezas', '+ 16 herrajes'], ['steps', '3 pasos', 'llave Allen incluida'], ['box', '87 × 25 × 92', 'cm · largo, fondo y alto']],
+    datos: [['layers', '15 piezas', '+ 16 herrajes'], ['steps', '7 pasos', 'llave Allen incluida'], ['box', '87 × 25 × 92', 'cm · largo, fondo y alto']],
     retomarA: '¿Ya habías empezado?', retomarB: 'Seguí en el paso',
     momKicker: 'Antes de arrancar', momTitulo: 'Tu recibidor,<br><em>piso por piso</em>', momCuerpo: 'Tres chapas y doce caños. Todo se enrosca a mano; la llave Allen viene en la caja.',
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '8 cortos de 9 cm y 4 largos de 71,5 cm'],
-      ['time', 'Sin apuro', '3 pasos y listo'],
+      ['time', 'Sin apuro', 'Seguí los pasos en orden'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',
@@ -143,38 +146,62 @@ export default {
       cuenta: { fijo: '16 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
       piezas: herrajesPiezas(), resaltar: ['llave'], mueven: [mover('llave', 110)],
     },
-    paso(1, 'base', 'Patas y chapa de abajo', [
-      'Enroscá una pata plástica en un extremo de 4 caños de 9 cm.',
-      'En el otro extremo de cada uno, enroscá un espárrago.',
-      'Apoyá una chapa haciendo coincidir cada espárrago con su agujero.',
-    ], [manta(), ...nivel1()], {
-      usa: ['3 · Caños 9 cm ×4', '7 · Patas plásticas ×4', '5 · Espárragos ×4', '2 · Chapa'], hw: { '7': 4, '5': 4 },
-      titular: 'Cada espárrago, en su agujero', resaltar: ['chapa.1', 'esp1'], unir: ['pie'],
-      mueven: [mover('pata', 50, [0, 0, -1], 0), mover('esp1', 80, [0, 0, 1], .4), mover('chapa.1', 160, [0, 0, 1], .9)],
+    paso(1, 'patas', 'Pata y espárrago', [
+      'Enroscá una pata plástica en una punta de 4 caños de 9 cm.',
+      'En la otra punta de cada uno, enroscá un espárrago hasta la mitad.',
+    ], [manta(), ...patasSolas()], {
+      usa: ['3 · Caños 9 cm ×4', '7 · Patas plásticas ×4', '5 · Espárragos ×4'], hw: { '7': 4, '5': 4 },
+      titular: 'Una pata abajo, un espárrago arriba', resaltar: ['pata', 'esp1'], unir: ['pie'],
+      mueven: [mover('pata', 50, [0, 0, -1], 0), mover('esp1', 80, [0, 0, 1], .4)],
       vista: { yaw: -20, pitch: 28 },
     }),
-    paso(2, 'largos', 'Caños largos y estante', [
-      'Enroscá un espárrago en una punta de cada caño de 71,5 cm.',
-      'Enroscá esos caños sobre los espárragos de la chapa de abajo.',
-      'Apoyá la segunda chapa haciendo coincidir los agujeros.',
-    ], [manta(), ...nivel2()], {
-      usa: ['4 · Caños 71,5 cm ×4', '5 · Espárragos ×4', '2 · Chapa'], hw: { '5': 4 }, titular: 'A mano, hasta el tope',
-      resaltar: ['largo', 'esp2', 'chapa.2'], unir: ['chapa.1'],
-      mueven: [mover('largo', 200, [0, 0, 1], 0), mover('esp2', 70, [0, 0, 1], .6), mover('chapa.2', 160, [0, 0, 1], 1)],
+    paso(2, 'chapa-abajo', 'La chapa de abajo', [
+      'Apoyá una chapa haciendo coincidir cada espárrago con su agujero.',
+    ], [manta(), ...nivel1()], {
+      usa: ['2 · Chapa'], titular: 'Cada espárrago, en su agujero', resaltar: ['chapa.1'], unir: ['pie', 'esp1'],
+      subs: { a: ['Apoyá una chapa haciendo coincidir cada espárrago con su agujero.'], b: [], tip: 'Las tres chapas son iguales: cualquiera va en cualquier lugar.' },
+      mueven: [mover('chapa.1', 160, [0, 0, 1], 0)], vista: { yaw: -20, pitch: 28 },
     }),
-    paso(3, 'tapa', 'Caños cortos y tapa', [
+    paso(3, 'largos', 'Los caños largos', [
+      'Enroscá un espárrago en una punta de cada caño de 71,5 cm, hasta la mitad.',
+      'Enroscá los 4 caños sobre los espárragos de la chapa, a mano.',
+    ], [manta(), ...conLargos()], {
+      usa: ['4 · Caños 71,5 cm ×4', '5 · Espárragos ×4'], hw: { '5': 4 }, titular: 'A mano, hasta el tope',
+      resaltar: ['largo', 'esp2'], unir: ['chapa.1'],
+      subs: { a: ['Enroscá un espárrago en una punta de cada caño de 71,5 cm, hasta la mitad.', 'Enroscá los 4 caños sobre los espárragos de la chapa, a mano.'], b: [], tip: 'La chapa queda apretada entre el caño corto y el largo.' },
+      mueven: [mover('largo', 200, [0, 0, 1], 0), mover('esp2', 70, [0, 0, 1], .6)],
+    }),
+    paso(4, 'estante', 'El estante', [
+      'Apoyá la segunda chapa sobre los caños largos: cada espárrago pasa por su agujero.',
+    ], [manta(), ...nivel2()], {
+      usa: ['2 · Chapa'], titular: 'Cada espárrago, en su agujero', resaltar: ['chapa.2'], unir: ['largo', 'esp2'],
+      mueven: [mover('chapa.2', 160, [0, 0, 1], 0)],
+    }),
+    paso(5, 'cortos', 'Los caños cortos', [
       'Enroscá los 4 caños de 9 cm que quedan sobre los espárragos del estante.',
+    ], [manta(), ...conCortos()], {
+      usa: ['3 · Caños 9 cm ×4'], titular: 'A mano, hasta el tope', resaltar: ['corto'], unir: ['chapa.2', 'esp2'],
+      mueven: [mover('corto', 120, [0, 0, 1], 0)],
+    }),
+    paso(6, 'tapa', 'La tapa y los tornillos', [
       'Apoyá la tercera chapa arriba, con cada agujero sobre su caño.',
     ], [manta(), ...recibidor()], {
-      usa: ['3 · Caños 9 cm ×4', '2 · Chapa', '1 · Tornillos Allen ×4', '6 · Llave Allen'], hw: { '1': 4 },
-      titular: 'La tapa, 9 cm arriba del estante', resaltar: ['corto', 'chapa.3', 'T'], unir: ['chapa.2'],
-      subs: { a: ['Enroscá los 4 caños de 9 cm que quedan sobre los espárragos del estante.', 'Apoyá la tercera chapa arriba, con cada agujero sobre su caño.'], b: ['Poné un tornillo Allen en cada agujero.', 'Ajustalos con la llave hasta que queden firmes.'], tip: 'Ajustá en cruz: un tornillo y después el de la punta opuesta. Así la tapa asienta pareja.' },
-      mueven: [mover('corto', 120, [0, 0, 1], 0), mover('chapa.3', 160, [0, 0, 1], .5), mover('T', 80, [0, 0, 1], 1)],
+      usa: ['2 · Chapa', '1 · Tornillos Allen ×4', '6 · Llave Allen'], hw: { '1': 4 },
+      titular: 'La tapa, 9 cm arriba del estante', resaltar: ['chapa.3', 'T'], unir: ['corto'],
+      subs: { a: ['Apoyá la tercera chapa arriba, con cada agujero sobre su caño.'], b: ['Poné un tornillo Allen en cada agujero.', 'Ajustalos con la llave hasta que queden firmes.'], tip: 'Ajustá en cruz: un tornillo y después el de la punta opuesta. Así la tapa asienta pareja.' },
+      mueven: [mover('chapa.3', 160, [0, 0, 1], 0), mover('T', 80, [0, 0, 1], 1)],
       fases: {
-        pieza: ['corto.izq', 'corto.centroA', 'corto.centroT', 'corto.der', 'chapa.3'], hw: K.flatMap((k) => [`T.${k}.cana`, `T.${k}.cabeza`, `T.${k}.hex`]), retener: ['T'], ocultarEnA: K.flatMap((k) => [`T.${k}.cana`, `T.${k}.cabeza`, `T.${k}.hex`]),
+        pieza: ['chapa.3'], hw: K.flatMap((k) => [`T.${k}.cana`, `T.${k}.cabeza`, `T.${k}.hex`]), retener: ['T'], ocultarEnA: K.flatMap((k) => [`T.${k}.cana`, `T.${k}.cabeza`, `T.${k}.hex`]),
         ref: 'T.izq', vistaB: { yaw: -40, pitch: 55 }, titularB: 'Un tornillo en cada caño',
         herramienta: { tipo: 'allen', pos: [...PATAS.izq, Z3 + CHAPA + 3] },
       },
+    }),
+    paso(7, 'revisar', 'Revisá que esté firme', [
+      'Repasá los cuatro tornillos con la llave.',
+      'Revisá que apoye bien en sus cuatro patas y que no se mueva.',
+    ], [manta(), ...recibidor()], {
+      usa: ['6 · Llave Allen'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['T'],
+      subs: { a: ['Repasá los cuatro tornillos con la llave.', 'Revisá que apoye bien en sus cuatro patas y que no se mueva.'], b: [], tip: 'Si queda un poco torcido, aflojá, enderezá los caños y volvé a ajustar.' },
     }),
     { id: 'fin', grupo: 'Listo', vista: { yaw: -24, pitch: 12 }, piezas: recibidor(), mueven: [] },
   ],

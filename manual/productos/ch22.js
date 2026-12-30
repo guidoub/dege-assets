@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=fb64f578e9';
-import { mesa3 } from './_tres_patas.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=b4cfff137d';
+import { mesa3 } from './_tres_patas.js?v=b4cfff137d';
 
 const TAPA = gota(880, 570);
 const M = mesa3({ pre: 'g', contorno: TAPA, patas: { 1: [300, 165], 2: [-350, 0], 3: [170, -195] }, alto: 340 });
@@ -52,7 +52,7 @@ export default {
       subs: { a: ['Son 4 tornillos A, 3 tornillos B, 3 regatones C y la llave Allen D.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'Los tornillos A, chiquitos y con cruz, van con un destornillador Phillips: no viene en la caja.' },
       usa: ['D · Llave Allen incluida', 'Destornillador Phillips (no incluido)'], check: [[4, 'A · Tornillos'], [3, 'B · Tornillos Allen'], [3, 'C · Regatones'], [1, 'D · Llave Allen']],
       cuenta: { fijo: '10 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'A', n: 4, tipo: 'tornillo' }, { letra: 'B', n: 3, tipo: 'allen' }, { letra: 'C', n: 3, tipo: 'regaton' }]), resaltar: ['llave'], mueven: [mover('llave', 90)],
+      piezas: herrajes([{ letra: 'A', n: 4, tipo: 'tornillo' }, { letra: 'B', n: 3, tipo: 'allen' }, { letra: 'C', n: 3, tipo: 'regaton' }], true, { rotuloLlave: 'D · LLAVE' }), resaltar: ['llave'], mueven: [mover('llave', 90)],
     },
     paso(1, 'regatones', 'Un regatón en cada caño', ['Enroscá un regatón C en una punta de los caños 1, 2 y 3.'], [manta(), ...M.patas()], {
       usa: ['1, 2 y 3 · Caños', 'C · Regatones ×3'], hw: { C: 3 }, titular: 'En la punta más cerca de los agujeros', resaltar: ['g.reg'], unir: ['g.cano'],
@@ -67,7 +67,7 @@ export default {
       vista: { yaw: 40, pitch: 22 },
     }),
     paso(3, 'trav-1', 'El otro travesaño al caño 1', ['Uní el otro travesaño 4 al caño 1.'], [manta(), M.reg(2), M.pata(2), M.travesano(3), ...M.tornA(3, 'centro'), M.reg(1), M.pata(1), M.travesano(1), ...M.tornA(1, 'lejos')], {
-      usa: ['1 · Caño', '4 · Travesaño', 'A · Tornillo'], hw: { A: 1 }, titular: 'El agujero de 11 cm', resaltar: ['g.trav.1', 'g.A.1.lejos'], unir: ['g.cano.1'],
+      usa: ['1 · Caño', '4 · Travesaño', 'A · Tornillo', 'Destornillador Phillips'], hw: { A: 1 }, titular: 'El agujero de 11 cm', resaltar: ['g.trav.1', 'g.A.1.lejos'], unir: ['g.cano.1'],
       subs: { a: ['Uní el otro travesaño 4 al caño 1.'], b: ['Fijalo con un tornillo A.'], tip: 'Todavía son dos partes sueltas: en el paso 4 se juntan.' },
       mueven: [mover(['g.reg.1', 'g.cano.1', 'g.trav.1', 'g.A.1.lejos'], 160, [1, 0, 0], 0)],
       fases: { pieza: ['g.trav.1'], hw: M.idsA(1, 'lejos'), retener: ['g.A.1.lejos'], ocultarEnA: M.idsA(1, 'lejos'), ref: 'g.A.1.lejos', vistaB: { yaw: -50, pitch: 14 }, titularB: 'Un tornillo A', herramienta: herramientaA(1, 'lejos') },
@@ -78,7 +78,7 @@ export default {
       'Y la punta libre del otro travesaño, al caño 3.',
     ], [manta(), ...M.estructura()], {
       subs: { a: ['Uní la punta libre del travesaño del caño 1 al agujero de abajo del caño 2.', 'Y la punta libre del otro travesaño, al caño 3.'], b: ['Fijá cada unión con un tornillo A y el destornillador.'], tip: '' },
-      usa: ['3 · Caño', 'A · Tornillos ×2'], hw: { A: 2 }, titular: 'Dos tornillos A más', resaltar: ['g.cano.3', 'g.reg.3', 'g.A.1.centro', 'g.A.3.lejos'], unir: ['g.trav.1', 'g.trav.3'],
+      usa: ['3 · Caño', 'A · Tornillos ×2', 'Destornillador Phillips'], hw: { A: 2 }, titular: 'Dos tornillos A más', resaltar: ['g.cano.3', 'g.reg.3', 'g.A.1.centro', 'g.A.3.lejos'], unir: ['g.trav.1', 'g.trav.3'],
       mueven: [mover(['g.cano.3', 'g.reg.3'], 160, [...M.dir(3), 0], 0)],
       fases: { pieza: ['g.cano.3', 'g.reg.3'], hw: IDS_A([[1, 'centro'], [3, 'lejos']]), retener: [], ocultarEnA: IDS_A([[1, 'centro'], [3, 'lejos']]), ref: 'g.A.3.lejos', vistaB: { yaw: -100, pitch: 14 }, titularB: 'Un tornillo en cada punta', herramienta: herramientaA(3, 'lejos') },
       vista: { yaw: -24, pitch: 24 },

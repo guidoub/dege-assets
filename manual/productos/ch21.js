@@ -172,7 +172,8 @@ export default {
     ], torre(1), {
       usa: ['4 · Base', '3 · Caño grande', 'B · Tornillo', 'Destornillador Phillips'], hw: { B: 1 }, titular: 'El tornillo, desde abajo',
       resaltar: ['cano.0', '06'], unir: ['base'],
-      subs: { a: ['Apoyá un caño grande 3 sobre el agujero del centro de la base 4.', 'Desde abajo de la base, fijalo con el tornillo B y el destornillador.'], b: [], tip: 'Inclinala con cuidado o apoyá la base en el borde de la mesa para llegar al tornillo.' },
+      fases: { pieza: ['cano.0'], hw: ['06'], retener: ['06'], ocultarEnA: ['06'], ref: '06', vistaB: { yaw: -28, pitch: -38 }, titularB: 'Con el destornillador', herramienta: { tipo: 'phillips', pos: [0, 0, -.7], eje: [0, 0, -1] } },
+      subs: { a: ['Apoyá un caño grande 3 sobre el agujero del centro de la base 4.'], b: ['Desde abajo de la base, fijalo con el tornillo B y el destornillador.'], tip: 'Inclinala con cuidado o apoyá la base en el borde de la mesa para llegar al tornillo.' },
       mueven: [mover('cano.0', 160, [0, 0, 1], 0), mover('06', 60, [0, 0, -1], .6)],
       vista: { yaw: -28, pitch: -26 },
     }),

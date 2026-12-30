@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=fb64f578e9';
-import { mesa3 } from './_tres_patas.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=b4cfff137d';
+import { mesa3 } from './_tres_patas.js?v=b4cfff137d';
 
 const GOTA = gota(880, 570).map(([x, y]) => [-x, y]), CIRC = circulo(245);
 const ANG = (a) => [205 * Math.cos(a * Math.PI / 180), 205 * Math.sin(a * Math.PI / 180)];
@@ -63,7 +63,7 @@ export default {
       subs: { a: ['Son 8 tornillos A, 6 tornillos B, 6 regatones C y la llave Allen D.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'Los tornillos A, chiquitos y con cruz, van con un destornillador Phillips: no viene en la caja.' },
       usa: ['D · Llave Allen incluida', 'Destornillador Phillips (no incluido)'], check: [[8, 'A · Tornillos'], [6, 'B · Tornillos Allen'], [6, 'C · Regatones'], [1, 'D · Llave Allen']],
       cuenta: { fijo: '20 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'A', n: 8, tipo: 'tornillo' }, { letra: 'B', n: 6, tipo: 'allen' }, { letra: 'C', n: 6, tipo: 'regaton' }]), resaltar: ['llave'], mueven: [mover('llave', 90)],
+      piezas: herrajes([{ letra: 'A', n: 8, tipo: 'tornillo' }, { letra: 'B', n: 6, tipo: 'allen' }, { letra: 'C', n: 6, tipo: 'regaton' }], true, { rotuloLlave: 'D · LLAVE' }), resaltar: ['llave'], mueven: [mover('llave', 90)],
     },
     paso(1, 'regatones', 'Un regatón en cada caño', ['Enroscá un regatón C en una punta de los 6 caños.'], [manta(1300, 900), ...G.patas(), ...C.patas()], {
       usa: ['Caños ×6', 'C · Regatones ×6'], hw: { C: 6 }, titular: 'En la punta más cerca de los agujeros', resaltar: ['g.reg', 'c.reg'], unir: ['g.cano', 'c.cano'],
@@ -77,13 +77,13 @@ export default {
     }),
     paso(3, 'gota-1', 'Gota: el otro travesaño al caño 1', ['Uní el otro travesaño 4 al caño 1.'], [manta(1300, 900), G.reg(2), G.pata(2), G.travesano(3), ...G.tornA(3, 'centro'), G.reg(1), G.pata(1), G.travesano(1), ...G.tornA(1, 'lejos'), ...C.patas()], {
       subs: { a: ['Uní el otro travesaño 4 al caño 1.'], b: ['Fijalo con un tornillo A.'], tip: 'Todavía son dos partes sueltas: en el paso 4 se juntan.' },
-      usa: ['1 · Caño bajo', '4 · Travesaño', 'A · Tornillo'], hw: { A: 1 }, titular: 'El agujero de 11 cm', resaltar: ['g.trav.1', 'g.A.1.lejos'], unir: ['g.cano.1'],
+      usa: ['1 · Caño bajo', '4 · Travesaño', 'A · Tornillo', 'Destornillador Phillips'], hw: { A: 1 }, titular: 'El agujero de 11 cm', resaltar: ['g.trav.1', 'g.A.1.lejos'], unir: ['g.cano.1'],
       mueven: [mover(['g.reg.1', 'g.cano.1', 'g.trav.1', 'g.A.1.lejos'], 160, [1, 0, 0], 0)],
       fases: { pieza: ['g.trav.1'], hw: G.idsA(1, 'lejos'), retener: [], ocultarEnA: G.idsA(1, 'lejos'), ref: 'g.A.1.lejos', vistaB: { yaw: -50, pitch: 14 }, titularB: 'Un tornillo A', herramienta: herrA(G, 1, 'lejos') },
     }),
     paso(4, 'gota-3', 'Gota: uní todo con el caño 3', ['Uní las puntas libres de los travesaños: una al caño 2 y la otra al caño 3.'], [manta(1300, 900), ...G.estructura(), ...C.patas()], {
       subs: { a: ['Uní las puntas libres de los travesaños: una al caño 2 y la otra al caño 3.'], b: ['Fijá cada unión con un tornillo A y el destornillador.'], tip: '' },
-      usa: ['3 · Caño bajo', 'A · Tornillos ×2'], hw: { A: 2 }, titular: 'Dos tornillos A más', resaltar: ['g.cano.3', 'g.reg.3', 'g.A.1.centro', 'g.A.3.lejos'], unir: ['g.trav'],
+      usa: ['3 · Caño bajo', 'A · Tornillos ×2', 'Destornillador Phillips'], hw: { A: 2 }, titular: 'Dos tornillos A más', resaltar: ['g.cano.3', 'g.reg.3', 'g.A.1.centro', 'g.A.3.lejos'], unir: ['g.trav'],
       mueven: [mover(['g.cano.3', 'g.reg.3'], 160, [...G.dir(3), 0], 0)],
       fases: { pieza: ['g.cano.3', 'g.reg.3'], hw: ids(G, [[1, 'centro'], [3, 'lejos']]), retener: [], ocultarEnA: ids(G, [[1, 'centro'], [3, 'lejos']]), ref: 'g.A.3.lejos', vistaB: { yaw: -100, pitch: 14 }, titularB: 'Un tornillo en cada punta', herramienta: herrA(G, 3, 'lejos') },
     }),
@@ -93,13 +93,13 @@ export default {
       mueven: [mover('g.chapa', 150, [0, 0, 1], 0), mover('g.B', 70, [0, 0, 1], .6)], fases: fasesChapa(G, 'g', 340),
     }),
     paso(6, 'redonda-trav', 'Redonda: los travesaños', ['Igual que en la gota: un travesaño al caño 2, el otro al caño 1, y uní todo con el caño 3.'], [manta(1300, 900), ...G.completa(), ...C.estructura()], {
-      usa: ['1, 2, 3 · Caños altos', '4 · Travesaños ×2', 'A · Tornillos ×4'], hw: { A: 4 }, titular: 'Igual que en la gota', resaltar: ['c.trav', 'c.A'], unir: ['c.cano'],
+      usa: ['1, 2, 3 · Caños altos', '4 · Travesaños ×2', 'A · Tornillos ×4', 'Destornillador Phillips'], hw: { A: 4 }, titular: 'Igual que en la gota', resaltar: ['c.trav', 'c.A'], unir: ['c.cano'],
       subs: { a: ['Igual que en la gota: un travesaño al caño 2, el otro al caño 1, y uní todo con el caño 3.'], b: ['Cuatro tornillos A en total.'], tip: 'Los pasos 2 a 4 son los mismos que en la mesa gota.' },
       mueven: [mover('c.trav', 120, [0, 0, 1], 0)],
       fases: { pieza: ['c.trav'], hw: ids(C, [[1, 'lejos'], [1, 'centro'], [3, 'lejos'], [3, 'centro']]), retener: [], ocultarEnA: ids(C, [[1, 'lejos'], [1, 'centro'], [3, 'lejos'], [3, 'centro']]), ref: 'c.A.3.lejos', vistaB: { yaw: -60, pitch: 14 }, titularB: 'Un tornillo A en cada punta', herramienta: herrA(C, 3, 'lejos') },
     }),
     paso(7, 'redonda-chapa', 'Redonda: la chapa', ['Apoyá la chapa redonda alineando sus agujeros con los de los caños.'], [manta(1300, 900), ...set()], {
-      usa: ['5 · Chapa redonda', 'B · Tornillos Allen ×3'], hw: { B: 3 }, titular: 'Un tornillo B en cada caño', resaltar: ['c.chapa', 'c.B'], unir: ['c.cano'],
+      usa: ['5 · Chapa redonda', 'B · Tornillos Allen ×3', 'D · Llave Allen'], hw: { B: 3 }, titular: 'Un tornillo B en cada caño', resaltar: ['c.chapa', 'c.B'], unir: ['c.cano'],
       subs: { a: ['Apoyá la chapa redonda alineando sus agujeros con los de los caños.'], b: B_TXT, tip: '' },
       mueven: [mover('c.chapa', 150, [0, 0, 1], 0), mover('c.B', 70, [0, 0, 1], .6)], fases: fasesChapa(C, 'c', 440),
     }),

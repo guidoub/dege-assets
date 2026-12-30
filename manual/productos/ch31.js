@@ -174,11 +174,14 @@ const pasoRuedas = (num, id, lista, freno) => {
     return [...pata(`pata.${k}`, x, sy), ...rueda(`${cod}.${k}`, x, sy * Y_PIE, freno, Z_PIE - 4, sy), ...tornillosRueda(`r.${k}`, x, sy * Y_PIE)];
   })];
   return paso(num, id, freno ? 'Ruedas con freno' : 'Ruedas sin freno', lista, piezas, {
-    usa: ['1 · Patas ×2', `${freno ? 'F' : 'G'} · Ruedas ${freno ? 'con' : 'sin'} freno ×2`, 'A · Tornillos ×4', 'B · Tuercas ×4'],
+    usa: ['1 · Patas ×2', `${freno ? 'F' : 'G'} · Ruedas ${freno ? 'con' : 'sin'} freno ×2`, 'A · Tornillos ×4', 'B · Tuercas ×4', 'Destornillador'],
     hw: { [freno ? 'F' : 'G']: 2, A: 4, B: 4 }, titular: freno ? 'Las del freno van adelante' : 'Las sin freno van atrás',
     cuenta: { fijo: '2 ruedas · 4 tornillos' }, resaltar: [cod, '07', '08'], unir: ['pata'],
     mueven: [mover(cod, 110, [0, 0, -1], 0), mover('07', 70, [0, 0, 1], .6), mover('08', 60, [0, 0, -1], .9)],
-    zoom: .7, vista: { yaw: freno ? -38 : 142, pitch: 14 },
+    subs: { a: lista.slice(0, 1), b: lista.slice(1), tip: 'El tornillo entra desde arriba y la tuerca va abajo, del lado de la rueda.' },
+    fases: { pieza: [cod], hw: ['07', '08'], retener: ['07', '08'], ocultarEnA: ['07', '08'], ref: `07.r.der.${f}.${freno ? 0 : 1}`, vistaB: { yaw: freno ? -38 : 142, pitch: 32 }, titularB: 'Dos tornillos por rueda',
+      herramienta: { tipo: 'phillips', pos: [freno ? -184 : -156, freno ? 214 : -214, 107], eje: [0, 0, 1] } },
+    vista: { yaw: freno ? -38 : 142, pitch: 14 },
   });
 };
 
@@ -257,7 +260,7 @@ export default {
       'Enfrentá dos patas, espalda con espalda, para que coincidan sus agujeros.',
       'Apoyá el larguero adelante, haciendo coincidir su agujero con el de las patas.',
     ], [manta(), ...patasConRueda([LADOS[0]]), ...larguero(0), ...perno('der', -1, 0)], {
-      usa: ['1 · Patas ×2', '2 · Larguero', 'C · Tornillo Allen', 'D · Tuerca'], hw: { C: 1, D: 1 },
+      usa: ['1 · Patas ×2', '2 · Larguero', 'C · Tornillo Allen', 'D · Tuerca', 'E · Llave Allen'], hw: { C: 1, D: 1 },
       titular: 'El larguero va adelante', resaltar: ['larguero.0', '05.der.0', '06.der.0'], unir: ['pata.der'],
       subs: { a: ['Enfrentá dos patas, espalda con espalda, para que coincidan sus agujeros.', 'La del freno va adelante y la sin freno, atrás.', 'Apoyá el larguero adelante, con su agujero sobre el de las patas.'], b: ['Pasá el tornillo C desde atrás y poné la tuerca D adelante.', 'Ajustalo con la llave Allen.'], tip: 'Adelante es el lado de la tele: ahí van el larguero y las ruedas con freno.' },
       mueven: [mover('larguero.0', 260, [1, 0, 0], 0), mover('05.der.0', 90, [0, -1, 0], 0), mover('06.der.0', 60, [0, 1, 0], .3)],
@@ -272,7 +275,7 @@ export default {
       'Repetí con las 2 patas que quedan, del otro lado del larguero.',
       'Tornillo C desde atrás, tuerca D adelante y ajustá con la llave Allen.',
     ], [manta(), ...patasConRueda(LADOS), ...larguero(0), ...perno('der', -1, 0), ...perno('izq', 1, 0)], {
-      usa: ['1 · Patas ×2', 'C · Tornillo Allen', 'D · Tuerca'], hw: { C: 1, D: 1 },
+      usa: ['1 · Patas ×2', 'C · Tornillo Allen', 'D · Tuerca', 'E · Llave Allen'], hw: { C: 1, D: 1 },
       subs: { a: ['Repetí con las 2 patas que quedan, del otro lado del larguero.', 'Tornillo C desde atrás, tuerca D adelante y ajustá con la llave Allen.'], b: [], tip: 'Verificá que las dos ruedas con freno queden del mismo lado: las dos adelante.' },
       titular: 'Igual que el primero', resaltar: ['pata.izq', '10.izq', '11.izq', '07.r.izq', '08.r.izq', '05.izq.0', '06.izq.0'], unir: ['larguero.0'],
       mueven: [mover(['pata.izq', '10.izq', '11.izq', '07.r.izq', '08.r.izq'], 220, [1, 0, 0], 0), mover('05.izq.0', 90, [0, -1, 0], .6), mover('06.izq.0', 60, [0, 1, 0], .9)],
@@ -282,7 +285,7 @@ export default {
       'Igual que en los pasos 3 y 4, poné el segundo larguero adelante de los postes.',
       'Un tornillo C y una tuerca D de cada lado, y ajustá con la llave Allen.',
     ], [manta(), ...estructura()], {
-      usa: ['2 · Larguero', 'C · Tornillos Allen ×2', 'D · Tuercas ×2'], hw: { C: 2, D: 2 },
+      usa: ['2 · Larguero', 'C · Tornillos Allen ×2', 'D · Tuercas ×2', 'E · Llave Allen'], hw: { C: 2, D: 2 },
       titular: '26 cm debajo del primero', resaltar: ['larguero.1', '05.der.1', '05.izq.1', '06.der.1', '06.izq.1'], unir: ['pata'],
       mueven: [mover('larguero.1', 220, [0, 1, 0], 0), mover(['05.der.1', '05.izq.1'], 90, [0, -1, 0], .6), mover(['06.der.1', '06.izq.1'], 60, [0, 1, 0], .9)],
       vista: { yaw: -26, pitch: 16 },
@@ -292,7 +295,9 @@ export default {
       'Va justo arriba de donde las patas se abren.',
     ], [manta(), ...conJunta()], {
       usa: ['A · Tornillos ×2', 'B · Tuercas ×2', 'Destornillador'], hw: { A: 2, B: 2 },
-      titular: 'Donde se abren las patas', resaltar: ['07.j', '08.j'], unir: ['pata'], zoom: .85,
+      titular: 'Donde se abren las patas', resaltar: ['07.j', '08.j'], unir: ['pata'], 
+      subs: { a: ['En el agujero de abajo de cada poste va un tornillo A con su tuerca B.', 'Es el que está justo arriba de donde las patas se abren.'], b: ['Pasá el tornillo desde atrás, poné la tuerca adelante y ajustalo con el destornillador.'], tip: '' },
+      fases: { pieza: ['pata'], hw: ['07.j', '08.j'], retener: ['07.j', '08.j'], ocultarEnA: ['07.j', '08.j'], ref: '07.j.izq', vistaB: { yaw: 150, pitch: 18 }, titularB: 'Uno en cada poste', herramienta: { tipo: 'phillips', pos: [410, -23, 475], eje: [0, -1, 0] } },
       mueven: [mover('07.j', 80, [0, -1, 0], 0), mover('08.j', 60, [0, 1, 0], .4)],
       vista: { yaw: -58, pitch: 14 },
     }),
@@ -301,7 +306,9 @@ export default {
       'Hacé coincidir los agujeros y fijalo con 4 tornillos A y 4 tuercas B.',
     ], [manta(), ...rack()], {
       usa: ['3 · Estante', 'A · Tornillos ×4', 'B · Tuercas ×4', 'Destornillador'], hw: { A: 4, B: 4 },
-      titular: 'Dos tornillos por lado', resaltar: ['estante', '07.e', '08.e'], unir: ['pata'], zoom: .6,
+      titular: 'Dos tornillos por lado', resaltar: ['estante', '07.e', '08.e'], unir: ['pata'], 
+      subs: { a: ['Ubicá el estante entre las patas, con sus alas contra las patas.', 'Hacé coincidir los agujeros.'], b: ['Fijalo con 4 tornillos A y 4 tuercas B, y ajustalos con el destornillador.'], tip: 'Poné los cuatro tornillos flojos y recién después ajustalos.' },
+      fases: { pieza: ['estante'], hw: ['07.e', '08.e'], retener: ['07.e', '08.e'], ocultarEnA: ['07.e', '08.e'], ref: '07.e.der.f', vistaB: { yaw: 38, pitch: -16 }, titularB: 'Dos tornillos por lado', herramienta: { tipo: 'phillips', pos: [-382, 81.4, 330], eje: [1, 0, 0] } },
       mueven: [mover('estante', 160, [0, 0, 1], 0), mover('07.e', 60, [0, 0, 1], .7), mover('08.e', 50, [0, 0, 1], .9)],
       vista: { yaw: -32, pitch: 30 },
     }),
@@ -310,7 +317,7 @@ export default {
       'Los ganchos van para arriba, mirando hacia afuera de la tele.',
       'Según qué agujeros uses, la tele queda más alta o más baja: es la altura 1.',
     ], [...tele(), ...soportes(), ...tornillosTV()], {
-      usa: ['4 · Soportes TV ×2', '4 tornillos de la tele (no incluidos)'],
+      usa: ['4 · Soportes TV ×2', '4 tornillos de la tele (no incluidos)', 'Destornillador'],
       titular: 'Los tornillos de la tele no vienen', cuenta: { fijo: 'Recomendados: M6 × 12 o 14 mm' }, alerta: true,
       resaltar: ['04', 'tvt'], unir: ['tv'],
       subs: { a: ['Con la tele apoyada sobre algo blando, atornillá los 2 soportes 4 en su parte de atrás.', 'Los ganchos van arriba y hacia afuera de la tele.', 'Según qué agujeros uses, la tele queda más alta o más baja: es la altura 1.'], b: [], tip: 'Los tornillos dependen de cada tele y no vienen incluidos. Fábrica recomienda M6 × 12 o 14 mm: confirmalo en el manual de tu tele.' },

@@ -1,3 +1,6 @@
+import { herrajes } from './_estimado.js?v=b4cfff137d';
+import { rigido, Ry } from './_rigido.js?v=b4cfff137d';
+const NA = 8;
 const H = 640, MIN = 570, MAX = 700, Z_C = 440;
 const LADOS = [['izq', -1], ['der', 1]];
 const APOYOS = [[-118, -118], [118, -118], [-118, 118], [118, 118]];
@@ -63,14 +66,26 @@ const superior = (h = H) => [...tapa(h), ...corredera(h), ...fijacionTapa(h)];
 const mesa = (h = H, conFelpas = false) => [...superior(h), ...guia(), ...mariposa(), ...base(conFelpas), ...tornillosBase(), ...(conFelpas ? felpas() : [])];
 const bocaAbajo = ps => ps.map(p => ({ ...p, pos: [-p.pos[0], p.pos[1], H - p.pos[2]], rotacion: [0, 180, 0] }));
 const manta = { id: 'manta', tipo: 'manta', pos: [0, -70, 0], w: 620, d: 520, mat: 'carton' };
+const rotulo = (id, txt, x, y, alto = 38) => ({ id: 'rotulo.' + id, tipo: 'texto', txt, pos: [x, y, .3], alto });
+const grupo = (n, ps, v = [0, 0, 0]) => ps.map(p => ({ ...p, id: `pz.${n}.${p.id}`, pos: p.pos.map((c, i) => c + v[i]) }));
+const ordenPiezas = () => [
+  { ...manta, w: 1160, d: 780, pos: [0, -20, 0] },
+  ...grupo(1, bocaAbajo(tapa()), [280, -70, 0]), rotulo(1, '1 · TAPA', 280, 15),
+  ...grupo(4, base(), [-310, -200, 0]), rotulo(4, '4 · BASE', -310, 0),
+  ...grupo(3, rigido(guia(), Ry(90), [280 - 238, 170, 21])), rotulo(3, '3 · GUÍA', 280, 250),
+  ...grupo(2, rigido(corredera(), Ry(90), [-310 - 487, 170, 27])), rotulo(2, '2 · CORREDERA', -310, 250),
+];
+const herrajesPiezas = () => herrajes([{ letra: 'A', n: 2, tipo: 'tornillo' }, { letra: 'B', n: 2, tipo: 'tuerca' },
+  { letra: 'C', piezas: (x, y) => [poligono('h.C.perilla', [x, y, 0], trebol(), 5, 'negro'), cilindro('h.C.centro', [x, y, 5], [0, 0, 1], 10, 8, 'negro'), cilindro('h.C.esparrago', [x, y, 15], [0, 0, 1], 18, 3)] },
+  { letra: 'D', n: 2, tipo: 'fresado' }], false, { fija: 'E', destornillador: 'PHILLIPS' });
 const paso = (n, id, titulo, a, piezas, extra = {}) => ({
-  id, grupo: 'Armado', titulo: `${n}. ${titulo}`, titular: titulo,
-  subs: { a, b: [], tip: '' }, usa: [], cuenta: { fijo: `Paso ${n} de 8` },
+  num: n, id, grupo: 'Armado', titulo: `${n}. ${titulo}`, titular: titulo,
+  subs: { a, b: [], tip: '' }, usa: [], cuenta: { fijo: `Paso ${n} de ${NA}` },
   vista: { yaw: -38, pitch: 28 }, piezas, mueven: [], resaltar: [], encuadrarTodo: true, ...extra,
 });
 
 export default {
-  id: 'ch38', version: 1,
+  id: 'ch38', version: 2, pasosManual: NA,
   marca: { nombre: 'DEGË Muebles', logo: 'assets/logo-dege.png', whatsapp: '5493413349022', tienda: 'https://dege.com.ar/', instagram: 'https://instagram.com/dege.muebles', confeti: ['#B0552F', '#ffffff', '#e9e4d6'] },
   materiales: { metal: { color: '#B0552F' }, zinc: { color: '#c9ced3' }, negro: { color: '#242424' }, oscuro: { color: '#292725' }, fieltro: { color: '#383635' }, carton: { color: '#e8d3b2' } },
   inventario: [{ id: 'A', n: 2, label: 'A · Tornillos Phillips' }, { id: 'B', n: 2, label: 'B · Tuercas' }, { id: 'C', n: 1, label: 'C · Mariposa' }, { id: 'D', n: 2, label: 'D · Tornillos fresados Phillips' }],
@@ -78,10 +93,10 @@ export default {
   herramientas: [{ id: 'E', n: 1, label: 'Llave hexagonal', incluida: true }, { id: 'phillips', n: 1, label: 'Destornillador Phillips', incluida: false }],
   textos: {
     titulo: 'Armá tu Mesa de arrime regulable · DEGË Muebles', cabecera: 'Mesa regulable',
-    ladoTitulo: 'Tu mesa regulable, <em>paso a paso</em>', ladoCuerpo: 'Armá tu mesa de arrime regulable con los pasos de fábrica. Girá el modelo para ver cada unión y aprendé a ajustar la altura.', ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
+    ladoTitulo: 'Tu mesa regulable, <em>paso a paso</em>', ladoCuerpo: 'Armá tu mesa de arrime regulable siguiendo los 8 pasos. Girá el modelo para ver cada unión y aprendé a ajustar la altura.', ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesa para girarla', girar: 'Arrastrá para girar la mesa',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesa regulable</em>',
-    datos: [['layers', '4 piezas', '7 herrajes · llave incluida'], ['check', '6 pasos', '+ felpitas y regulación'], ['space', '49 × 30 cm', 'altura de 57 a 70 cm']],
+    datos: [['layers', '4 piezas', '7 herrajes · llave incluida'], ['check', '8 pasos', 'con felpitas y regulación'], ['space', '49 × 30 cm', 'altura de 57 a 70 cm']],
     retomarA: '¿Ya habías empezado?', retomarB: 'Seguí en el paso', momKicker: 'Antes de arrancar', momTitulo: 'Tu mesa regulable,<br><em>paso a paso</em>', momCuerpo: 'Contá las piezas y prepará un lugar cómodo.',
     momTips: [
       ['space', 'Protegé el metal', 'Trabajá sobre una manta, con la tapa boca abajo.'],
@@ -99,13 +114,24 @@ export default {
   ] },
   escenas: [
     { id: 'portada', grupo: 'Portada', vista: { yaw: -35, pitch: 22 }, piezas: mesa(), mueven: [] },
+    { id: 'orden', grupo: 'Antes de empezar', titulo: 'Ordená las piezas', titular: 'Revisá que estén todas',
+      subs: { a: ['Sacá todo de la caja: la tapa, la corredera, la guía y la base.', 'El número es el que vas a ver en cada paso.'], b: [], tip: '¿Falta algo o llegó una pieza golpeada? Sacale una foto y escribinos antes de seguir.' },
+      usa: ['1 · Tapa', '2 · Corredera', '3 · Guía', '4 · Base'],
+      elegir: [{ m: ['pz.1'], t: 'La chapa grande con manija: abajo tiene el soporte donde encastra la corredera.' }, { m: ['pz.2'], t: 'El perfil corto en U, con la canaleta larga.' }, { m: ['pz.3'], t: 'El tubo más largo, con dos agujeros en una cara.' }, { m: ['pz.4'], t: 'La chapa cuadrada de 30 × 30 cm, con cuatro topetinas.' }],
+      cuenta: { fijo: '4 piezas' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 60 }, piezas: ordenPiezas(), resaltar: ['pz.1'], mueven: [mover('pz.1', 60)] },
+    { id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
+      subs: { a: ['Son 2 tornillos A con sus 2 tuercas B, la mariposa C y 2 tornillos D.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'A y D no son iguales: el D tiene la cabeza plana, para quedar al ras de la base.' },
+      usa: ['E · Llave incluida', 'Destornillador Phillips (no incluido)'], check: [[2, 'A · Tornillos'], [2, 'B · Tuercas'], [1, 'C · Mariposa'], [2, 'D · Fresados'], [1, 'E · Llave'], [1, 'Phillips']],
+      cuenta: { fijo: '7 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 }, piezas: herrajesPiezas(), resaltar: ['h'], mueven: [mover('h', 60)] },
     paso(1, 'encastrar', 'Encastrá la corredera', ['Apoyá la tapa de metal 1 boca abajo, sobre una manta.', 'Encastrá la corredera 2 en el soporte de la tapa, debajo de la manija.'], [manta, ...bocaAbajo([...tapa(), ...corredera()])], {
       usa: ['1 · Tapa de metal ×1', '2 · Corredera ×1'], unir: ['tapa'], resaltar: ['corredera'], mueven: [mover('corredera', 110)], vista: { yaw: -38, pitch: 38 },
       elegir: [{ m: ['tapa'], t: 'Es la tapa con manija y soporte por debajo.' }, { m: ['corredera'], t: 'Es el perfil en U con la canaleta larga.' }],
     }),
-    paso(2, 'fijar', 'Fijá la unión', ['Colocá los dos tornillos A con sus dos tuercas B.', 'Sostené cada tuerca con la llave hexagonal E y ajustá el tornillo con el Phillips.'], [manta, ...bocaAbajo(superior())], {
+    paso(2, 'fijar', 'Fijá la unión', ['Hacé coincidir los agujeros de la corredera con los del soporte.'], [manta, ...bocaAbajo(superior())], {
       usa: ['A · Tornillos ×2', 'B · Tuercas ×2', 'E · Llave hexagonal incluida', 'Destornillador Phillips (no incluido)'], hw: { A: 2, B: 2 },
-      unir: ['tapa.soporte', 'corredera'], resaltar: ['A', 'B'], enfoque: .3,
+      unir: ['tapa.soporte', 'corredera'], resaltar: ['A', 'B'],
+      subs: { a: ['Hacé coincidir los agujeros de la corredera con los del soporte.'], b: ['Pasá un tornillo A de cada lado, desde afuera, y poné una tuerca B por adentro.', 'Sostené la tuerca con la llave E y ajustá con el destornillador.'], tip: 'Poné los dos tornillos antes de ajustar el primero.' },
+      fases: { pieza: ['corredera'], hw: ['A', 'B'], retener: ['A.izq', 'A.der', 'B.izq', 'B.der'], ocultarEnA: ['A', 'B'], ref: 'A.izq', vistaB: { yaw: 52, pitch: 24 }, titularB: 'Tornillo afuera, tuerca adentro', herramienta: { tipo: 'phillips', pos: [33.3, 0, 30], eje: [1, 0, 0] } },
       mueven: LADOS.flatMap(([n, s], i) => [mover('A.' + n, 65, [-s, 0, 0], i * .4), mover('B.' + n, 22, [s, 0, 0], i * .4)]), vista: { yaw: 42, pitch: 30 },
     }),
     paso(3, 'guia', 'Encastrá la guía', ['Con la tapa todavía boca abajo, deslizá la guía 3 dentro de la corredera 2.', 'Las perforaciones de la guía miran hacia la canaleta, del lado de la manija.'], [manta, ...bocaAbajo([...superior(), ...guia()])], {
@@ -114,14 +140,17 @@ export default {
     paso(4, 'mariposa', 'Colocá la mariposa', ['Pasá el espárrago de la mariposa C por la canaleta y la perforación de la guía.', 'Enroscala a mano hasta que la unión quede firme.'], [manta, ...bocaAbajo([...superior(), ...guia(), ...mariposa()])], {
       usa: ['C · Mariposa ×1'], hw: { C: 1 }, unir: ['corredera', 'guia'], resaltar: ['C'], enfoque: .3, mueven: [mover('C', 75, [0, 1, 0])],
     }),
-    paso(5, 'base', 'Atornillá la base', ['Sin dar vuelta la mesa, apoyá la base 4 sobre la guía 3.', '¡Atención! Las topetinas quedan hacia arriba, como en la imagen.', 'Colocá los dos tornillos D y ajustalos con el Phillips.'], [manta, ...bocaAbajo(mesa())], {
-      usa: ['4 · Base ×1', 'D · Tornillos ×2', 'Destornillador Phillips (no incluido)'], hw: { D: 2 }, unir: ['guia'], resaltar: ['base', 'D'],
-      mueven: [mover('base', 90), mover('D', 150, [0, 0, 1], .7)], vista: { yaw: -38, pitch: 48 },
+    paso(5, 'base', 'Atornillá la base', ['Sin dar vuelta la mesa, apoyá la base 4 sobre la guía 3.'], [manta, ...bocaAbajo(mesa())], {
+      usa: ['4 · Base ×1', 'D · Tornillos ×2', 'Destornillador Phillips (no incluido)'], hw: { D: 2 }, unir: ['guia'], resaltar: ['base', 'D'], titular: 'Las topetinas, hacia arriba', alerta: true,
+      subs: { a: ['Sin dar vuelta la mesa, apoyá la base 4 sobre la guía 3.', '¡Atención! Las topetinas quedan hacia arriba, como en la imagen.'], b: ['Colocá los dos tornillos D y ajustalos con el destornillador.'], tip: 'La cabeza de los tornillos D queda al ras de la base.' },
+      fases: { pieza: ['base'], hw: ['D'], retener: ['D'], ocultarEnA: ['D'], ref: 'D', vistaB: { yaw: -38, pitch: 48 }, titularB: 'Los dos tornillos D', herramienta: { tipo: 'phillips', pos: [-12, 0, 638.5], eje: [0, 0, 1] } },
+      mueven: [mover('base', 90), mover('D', 70)], vista: { yaw: -38, pitch: 48 },
     }),
     paso(6, 'felpas', 'Pegá las felpitas', ['Si vinieron felpitas, sacales el protector y pegalas sobre los apoyos de la base.', 'La mesa sigue boca abajo: esa cara va contra el piso.', 'Son un regalo hasta agotar stock. Si no vinieron, seguí al próximo paso.'], [manta, ...bocaAbajo(mesa(H, true))], {
       grupo: 'Extra', usa: ['Felpitas de fieltro (si vinieron en la caja)'], resaltar: ['felpa'], mueven: APOYOS.map((_, i) => mover('felpa.' + i, 45, [0, 0, 1], i * .2)), vista: { yaw: -38, pitch: 52 },
     }),
-    paso(7, 'revisar', 'Revisá y dala vuelta', ['Verificá que los tornillos, las tuercas y la mariposa estén bien ajustados.', 'Dala vuelta y apoyala en el piso: tiene que quedar firme.', '¡Listo! Ya tenés tu mueble armado.'], mesa(), {
+    paso(7, 'revisar', 'Revisá y dala vuelta', ['Verificá que los tornillos, las tuercas y la mariposa estén bien ajustados.', 'Dala vuelta y apoyala en el piso: tiene que quedar firme.'], mesa(), {
+      usa: ['E · Llave', 'Destornillador Phillips'], mueven: [mover('*', 45)],
       sinFantasma: true, vista: { yaw: -35, pitch: 22 },
     }),
     paso(8, 'altura', 'Regulá la altura', ['Sostené la tapa y aflojá un poco la mariposa.', 'La subís o la bajás hasta tu altura, sin herramientas.', 'Elegí entre 57 y 70 cm y ajustá la mariposa antes de soltar la tapa.'], mesa(MIN), {

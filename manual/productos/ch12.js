@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=b4cfff137d';
 
 const CHAPA = 2, L_CORTO = 60, L_LARGO = 361, RB = 169, RP = 167, RE = 13;   // disco de 36 cm con sus orejas
 const Z1 = REG + L_CORTO, Z2 = Z1 + CHAPA + L_LARGO, Z3 = Z2 + CHAPA + L_CORTO, ALTO = Z3 + CHAPA + 3;

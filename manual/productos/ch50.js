@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=fb64f578e9';
-import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=b4cfff137d';
+import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=b4cfff137d';
 
 const NA = 7, paso = P_(NA, { yaw: -28, pitch: 20 }), M = () => manta(1060, 1000);
 const ordenPiezas = () => [
@@ -37,7 +37,7 @@ export default {
       subs: { a: ['Son 26 herrajes y dos llaves: la fija G y la Allen H.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: '' },
       usa: ['G y H · Llaves incluidas', 'Destornillador Phillips'], check: [[4, 'A · Regatones'], [1, 'B · Tornillo largo'], [1, 'C · Tuerca'], [8, 'D · Tornillos'], [8, 'E · Tuercas'], [4, 'F · Tornillos Allen'], [1, 'G · Llave fija'], [1, 'H · Llave Allen']],
       cuenta: { fijo: '26 herrajes · 2 llaves' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'A', n: 4, tipo: 'regaton' }, { letra: 'B', n: 1, tipo: 'allen' }, { letra: 'C', n: 1, tipo: 'tuerca' }, { letra: 'D', n: 8, tipo: 'tornillo' }, { letra: 'E', n: 8, tipo: 'tuerca' }, { letra: 'F', n: 4, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },
+      piezas: herrajes([{ letra: 'A', n: 4, tipo: 'regaton' }, { letra: 'B', n: 1, tipo: 'allen', largo: 46 }, { letra: 'C', n: 1, tipo: 'tuerca' }, { letra: 'D', n: 8, tipo: 'tornillo' }, { letra: 'E', n: 8, tipo: 'tuerca' }, { letra: 'F', n: 4, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },
     ...pasosSillon(paso, M),
     paso(7, 'revisar', 'Revisá que esté firme', ['Verificá que todo esté bien ajustado.', 'Girá los regatones hasta que quede nivelado.'], [M(), ...sillon(), ...chapitas()], {
       usa: ['G y H · Llaves', '4 · Chapitas (opcionales)'], titular: 'Firme y nivelado', sinFantasma: true, resaltar: ['F', 'A', '4'], vista: { yaw: -34, pitch: 14 },

@@ -158,7 +158,7 @@ export default {
       'Tomá 10 caños y una esquina.',
       'Apoyá cada caño contra su lengüeta de la esquina, con la L hacia afuera.',
     ], [manta(900, 700, { pos: [0, 0, 0] }), ...paso1().map((p) => ({ ...p, pos: [p.pos[0], p.pos[1], p.pos[2] - (Z_TECHO - R)] }))], {
-      usa: ['1 · Caños ×10', '2 · Esquina', 'A · Tornillos ×10'], hw: { A: 10 }, titular: 'La L, hacia afuera',
+      usa: ['1 · Caños ×10', '2 · Esquina', 'A · Tornillos ×10', 'Destornillador Phillips'], hw: { A: 10 }, titular: 'La L, hacia afuera',
       resaltar: ['e.arriba.der', 'A.arriba.der'], unir: ['c.arriba'], enfoque: .1,
       subs: { a: ['Tomá 10 caños y una esquina.', 'Apoyá cada caño contra su lengüeta de la esquina, con la L hacia afuera.'], b: ['Recién ahí, enroscá un tornillo A en cada caño.', 'Girá sin empujar hacia adentro.'], tip: TIP_TOPE },
       mueven: [mover('e.arriba.der', 140, [-1, 0, 0], 0), mover('A.arriba.der', 70, [-1, 0, 0], 0)],
@@ -174,7 +174,7 @@ export default {
       'Cada uno va debajo de una lengüeta del ala que sale hacia afuera, intercalado con los caños de arriba.',
       'Atornillá cada uno desde arriba con un tornillo A.',
     ], [manta(900, 700), ...paso2()], {
-      usa: ['1 · Caños ×10', 'A · Tornillos ×10'], hw: { A: 10 }, titular: 'Hacia abajo, intercalados',
+      usa: ['1 · Caños ×10', 'A · Tornillos ×10', 'Destornillador Phillips'], hw: { A: 10 }, titular: 'Hacia abajo, intercalados',
       resaltar: ['c.der', 'A.der.arriba'], unir: ['e.arriba.der'],
       mueven: [mover('c.der', 160, [0, 0, -1], 0), mover('A.der.arriba', 70, [0, 0, 1], .7)],
       vista: { yaw: -29, pitch: 30 },
@@ -183,7 +183,7 @@ export default {
       'Poné la segunda esquina en la otra punta de los caños de arriba y atornillalos.',
       'Colocá 10 caños más hacia abajo y atornillalos: ya tenés tres caras.',
     ], [manta(900, 700), ...paso3()], {
-      usa: ['2 · Esquina', '1 · Caños ×10', 'A · Tornillos ×20'], hw: { A: 20 }, titular: 'Tres caras listas',
+      usa: ['2 · Esquina', '1 · Caños ×10', 'A · Tornillos ×20', 'Destornillador Phillips'], hw: { A: 20 }, titular: 'Tres caras listas',
       resaltar: ['e.arriba.izq', 'A.arriba.izq', 'c.izq', 'A.izq.arriba'], unir: ['c.arriba'],
       mueven: [mover(['e.arriba.izq', 'A.arriba.izq'], 140, [1, 0, 0], 0), mover(['c.izq', 'A.izq.arriba'], 160, [0, 0, -1], .8)],
       vista: { yaw: -29, pitch: 30 },
@@ -192,7 +192,7 @@ export default {
       'Colocá las dos esquinas que quedan en las puntas de abajo de los costados.',
       'Atornillá los 20 caños desde abajo.',
     ], paso4().map((p) => ({ ...p, pos: [p.pos[0], p.pos[1], p.pos[2] + 120] })), {
-      usa: ['2 · Esquinas ×2', 'A · Tornillos ×20'], hw: { A: 20 }, titular: 'Desde abajo, uno por caño',
+      usa: ['2 · Esquinas ×2', 'A · Tornillos ×20', 'Destornillador Phillips'], hw: { A: 20 }, titular: 'Desde abajo, uno por caño',
       resaltar: ['e.abajo', 'A.izq.abajo', 'A.der.abajo'], unir: ['c.izq', 'c.der'],
       mueven: [mover('e.abajo', 120, [0, 0, -1], 0), mover(['A.izq.abajo', 'A.der.abajo'], 60, [0, 0, -1], .6)],
       vista: { yaw: -29, pitch: 18 },
@@ -201,7 +201,7 @@ export default {
       'Colocá los últimos 10 caños entre las dos esquinas de abajo.',
       'Atornillalos de los dos lados: son 20 tornillos.',
     ], [manta(900, 700), ...cubo()], {
-      usa: ['1 · Caños ×10', 'A · Tornillos ×20'], hw: { A: 20 }, titular: 'La cuarta cara',
+      usa: ['1 · Caños ×10', 'A · Tornillos ×20', 'Destornillador Phillips'], hw: { A: 20 }, titular: 'La cuarta cara',
       resaltar: ['c.abajo', 'A.abajo'], unir: ['e.abajo'],
       mueven: [mover('c.abajo', 180, [0, 1, 0], 0), mover('A.abajo.izq', 60, [1, 0, 0], .8), mover('A.abajo.der', 60, [-1, 0, 0], .8)],
       vista: { yaw: -29, pitch: 37 },

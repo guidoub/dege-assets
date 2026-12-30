@@ -1,14 +1,14 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=fb64f578e9";
-import { IC, GRUPO_IC } from "./iconos.js?v=fb64f578e9";
+import { Motor } from "./motor3d.js?v=b4cfff137d";
+import { IC, GRUPO_IC } from "./iconos.js?v=b4cfff137d";
 
 const qs = new URLSearchParams(location.search);
 // página para clientes (manuales.dege.com.ar/<id>): cada manual trae window.MANUAL_CLIENTE = { id } y no muestra el desplegable del equipo
 const CLIENTE = window.MANUAL_CLIENTE || null;
 const ID = (CLIENTE?.id || qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=fb64f578e9`)).default;
+const P = (await import(`../productos/${ID}.js?v=b4cfff137d`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,7 +103,7 @@ function enterB() {
   faseT = setTimeout(() => {
     if (fase !== "B" || cur !== at) return;
     toolOn = true; toolT0 = performance.now(); run();
-    faseT2 = setTimeout(() => { if (cur === at && fase === "B") restartFase(); }, 3400);
+    faseT2 = setTimeout(() => { if (cur === at && fase === "B") restartFase(); }, Math.max(3400, faltaLeer()));
   }, 1300);
   run();
 }
@@ -152,7 +152,11 @@ function subsFor(i, ph) {
   if (ph === "B") return [...m(s.b), ...tip];
   return [...m(s.a), ...m(s.b), ...tip];
 }
-function playSubs(list) { clearTimeout(subT); subL = list; subI = 0; showSub(); }
+const durSub = (it) => Math.min(7000, Math.max(2600, it.t.length * 52));
+// hasta cuándo hace falta esperar para que se lleguen a leer todas las frases de esta parte del paso
+let subFin = 0;
+const faltaLeer = () => Math.max(0, subFin - performance.now());
+function playSubs(list) { clearTimeout(subT); subL = list; subI = 0; subFin = performance.now() + list.reduce((a, it) => a + durSub(it), 0); showSub(); }
 function showSub() {
   const el = card.querySelector("[data-sub]");
   if (!el) return;
@@ -162,7 +166,7 @@ function showSub() {
   el.innerHTML = (it.tip ? IC.tip : "") + "<span>" + esc(it.t) + "</span>";
   el.classList.toggle("tip", !!it.tip);
   el.classList.add("in");
-  const dur = Math.min(7000, Math.max(2600, it.t.length * 52));
+  const dur = durSub(it);
   subT = setTimeout(() => { if (fase === "A" && subI >= subL.length - 1) return; subI++; showSub(); }, dur);
 }
 
@@ -350,7 +354,7 @@ function scheduleLoop() {
   clearTimeout(loopT);
   if (paused || still || cur === 0 || cur === LAST || !S[cur].mueven.length) return;
   const at = cur;
-  if (fase === "A") { loopT = setTimeout(() => { if (!paused && cur === at && fase === "A") enterB(); }, 550); return; }
+  if (fase === "A") { loopT = setTimeout(() => { if (!paused && cur === at && fase === "A") enterB(); }, Math.max(550, faltaLeer())); return; }
   if (fase === "B") return;
   loopT = setTimeout(() => { if (!paused && !drag && cur === at && document.visibilityState !== "hidden") { startMovers(cur); highlight(); run(); } else if (cur === at) scheduleLoop(); }, 1600);
 }
@@ -377,7 +381,7 @@ function renderHw() {
   const st = hwState(cur), using = st.filter((h) => h.now), left = st.reduce((a, h) => a + h.left, 0);
   hwBtn.hidden = !INV.length;
   hwBd.textContent = left;
-  const lbl = cur > 0 && cur < LAST ? (left === hwTotal && S[cur].grupo === S[1].grupo ? hwTotal + " herrajes" : cur === hwFirstDrop ? "Quedan " + left : "") : "";
+  const lbl = using.length > 2 ? "" : cur > 0 && cur < LAST ? (left === hwTotal && S[cur].grupo === S[1].grupo ? hwTotal + " herrajes" : cur === hwFirstDrop ? "Quedan " + left : "") : "";
   hwLbl.textContent = lbl;
   hwBtn.classList.toggle("lbl", !!lbl);
   hwBtn.setAttribute("aria-label", "Quedan " + left + " herrajes. Ver los herrajes que quedan");
@@ -516,8 +520,11 @@ function goNext() { if (cur === 0) { medir("empezar"); showMoment(); } else if (
 // ── «Antes de arrancar» ──
 const mom = $("[data-mom]");
 const MOM_IC = { space: IC.m_space, kids: IC.m_kids, time: IC.m_time, music: IC.m_music };
-mom.innerHTML = '<div class="mom-hd"><span class="mom-heart">' + IC.heart + '</span><p class="kick">' + esc(T.momKicker) + "</p></div><h3>" + T.momTitulo + '</h3><p class="mbody">' + esc(T.momCuerpo) + '</p><ul class="mtips">' +
-  T.momTips.map(([ic, b, t]) => '<li class="mt' + (ic === "music" ? " music" : "") + '"><span class="mt-ic">' + (MOM_IC[ic] || "") + '</span><span class="mt-tx"><b>' + esc(b) + "</b><span>" + esc(t) + "</span></span>" + (ic === "music" && P.marca.spotify ? '<a class="sp" href="' + P.marca.spotify + '" target="_blank" rel="noopener" data-mtsp>' + IC.playS + "Abrir Spotify</a>" : "") + "</li>").join("") +
+// «Poné música» va en todos los manuales. /home (y no la raíz) es lo que abre la app de Spotify en el celu; sin la app, abre la web.
+const SPOTIFY = P.marca.spotify || "https://open.spotify.com/home";
+const TIPS = T.momTips.some(([ic]) => ic === "music") ? T.momTips : [...T.momTips, ["music", "Y poné música", "La que te acompañe mientras armás"]];
+mom.innerHTML = '<div class="mom-hd"><span class="mom-heart">' + IC.heart + '</span><p class="kick">' + esc(T.momKicker) + "</p></div><h3>" + T.momTitulo + '</h3><p class="mbody">' + esc(T.momCuerpo) + '</p><ul class="mtips' + ((TIPS.length - 1) % 3 === 1 || TIPS.length === 3 ? " dos" : "") + '">' +
+  TIPS.map(([ic, b, t]) => '<li class="mt' + (ic === "music" ? " music" : "") + '"><span class="mt-ic">' + (MOM_IC[ic] || "") + '</span><span class="mt-tx"><b>' + esc(b) + "</b><span>" + esc(t) + "</span></span>" + (ic === "music" ? '<a class="sp" href="' + esc(SPOTIFY) + '" target="_blank" rel="noopener" aria-label="Abrir Spotify para poner música" data-mtsp>' + IC.playS + "Abrir Spotify</a>" : "") + "</li>").join("") +
   '</ul><div class="mom-cta"><button class="btn pri" data-momgo>' + esc(T.momCta) + IC.next + "</button></div>";
 const mtEls = [...mom.querySelectorAll(".mt")], momCta = mom.querySelector(".mom-cta");
 let seqT = [];

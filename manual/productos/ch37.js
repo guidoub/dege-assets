@@ -1,4 +1,5 @@
 
+import { herrajes } from './_estimado.js?v=b4cfff137d';
 const TAPA = 3, BASE = 4.75;
 const H = BASE + 640 + TAPA;           // 648 (la ficha dice 66 cm)
 const XC = 85, R_CANO = 14.5;
@@ -102,6 +103,10 @@ export default {
       cuenta: { fijo: '4 piezas + 2 tornillos' }, vista: { yaw: -6, pitch: 62 },
       piezas: ordenPiezas(), resaltar: ['pz.1'], mueven: [mover('pz.1', 120)],
     },
+    { id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
+      subs: { a: ['Son 2 tornillos A iguales: unen la base con los caños.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El destornillador es el de punta en cruz. Buscalo antes de empezar: no viene en la caja.' },
+      usa: ['Destornillador Phillips (no incluido)'], check: [[2, 'A · Tornillos'], [1, 'Phillips']],
+      cuenta: { fijo: '2 tornillos' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 }, piezas: herrajes([{ letra: 'A', n: 2, tipo: 'fresado' }], false, { destornillador: 'PHILLIPS' }), resaltar: ['h'], mueven: [mover('h', 60)] },
     paso(1, 'canos', 'Enroscá los caños en la tapa', [
       'Apoyá la tapa boca abajo, sobre una manta.',
       'Enroscá cada caño en un saliente de la tapa, a mano.',
@@ -138,7 +143,7 @@ export default {
       'Verificá que los caños y los tornillos estén bien ajustados.',
       'Dala vuelta y apoyala en el piso.',
     ], mesa(), {
-      titular: 'Listo, a usarla', sinFantasma: true, vista: { yaw: -30, pitch: 16 }, encuadrarTodo: false,
+      usa: ['Destornillador Phillips'], titular: 'Listo, a usarla', sinFantasma: true, vista: { yaw: -30, pitch: 16 }, encuadrarTodo: false,
       subs: { a: ['Verificá que los caños y los tornillos estén bien ajustados.', 'Dala vuelta y apoyala en el piso.'], b: [], tip: '' },
       mueven: [mover('*', 40, [0, 0, 1], 0)],
     }),

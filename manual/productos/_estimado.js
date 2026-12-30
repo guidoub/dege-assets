@@ -48,25 +48,40 @@ export const llave = (x, y) => [
 ];
 
 export function herrajes(grupos, conLlave = true, extra = {}) {
-  const filas = Math.max(...grupos.map((g) => Math.ceil(g.n / 3))), nk = grupos.length + (conLlave ? 1 : 0) + (extra.fija ? 1 : 0), masAlto = Math.max(0, filas - 3) * 50;
-  const out = [manta(Math.max(520, 150 * nk + 70), 320 + masAlto, { lineas: 0, pos: [0, -masAlto / 2, 0] })];
-  const x0 = -((nk - 1) * 150) / 2;
-  grupos.forEach(({ letra, n, tipo }, g) => {
-    const cx = x0 + g * 150;
-    for (let i = 0; i < n; i++) {
-      const x = cx - 40 + (i % 3) * 40, y = 50 - Math.floor(i / 3) * 50, id = `h.${letra}.${i}`;
-      if (tipo === 'esparrago') out.push(cil(id, [x, y, 4], 44, 4, 'zinc', { eje: [1, 0, 0], seg: 14 }));
-      else if (tipo === 'regaton') out.push(cil(id, [x, y, 0], REG, 9.5, 'negro'));
-      else if (tipo === 'tuerca') out.push(cil(id, [x, y, 0], 4.5, 5.5, 'zinc', { seg: 6 }), cil(id + '.luz', [x, y, 4.6], .2, 2.4, 'oscuro', { seg: 16, sinContorno: true, sinAristas: true }));
-      else if (tipo === 'tarugo') out.push(cil(id, [x, y, 3.6], 30, 3.6, 'tarugo', { eje: [0, 1, 0] }));
-      else out.push(cil(id + '.cana', [x, y, 0], tipo === 'tornillo' ? 16 : 22, tipo === 'tornillo' ? 2.5 : 3, 'zinc', { seg: 14 }), cil(id + '.cabeza', [x, y, tipo === 'tornillo' ? 16 : 22], 3, tipo === 'tornillo' ? 5.5 : 7, 'negro', { seg: 24 }));
-    }
-    out.push({ id: 'rotulo.' + letra, tipo: 'texto', txt: letra, pos: [cx, 110, .3], alto: 30 });
+  const porFila = (n) => (n > 9 ? 5 : 3);
+  const items = [...grupos.map((g) => ({ g, filas: g.piezas ? 1 : Math.ceil(g.n / porFila(g.n)) })), ...(conLlave ? [{ llave: 1, filas: 2 }] : []), ...(extra.fija ? [{ fija: 1, filas: 3 }] : []), ...(extra.destornillador ? [{ destor: 1, filas: 3 }] : [])];
+  const nk = items.length, cols = nk >= 6 ? Math.ceil(nk / 2) : nk, sep = nk < 3 ? 105 : 125;
+  const hileras = [items.slice(0, cols), items.slice(cols)].filter((h) => h.length);
+  const alto = hileras.map((h) => Math.max(...h.map((it) => it.filas)) * 50 + 95), total = alto.reduce((a, b) => a + b, 0), D = Math.max(250, total + 30), out = [];
+  let yFin = -total / 2;
+  hileras.forEach((h, k) => {
+    yFin += alto[k];
+    const yR = yFin - 30, y0 = yR - 60;   // rótulo y primera fila (la de adelante)
+    h.forEach((it, c) => {
+      const cx = ((h.length - 1) * sep) / 2 - c * sep, rot = (id, txt, a = 30) => out.push({ id: 'rotulo.' + id, tipo: 'texto', txt, pos: [cx, yR, .3], alto: txt.length > 2 ? 22 : a });
+      if (it.llave) { out.push(...llave(cx + 10, y0 - 62)); return rot('llave', extra.rotuloLlave || 'LLAVE'); }
+      if (it.destor) { out.push(cil('destor.vastago', [cx, y0 - 140, 10], 80, 2.6, 'acero', { eje: [0, 1, 0], seg: 14 }), cil('destor.mango', [cx, y0 - 60, 10], 85, 10, 'mango', { eje: [0, 1, 0], seg: 20 })); return rot('destor', extra.destornillador); }
+      if (it.fija) { const a = y0 - 105; out.push(caja('fija.mango', cx - 6, cx + 6, a, a + 100, 0, 3, 'zinc'), caja('fija.cabeza', cx - 12, cx + 12, a + 100, a + 114, 0, 3, 'zinc'), caja('fija.boca.0', cx - 12, cx - 6, a + 114, a + 128, 0, 3, 'zinc'), caja('fija.boca.1', cx + 6, cx + 12, a + 114, a + 128, 0, 3, 'zinc')); return rot('fija', extra.fija); }
+      const { letra, n, tipo, largo, piezas } = it.g;
+      if (piezas) out.push(...piezas(cx, y0));
+      else for (let i = 0; i < n; i++) {
+        const pf = porFila(n), fila = Math.floor(i / pf), ult = Math.min(pf, n - fila * pf), x = cx + ((ult - 1) / 2 - (i % pf)) * (pf > 3 ? 22 : 36), y = y0 - fila * 50, id = `h.${letra}.${i}`;
+        if (tipo === 'esparrago') out.push(cil(id, [x, y - 20, 4], 40, 4, 'zinc', { eje: [0, 1, 0], seg: 14 }));
+        else if (tipo === 'regaton') out.push(cil(id, [x, y, 0], REG, 9.5, 'negro'));
+        else if (tipo === 'tuerca') out.push(cil(id, [x, y, 0], 5, 7.5, 'zinc', { seg: 6 }), cil(id + '.luz', [x, y, 5.1], .2, 3.4, 'oscuro', { seg: 16, sinContorno: true, sinAristas: true }));
+        else if (tipo === 'felpa') out.push(cil(id, [x, y, 0], 3, 9, 'fieltro'));
+        else if (tipo === 'fresado') out.push(cil(id + '.cana', [x, y, 0], 16, 2.8, 'zinc', { seg: 14 }), cil(id + '.cabeza', [x, y, 16], 1.5, 5.8, 'zinc', { seg: 24 }),
+          ...[[7, 1.4], [1.4, 7]].map(([w, d], k2) => ({ ...caja(id + '.cruz.' + k2, x - w / 2, x + w / 2, y - d / 2, y + d / 2, 17.5, .25, 'oscuro'), sinContorno: true, sinAristas: true })));
+        else if (tipo === 'tarugo') out.push(cil(id, [x, y - 15, 3.6], 30, 3.6, 'tarugo', { eje: [0, 1, 0] }));
+        else {   // tornillos acostados, con la cabeza hacia atrás: se reconocen por la forma y el largo
+          const fino = tipo === 'tornillo', l = largo || (fino ? 20 : 26), rc = fino ? 5.5 : 7;
+          out.push(cil(id + '.cana', [x, y - l / 2, rc], l, fino ? 2.5 : 3.2, 'zinc', { eje: [0, 1, 0], seg: 14 }), cil(id + '.cabeza', [x, y - l / 2, rc], fino ? 3 : 5, rc, 'negro', { eje: [0, -1, 0], seg: 24 }));
+        }
+      }
+      rot(letra, letra);
+    });
   });
-  if (conLlave) { const xl = x0 + grupos.length * 150; out.push(...llave(xl, -40), { id: 'rotulo.llave', tipo: 'texto', txt: extra.rotuloLlave || 'LLAVE', pos: [xl, 110, .3], alto: 22 }); }
-  if (extra.fija) { const xf = x0 + (nk - 1) * 150;
-    out.push(caja('fija.mango', xf - 6, xf + 6, -80, 20, 0, 3, 'zinc'), caja('fija.cabeza', xf - 12, xf + 12, 20, 34, 0, 3, 'zinc'), caja('fija.boca.0', xf - 12, xf - 6, 34, 48, 0, 3, 'zinc'), caja('fija.boca.1', xf + 6, xf + 12, 34, 48, 0, 3, 'zinc'), { id: 'rotulo.fija', tipo: 'texto', txt: extra.fija, pos: [xf, 110, .3], alto: 26 }); }
-  return out;
+  return [manta(nk < 3 ? 280 : Math.max(420, sep * cols + 60), D, { lineas: 0 }), ...out];
 }
 
 export function paso(NA, vistaBase) {

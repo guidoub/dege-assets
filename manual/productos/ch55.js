@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, perfil } from './_estimado.js?v=fb64f578e9';
-import { COLOR, ALTO, sillon, mReg, mCanos, mChapa, mTorn, mesita, IDS_MB, POS_MB, chapaSuelta, pataSuelta, pasosSillon, situar } from './_exterior.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, perfil } from './_estimado.js?v=b4cfff137d';
+import { COLOR, ALTO, sillon, mReg, mCanos, mChapa, mTorn, mesita, IDS_MB, POS_MB, chapaSuelta, pataSuelta, pasosSillon, situar } from './_exterior.js?v=b4cfff137d';
 
 const NA = 10, paso = P_(NA, { yaw: -28, pitch: 20 }), M = () => manta(1060, 1000), MM = () => manta(900, 760);
 const S1 = () => situar(sillon(), 's1.', -38, [840, 60, 0]), S2 = () => situar(sillon(), 's2.', 38, [-840, 60, 0]);
@@ -39,7 +39,7 @@ export default {
       subs: { a: ['Son 60 herrajes y dos llaves: la fija G y la Allen H.', 'Para cada sillón: 4 A, 1 B, 1 C, 8 D, 8 E y 4 F. Para la mesita: 4 A y 4 F.'], b: [], tip: 'La mesita usa los mismos tornillos F y la llave H que los sillones.' },
       usa: ['G y H · Llaves incluidas', 'Destornillador Phillips'], check: [[12, 'A · Regatones'], [2, 'B · Tornillos largos'], [2, 'C · Tuercas grandes'], [16, 'D · Tornillos'], [16, 'E · Tuercas'], [12, 'F · Tornillos Allen'], [1, 'G · Llave fija'], [1, 'H · Llave Allen']],
       cuenta: { fijo: '60 herrajes · 2 llaves' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'A', n: 12, tipo: 'regaton' }, { letra: 'B', n: 2, tipo: 'allen' }, { letra: 'C', n: 2, tipo: 'tuerca' }, { letra: 'D', n: 16, tipo: 'tornillo' }, { letra: 'E', n: 16, tipo: 'tuerca' }, { letra: 'F', n: 12, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },
+      piezas: herrajes([{ letra: 'A', n: 12, tipo: 'regaton' }, { letra: 'B', n: 2, tipo: 'allen', largo: 46 }, { letra: 'C', n: 2, tipo: 'tuerca' }, { letra: 'D', n: 16, tipo: 'tornillo' }, { letra: 'E', n: 16, tipo: 'tuerca' }, { letra: 'F', n: 12, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },
     ...pasosSillon(paso, M),
     paso(7, 'segundo', 'El otro sillón', ['Verificá que el primer sillón esté firme y nivelalo con los regatones.', 'Repetí los pasos 1 a 6 con el segundo.'], [...S1(), ...S2()], {
       usa: ['1 · Chapas ×2', '2 y 3 · Patas', 'A ×4 · B · C · D ×8 · E ×8 · F ×4'], hw: { A: 4, B: 1, C: 1, D: 8, E: 8, F: 4 }, titular: 'Los mismos 6 pasos', resaltar: ['s2'], unir: ['s1'], encuadrarTodo: true, mueven: [mover('s2', 160)], vista: { yaw: -10, pitch: 16 } }),

@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=fb64f578e9';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=b4cfff137d';
 
 const CH = 2, L_PIE = 90, L_CANO = 265;
 const Z1 = REG + L_PIE, Z2 = Z1 + CH + L_CANO, Z3 = Z2 + CH + L_CANO;   // chapa de abajo, del medio y redonda
@@ -71,7 +71,7 @@ export default {
       subs: { a: ['Son 3 tornillos 05, 3 regatones 06, 5 espárragos 07 y la llave 08.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El espárrago 07 es la varilla roscada sin cabeza: une dos caños a través de la chapa.' },
       usa: ['08 · Llave Allen incluida'], check: [[3, '05 · Tornillos'], [3, '06 · Regatones'], [5, '07 · Espárragos'], [1, '08 · Llave Allen']],
       cuenta: { fijo: '11 vínculos · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: '05', n: 3, tipo: 'allen' }, { letra: '06', n: 3, tipo: 'regaton' }, { letra: '07', n: 5, tipo: 'esparrago' }]), resaltar: ['llave'], mueven: [mover('llave', 90)],
+      piezas: herrajes([{ letra: '05', n: 3, tipo: 'allen' }, { letra: '06', n: 3, tipo: 'regaton' }, { letra: '07', n: 5, tipo: 'esparrago' }], true, { rotuloLlave: '08 · LLAVE' }), resaltar: ['llave'], mueven: [mover('llave', 90)],
     },
     paso(1, 'patas', 'Regatón y espárrago', ['Enroscá un regatón 06 en una punta de cada caño 04 (90 mm).', 'En la otra punta, enroscá un espárrago 07.'], [manta(), ...s1()], {
       usa: ['04 · Caños 90 mm ×3', '06 · Regatones ×3', '07 · Espárragos ×3'], hw: { '06': 3, '07': 3 }, titular: 'Regatón abajo, espárrago arriba', resaltar: ['reg', 'esp1'], unir: ['pie'],
