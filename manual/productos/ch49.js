@@ -1,5 +1,5 @@
-import { herrajes, manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=b154db12b7';
-import { rigido, Rx } from './_rigido.js?v=b154db12b7';
+import { herrajes, manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=cb85631e72';
+import { rigido, Rx } from './_rigido.js?v=cb85631e72';
 
 const TOPE = 2, BASE = 4.75, L = 520, TAPA = 1.6, R_CANO = 14.5, R_BASE = 150, R_BAND = 175;
 const ZB = TOPE, ZC = ZB + BASE, ZT = ZC + L, ZBAND = ZT + TAPA + 1.5, BORDE = 22, ALTO = ZBAND + BORDE;

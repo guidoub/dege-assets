@@ -1,5 +1,5 @@
-import { cil, caja, perfil, mover, regaton, allen, idsAllen } from './_estimado.js?v=b154db12b7';
-import { rigido, prefijo, Rz } from './_rigido.js?v=b154db12b7';
+import { cil, caja, perfil, mover, regaton, allen, idsAllen } from './_estimado.js?v=cb85631e72';
+import { rigido, prefijo, Rz } from './_rigido.js?v=cb85631e72';
 
 export const COLOR = '#77773F';
 const REGX = 20, R = 11, XL = 284, YL = 298, L_DEL = 325, L_TRAS = 665, T = 2;

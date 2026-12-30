@@ -1,16 +1,18 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=b154db12b7";
-import { IC, GRUPO_IC } from "./iconos.js?v=b154db12b7";
+import { Motor } from "./motor3d.js?v=cb85631e72";
+import { IC, GRUPO_IC } from "./iconos.js?v=cb85631e72";
 
 const qs = new URLSearchParams(location.search);
 // página para clientes (manuales.dege.com.ar/<id>): cada manual trae window.MANUAL_CLIENTE = { id } y no muestra el desplegable del equipo
 const CLIENTE = window.MANUAL_CLIENTE || null;
 const ID = (CLIENTE?.id || qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=b154db12b7`)).default;
+const P = (await import(`../productos/${ID}.js?v=cb85631e72`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
+// Reseña en Google: el mismo link de las difusiones.
+const OPINION = P.marca.opinion || "https://g.page/r/CY6x5K-PnMOEEAE/review";
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (q, el = document) => el.querySelector(q);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -436,7 +438,7 @@ function renderCard(noAnim) {
     const X = B.ventaCruzada;
     h = "<h2>" + T.finTitulo + "</h2><p>" + esc(T.finCuerpo) + '</p><div class="tip">' + IC.tip + "<span>" + esc(T.finTip) + "</span></div>" +
       (X ? '<a class="xsell" href="' + X.url + '" target="_blank" rel="noopener" data-xsell>' + (X.img ? '<img src="' + X.img + '" alt="">' : "") + "<div><b>" + esc(X.titulo) + "</b><span>" + esc(X.sub) + "</span></div>" + IC.next + "</a>" : "") +
-      '<div class="done-ctas">' + mas() + '<button class="btn pri" data-rvopen>' + IC.opinion + "Dejá tu opinión</button>" +
+      '<div class="done-ctas">' + mas() + '<a class="btn pri" data-opina href="' + OPINION + '" target="_blank" rel="noopener">' + IC.opinion + "Dejá tu opinión</a>" +
       (wa ? '<a class="btn ghost" data-help href="' + wa + '" target="_blank" rel="noopener">' + IC.wa + "¿Tenés dudas? Escribinos</a>" : "") +
       '<div class="row"><button class="btn sec" data-prev aria-label="Paso anterior">' + IC.prev + '</button><button class="btn ghost" data-restart>' + IC.replay + "Ver de nuevo</button></div></div>" +
       '<p class="legal">' + esc(T.pie) + (B.instagram ? '<a href="' + B.instagram + '" target="_blank" rel="noopener" aria-label="Instagram de DEGË">' + IC.ig + "</a>" : "") + "</p>";
@@ -553,7 +555,7 @@ rv.innerHTML = '<button class="ib x" data-rvclose aria-label="Cerrar">' + IC.clo
   '<div class="rv-step" data-rvstep="resena"><div class="rv-cards"><div class="rc back b1"><i></i><i></i><i style="width:60%"></i></div><div class="rc back b2"><i></i><i></i><i style="width:70%"></i></div>' +
   '<div class="rc front"><div class="rc-h">' + IC.star + 'Tu opinión</div><div class="deco">' + "<span>" + IC.star + "</span>".repeat(1) + ("<span>" + IC.star + "</span>").repeat(4) + '</div><div class="type" data-type></div></div></div>' +
   '<div class="rv-txt"><h3>El próximo cliente<br>te va a <em>leer</em> 🖤</h3><p>Antes de comprar, todos leemos opiniones. Contá cómo te fue y ayudalo a elegir.</p></div>' +
-  '<div class="rv-ctas"><a class="btn pri" data-rvgo href="' + (P.marca.tienda || "#") + '" target="_blank" rel="noopener">Dejar mi opinión</a><button class="later" data-rvclose>Ahora no</button></div></div>' +
+  '<div class="rv-ctas"><a class="btn pri" data-rvgo href="' + OPINION + '" target="_blank" rel="noopener">Opinar en Google</a><button class="later" data-rvclose>Ahora no</button></div></div>' +
   '<div class="rv-step" data-rvstep="gracias" hidden><div class="rv-cards"><div class="rc front" style="align-items:center;top:40px"><span class="heart" style="position:static;transform:none;box-shadow:none">' + IC.heart + '</span><b>¡Gracias por contarlo!</b></div></div>' +
   '<div class="rv-txt"><h3>¡Gracias por<br><em>ayudarnos</em>! 🖤</h3><p>Seguinos en Instagram y mirá cómo otros armaron su living.</p></div>' +
   '<div class="rv-ctas"><a class="btn pri" href="' + (P.marca.instagram || "#") + '" target="_blank" rel="noopener">' + IC.ig + "Seguinos en Instagram</a><button class=\"later\" data-rvclose>Cerrar</button></div></div>";
@@ -586,7 +588,7 @@ function showReview() {
 function hideReview() { rv.classList.remove("on"); clearTimeout(typer); fills.forEach(clearTimeout); }
 rv.addEventListener("click", (e) => {
   if (e.target.closest("[data-rvclose]")) hideReview();
-  else if (e.target.closest("[data-rvgo]")) { medir("opinion", { valor: "tienda" }, true); ses.set(KEY + ":rv", "1"); clearTimeout(typer); setTimeout(() => rvStep("gracias"), 1000); }
+  else if (e.target.closest("[data-rvgo]")) { medir("opinion", { valor: "google" }, true); ses.set(KEY + ":rv", "1"); clearTimeout(typer); setTimeout(() => rvStep("gracias"), 1000); }
 });
 
 // ── índice ──
@@ -652,10 +654,10 @@ story.addEventListener("click", (e) => {
   if (b.matches("[data-help]")) medir("ayuda", { valor: "whatsapp" }, true);
   else if (b.matches("[data-xsell]")) medir("xsell", { valor: b.href }, true);
   else if (b.matches("[data-mtsp]")) medir("musica");
+  else if (b.matches("[data-opina]")) { clearTimeout(rvT); rvShown = true; ses.set(KEY + ":rv", "1"); medir("opinion", { valor: "google" }, true); }
   if (b.matches("[data-next]")) goNext();
   else if (b.matches("[data-momgo]")) armar();
   else if (b.matches("[data-mas]")) sheetEl.scrollBy({ top: Math.round(sheetEl.clientHeight * 0.6), behavior: still ? "auto" : "smooth" });
-  else if (b.matches("[data-rvopen]")) { clearTimeout(rvT); medir("opinion", { valor: "pantalla" }, true); showReview(); }
   else if (b.matches("[data-prev]")) setStep(cur - 1, { haptic: true });
   else if (b.matches("[data-restart]")) setStep(0);
   else if (b.matches("[data-pause]")) setPaused(!paused);
