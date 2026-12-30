@@ -1,4 +1,4 @@
-import { cumo } from './_cumo.js?v=5d7dc0b4e4';
+import { cumo } from './_cumo.js?v=7c353f878d';
 export default cumo({
   id: 'sc01', codigo: 'SC01', nombre: 'Cubo multiuso', cabecera: 'Cubo multiuso', sust: 'cubo', art: 'el',
   tienda: 'https://dege.com.ar/productos/cubo-multiuso/', celdas: [[0, 0]], medidas: { w: 38.7, h: 38.7 }, llenar: .54,

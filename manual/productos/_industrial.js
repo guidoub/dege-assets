@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, perfil, regaton, esparrago, allen, idsAllen, REG } from './_estimado.js?v=5d7dc0b4e4';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, perfil, regaton, esparrago, allen, idsAllen, REG } from './_estimado.js?v=7c353f878d';
 
 const D = 299, E = 15, R = 11, YC = 114.5;                       // tabla, espesor, caño y distancia de las columnas al centro
 const E33 = 330, E15 = 155, ZB = REG + 60, Z2 = ZB + E + E33;    // largos con sus tapas: 33 y 15,5 cm (los de la bolsa)

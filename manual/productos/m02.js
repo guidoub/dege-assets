@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, volcar } from './_estimado.js?v=5d7dc0b4e4';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, volcar } from './_estimado.js?v=7c353f878d';
 
 const W = 450, D = 300, E = 15, H = 660, ZT = H - E, R = 11, EB = 3;
 const XS = [195, -195], YS = [-125, -65], C = XS.flatMap((x, i) => YS.map((y, j) => ({ k: `${i}${j}`, x, y })));

@@ -1,5 +1,5 @@
 
-import { herrajes } from './_estimado.js?v=5d7dc0b4e4';
+import { herrajes } from './_estimado.js?v=7c353f878d';
 const TAPA = 3, BASE = 4.75;
 const H = BASE + 640 + TAPA;           // 648 (la ficha dice 66 cm)
 const XC = 85, R_CANO = 14.5;

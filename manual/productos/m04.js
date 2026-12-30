@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, volcar } from './_estimado.js?v=5d7dc0b4e4';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, volcar } from './_estimado.js?v=7c353f878d';
 
 const W = 1598, D = 300, E = 15, H = 220, U0 = 400, U1 = 1198, R = 11, LC = 116;
 const X = (u) => W / 2 - u, Y = (d) => d - D / 2;
@@ -103,7 +103,7 @@ export default {
     finCuerpo: 'Los controles y los cables, detrás de la puerta; a los costados, libros, plantas o la consola.',
     finTip: 'Cada tanto, repasá los 4 tornillos de la pared. ¡Mandanos una foto cuando lo tengas armado!',
   }),
-  cotas: { w: 160, d: 30, h: 22, unidad: 'cm', caja: [-W / 2, W / 2, -D / 2, D / 2, 0, H], lineas: [
+  cotas: { w: 160, d: 30, h: 22, unidad: 'cm', llenar: .62, caja: [-W / 2, W / 2, -D / 2, D / 2, 0, H], lineas: [
     [[W / 2, D / 2, 0], [-W / 2, D / 2, 0], [0, 60, 0], 160],
     [[-W / 2, D / 2, ZD], [-W / 2, -D / 2, ZD], [-60, 0, 0], 30],
     [[W / 2, D / 2, 0], [W / 2, D / 2, H], [70, 0, 0], 22],

@@ -1,4 +1,4 @@
-import { cumo } from './_cumo.js?v=5d7dc0b4e4';
+import { cumo } from './_cumo.js?v=7c353f878d';
 export default cumo({
   id: 'sc03-rack', codigo: 'SC03', nombre: 'Rack de TV', cabecera: 'Rack de TV', sust: 'rack', art: 'el',
   tienda: 'https://dege.com.ar/productos/rack-de-tv-estanteria-horizontal/', celdas: [[0, 0], [-1, 0], [-2, 0]], medidas: { w: 111, h: 38.7 },

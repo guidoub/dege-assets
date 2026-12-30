@@ -1,5 +1,5 @@
-import { herrajes } from './_estimado.js?v=5d7dc0b4e4';
-import { rigido, Ry } from './_rigido.js?v=5d7dc0b4e4';
+import { herrajes } from './_estimado.js?v=7c353f878d';
+import { rigido, Ry } from './_rigido.js?v=7c353f878d';
 const NA = 8;
 const H = 640, MIN = 570, MAX = 700, Z_C = 440;
 const LADOS = [['izq', -1], ['der', 1]];

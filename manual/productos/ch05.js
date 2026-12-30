@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja } from './_estimado.js?v=5d7dc0b4e4';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja } from './_estimado.js?v=7c353f878d';
 
 const W = 800, H = 800, D = 165, T = 2, XP = 200, ALA = 30, FP = 100;   // parantes a ±20 cm; ala de pared 3 cm; ala con ranuras 10 cm
 const N = 13, PASO = 57, RAN = Array.from({ length: N }, (_, i) => 48 + i * PASO), YB = 14;   // ranuras: entran desde adelante y suben atrás

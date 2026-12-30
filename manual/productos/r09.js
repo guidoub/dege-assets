@@ -1,4 +1,4 @@
-import { industrial, modulo } from './_industrial.js?v=5d7dc0b4e4';
+import { industrial, modulo } from './_industrial.js?v=7c353f878d';
 
 export default industrial({
   id: 'r09', codigo: 'R09', tipo: 'rack', nombre: 'Rack de TV', cabecera: 'Rack de TV R09', sust: 'rack', art: 'el',

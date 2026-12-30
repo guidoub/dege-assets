@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, textos, marca, MATS, cil, caja, perfil } from './_estimado.js?v=5d7dc0b4e4';
-import { rigido, prefijo, punto, Rx, Rz } from './_rigido.js?v=5d7dc0b4e4';
+import { manta, mover, herrajes, textos, marca, MATS, cil, caja, perfil } from './_estimado.js?v=7c353f878d';
+import { rigido, prefijo, punto, Rx, Rz } from './_rigido.js?v=7c353f878d';
 
 const T = 2, PANEL = 260, PATA = 306, AN = 34.7 * Math.PI / 180, SA = Math.sin(AN), CA = Math.cos(AN);
 const ZD = T + PATA * CA, ALTO = ZD + PANEL;       // doblez a 253,6 · alto 513,6

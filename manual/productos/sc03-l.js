@@ -1,4 +1,4 @@
-import { cumo } from './_cumo.js?v=5d7dc0b4e4';
+import { cumo } from './_cumo.js?v=7c353f878d';
 export default cumo({
   id: 'sc03-l', codigo: 'SC03', nombre: 'Estantería en L', cabecera: 'Estantería en L', sust: 'estantería', art: 'la',
   tienda: 'https://dege.com.ar/productos/estanteria-en-l/', celdas: [[0, 0], [1, 0], [1, 1]], medidas: { w: 74.8, h: 74.8 },
