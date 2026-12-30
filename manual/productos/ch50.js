@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=cb85631e72';
-import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=cb85631e72';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=5d7dc0b4e4';
+import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=5d7dc0b4e4';
 
 const NA = 7, paso = P_(NA, { yaw: -28, pitch: 20 }), M = () => manta(1060, 1000);
 const ordenPiezas = () => [

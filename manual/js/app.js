@@ -1,14 +1,14 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=cb85631e72";
-import { IC, GRUPO_IC } from "./iconos.js?v=cb85631e72";
+import { Motor } from "./motor3d.js?v=5d7dc0b4e4";
+import { IC, GRUPO_IC } from "./iconos.js?v=5d7dc0b4e4";
 
 const qs = new URLSearchParams(location.search);
 // página para clientes (manuales.dege.com.ar/<id>): cada manual trae window.MANUAL_CLIENTE = { id } y no muestra el desplegable del equipo
 const CLIENTE = window.MANUAL_CLIENTE || null;
 const ID = (CLIENTE?.id || qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=cb85631e72`)).default;
+const P = (await import(`../productos/${ID}.js?v=5d7dc0b4e4`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
 // Reseña en Google: el mismo link de las difusiones.
@@ -72,7 +72,8 @@ const bars = [...document.querySelectorAll("[data-bars] i")];
 
 // ── motor ──
 const motor = new Motor($("[data-canvas]"), P);
-S.forEach((_, i) => motor.construir(i));
+// Cada escena se arma al llegar, y la siguiente se adelanta con el equipo libre: los racks grandes suman miles de mallas.
+const adelantar = (i) => i <= S.length - 1 && !motor.escenas[i] && (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => motor.construir(i), { timeout: 1500 });
 
 let cur = 0, dir = 1, fase = null, mv = {}, clock = 0, raf = 0, last = 0, spin = 0, drag = null;
 let paused = false, loopT = 0, big = store.get(KEY + ":big") === "1", focusBox = null, freeCam = false, refitUntil = 0;
@@ -486,6 +487,7 @@ function setStep(i, opt = {}) {
   if (cur === 0 && i > 0) view.ready = false;
   dir = i >= cur ? 1 : -1;
   cur = i;
+  motor.construir(i); adelantar(i + 1);
   const s = S[cur];
   target.yaw = s.vista.yaw; target.pitch = s.vista.pitch;
   story.dataset.kind = cur === 0 ? "cover" : cur === LAST ? "done" : "step";

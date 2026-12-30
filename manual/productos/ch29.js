@@ -1,4 +1,4 @@
-import { herrajes } from './_estimado.js?v=cb85631e72';
+import { herrajes } from './_estimado.js?v=5d7dc0b4e4';
 const NA = 5;
 const APOYOS = [['curva', -122.5, 0], ['adelante', -25, 97.5], ['atras', -25, -97.5]];
 const FIELTROS = [[122.5, 97.5], [122.5, -97.5], [-94, 69], [-94, -69]];

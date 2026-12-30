@@ -1,20 +1,20 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja } from './_estimado.js?v=cb85631e72';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja } from './_estimado.js?v=5d7dc0b4e4';
 
-const W = 800, H = 800, D = 165, T = 2, XR = 180, RW = 40;   // rieles a ±18 cm del centro, de 4 cm de ancho
-const ZS = [110, 400, 690];                                    // altura de los 3 estantes (se pueden cambiar de ranura)
-const FIJ = [[XR, 760], [XR, 60], [-XR, 760], [-XR, 60]];       // perforaciones para amurar (arriba y abajo de cada riel)
-const XZ = [90, 0, 0];
-
-const arcos = (pts, cu, cv, r, a0, a1, n = 6) => { for (let k = 0; k <= n; k++) { const a = (a0 + (a1 - a0) * k / n) * Math.PI / 180; pts.push([cu + r * Math.cos(a), cv + r * Math.sin(a)]); } };
-const rr = (u0, u1, v0, v1, r) => { const p = []; arcos(p, u1 - r, v0 + r, r, -90, 0); arcos(p, u1 - r, v1 - r, r, 0, 90); arcos(p, u0 + r, v1 - r, r, 90, 180); arcos(p, u0 + r, v0 + r, r, 180, 270); return p; };
-const ranuras = (x) => Array.from({ length: 13 }, (_, i) => ({ x, y: 115 + i * 48, w: 30, d: 4, r: 2, giro: -28 })).filter((h) => Math.abs(h.y - 760) > 25 && Math.abs(h.y - 60) > 25);
-const riel = (s) => ({ id: 'riel.' + (s > 0 ? 'i' : 'd'), tipo: 'perfil', puntos: rr(s * XR - RW / 2, s * XR + RW / 2, 0, H, 4), pos: [0, T, 0], z0: 0, z1: T, mat: 'chapa', rotacion: XZ,
-  huecos: [...ranuras(s * XR), ...FIJ.filter(([x]) => Math.sign(x) === s).map(([x, z]) => ({ x, y: z, w: 6, d: 6, r: 3 }))] });
-const rieles = () => [riel(1), riel(-1)];
+const W = 800, H = 800, D = 165, T = 2, XP = 200, ALA = 30, FP = 100;   // parantes a ±20 cm; ala de pared 3 cm; ala con ranuras 10 cm
+const N = 13, PASO = 57, RAN = Array.from({ length: N }, (_, i) => 48 + i * PASO), YB = 14;   // ranuras: entran desde adelante y suben atrás
+const ZS = [RAN[1], RAN[6], RAN[11]];
+const FIJ = [1, -1].flatMap((s) => [760, 420, 40].map((z) => [s * (XP - ALA / 2), z]));
+const XZ = [90, 0, 0], YZ = [90, 90, 0];
+const rr = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+const costado = () => { const p = [[0, 0], [FP, 0]]; for (const z of RAN) p.push([FP, z - 1], [YB - 1, z - 1], [YB - 1, z + 21], [YB + 4, z + 21], [YB + 4, z + 4], [FP, z + 4]); return [...p, [FP, H], [0, H]]; };
+const riel = (s) => { const id = 'riel.' + (s > 0 ? 'i' : 'd'), x = s * XP; return [
+  { id: id + '.pared', tipo: 'perfil', puntos: rr(Math.min(x, x - s * ALA), Math.max(x, x - s * ALA), 0, H), pos: [0, T, 0], z0: 0, z1: T, mat: 'chapa', rotacion: XZ, huecos: FIJ.filter(([fx]) => fx * s > 0).map(([fx, z]) => ({ x: fx, y: z, w: 6, d: 6, r: 3 })) },
+  { id: id + '.ranuras', tipo: 'perfil', puntos: costado(), pos: [x - 1, T, 0], z0: 0, z1: T, mat: 'chapa', rotacion: YZ },
+]; };
+const rieles = () => [...riel(1), ...riel(-1)];
 const estante = (i, z, dy = 0) => [
-  caja(`est${i}.piso`, -W / 2, W / 2, T * 2 + dy, T * 2 + D + dy, z, T),
-  { id: `est${i}.frente`, tipo: 'perfil', puntos: rr(-W / 2, W / 2, 0, 18, 2), pos: [0, T * 2 + D + dy, z], z0: 0, z1: T, mat: 'chapa', rotacion: XZ },
-  { id: `est${i}.atras`, tipo: 'perfil', puntos: rr(-W / 2, W / 2, 0, 22, 2), pos: [0, T * 3 + dy, z], z0: 0, z1: T, mat: 'chapa', rotacion: XZ },
+  caja(`est${i}.piso`, -W / 2, W / 2, T + YB + dy, T + YB + D + dy, z, T),
+  caja(`est${i}.atras`, -W / 2, W / 2, T + YB + dy, T + YB + T + dy, z + T, 17),
 ];
 const estantes = () => ZS.flatMap((z, i) => estante(i, z));
 
@@ -30,84 +30,79 @@ const completa = () => [pared(), ...tarugos(), ...rieles(), ...tornillos(), ...e
 
 const NA = 6, paso = P_(NA, { yaw: -24, pitch: 10 });
 const ordenPiezas = () => [
-  manta(1150, 760),
-  ...[0, 1, 2].flatMap((i) => estante('x', 0).map((p) => ({ ...p, id: `pz.1.${i}.${p.id.split('.')[1]}`, pos: [p.pos[0] + 120, p.pos[1] - 330 + i * 190, p.pos[2] + i * 0] }))),
-  { id: 'rotulo.1', tipo: 'texto', txt: '1 · ESTANTES ×3', pos: [120, 300, .3], alto: 28 },
-  ...[1, -1].map((s, i) => ({ ...riel(s), id: 'pz.2.' + i, pos: [-430 + i * 70 - s * XR, 0, 0], rotacion: undefined, puntos: rr(-RW / 2 + s * XR, RW / 2 + s * XR, -H / 2, H / 2, 4), huecos: undefined })),
-  { id: 'rotulo.2', tipo: 'texto', txt: '2 · RIELES ×2', pos: [-395, -440, .3], alto: 24 },
+  manta(1320, 960),
+  ...[0, 1, 2].flatMap((i) => estante('x', 0).map((p) => ({ ...p, id: `pz.1.${i}.${p.id.split('.')[1]}`, pos: [p.pos[0] + 170, p.pos[1] - 340 + i * 210, p.pos[2]] }))),
+  { id: 'rotulo.1', tipo: 'texto', txt: '1 · ESTANTES ×3', pos: [120, 330, .3], alto: 28 },
+  ...[0, 1].flatMap((i) => [caja(`pz.2.${i}.pared`, -400 - i * 110, -398 - i * 110, -H / 2, H / 2, 0, ALA), { id: `pz.2.${i}.ranuras`, tipo: 'perfil', puntos: costado().map(([a, z]) => [-400 - i * 110 - a * .9, z - H / 2]).reverse(), pos: [0, 0, 0], z0: 0, z1: T, mat: 'chapa' }]),
+  { id: 'rotulo.2', tipo: 'texto', txt: '2 · PARANTES ×2', pos: [-500, -440, .3], alto: 24 },
 ];
 
 export default {
-  id: 'ch05', version: 1, pasosManual: NA, estimado: true,
+  id: 'ch05', version: 2, pasosManual: NA,
   marca: marca('https://dege.com.ar/productos/estanteria-flotante-fm0hd/', ['#A7AC94', '#ffffff', '#e9e4d6', '#3a3a3a']),
   materiales: MATS('#A9AE97'),
-  inventario: [{ id: 'B', n: 4, label: 'B · Tarugos n° 6' }, { id: 'A', n: 4, label: 'A · Tornillos' }],
-  herramientas: [{ id: 'taladro', n: 1, label: 'Taladro con mecha n° 6', incluida: false }, { id: 'phillips', n: 1, label: 'Destornillador Phillips', incluida: false }],
+  inventario: [{ id: 'B', n: 6, label: 'B · Tarugos n° 6' }, { id: 'A', n: 6, label: 'A · Tornillos' }],
+  herramientas: [{ id: 'taladro', n: 1, label: 'Taladro con mecha de 6 mm', incluida: false }, { id: 'phillips', n: 1, label: 'Destornillador Phillips', incluida: false }],
   textos: textos({
     nombre: 'Estantería flotante', codigo: 'CH05', cabecera: 'Estantería flotante CH05', sust: 'estantería', art: 'la',
-    ladoCuerpo: 'Dos rieles ranurados en la pared y tres estantes que se enganchan a la altura que quieras. Seguí los pasos y girá el modelo.',
-    datos: [['layers', '5 piezas', '+ 8 herrajes'], ['steps', `${NA} pasos`, 'taladro y destornillador'], ['box', '80 × 80', 'cm · ancho y alto']],
-    momTitulo: 'Tu estantería,<br><em>en la pared</em>', momCuerpo: 'Primero los dos rieles, después los estantes. Vas a necesitar un taladro con mecha n° 6, un destornillador y un nivel.',
-    tips: [['space', 'Elegí la pared', 'Que no pasen caños ni cables por donde vas a agujerear'], ['kids', 'Usá un nivel', 'Los dos rieles tienen que quedar a la misma altura'], ['time', 'Sin apuro', 'Seguí los pasos en orden'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
+    ladoCuerpo: 'Dos parantes ranurados en la pared y tres estantes que entran de costado, a la altura que quieras. Seguí los pasos y girá el modelo.',
+    datos: [['layers', '5 piezas', '+ 12 herrajes'], ['steps', `${NA} pasos`, 'taladro y destornillador'], ['box', '80 × 80', 'cm · ancho y alto']],
+    momTitulo: 'Tu estantería,<br><em>en la pared</em>', momCuerpo: 'Primero los dos parantes, después los estantes. Vas a necesitar un taladro con mecha de 6 mm, un destornillador, un metro y un nivel.',
+    tips: [['space', 'Elegí la pared', 'Que no pasen caños ni cables por donde vas a agujerear'], ['kids', 'Usá un nivel', 'Los dos parantes tienen que quedar a la misma altura'], ['time', 'Sin apuro', 'Seguí los pasos en orden'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
     finCuerpo: 'Plantas, libros y lo que quieras mostrar. Los estantes se pueden cambiar de ranura cuando quieras.',
     finTip: 'Antes de cargarla, tirá suave de cada estante: tiene que quedar firme. ¡Mandanos una foto cuando la tengas armada!',
   }),
-  cotas: { w: 80, d: 16.5, h: 80, unidad: 'cm', caja: [-W / 2, W / 2, 0, D + 6, 0, H], lineas: [
+  cotas: { w: 80, d: 16.5, h: 80, unidad: 'cm', caja: [-W / 2, W / 2, 0, D + 16, 0, H], lineas: [
     [[W / 2, 2, H], [-W / 2, 2, H], [0, 0, 70], 80],
-    [[-W / 2, 0, ZS[0]], [-W / 2, D + 6, ZS[0]], [-70, 0, 0], 16.5],
-    [[XR + 30, 2, 0], [XR + 30, 2, H], [260, 0, 0], 80],
+    [[-W / 2, 0, ZS[0]], [-W / 2, D + 16, ZS[0]], [-70, 0, 0], 16.5],
+    [[XP, 2, 0], [XP, 2, H], [270, 0, 0], 80],
   ] },
   escenas: [
     { id: 'portada', grupo: 'Portada', vista: { yaw: -22, pitch: 12 }, piezas: [...rieles(), ...estantes()], mueven: [] },
     {
       id: 'orden', grupo: 'Antes de empezar', titulo: 'Ordená las piezas', titular: 'Revisá que estén todas',
-      subs: { a: ['Sacá todo de la caja: 3 estantes y 2 rieles.', 'El número es el que vas a ver en cada paso.'], b: [], tip: 'Los rieles son las tiras largas con ranuras.' },
-      usa: ['1 · Estantes ×3', '2 · Rieles ×2'],
-      elegir: [{ m: ['pz.1'], t: 'Son los 3 estantes, iguales.' }, { m: ['pz.2'], t: 'Son los 2 rieles: van atornillados a la pared.' }],
+      subs: { a: ['Sacá todo de la caja: 3 estantes y 2 parantes.', 'El número es el que vas a ver en cada paso.'], b: [], tip: 'Los parantes son las piezas largas con ranuras.' },
+      usa: ['1 · Estantes ×3', '2 · Parantes ×2'],
+      elegir: [{ m: ['pz.1'], t: 'Son los 3 estantes, iguales.' }, { m: ['pz.2'], t: 'Son los 2 parantes: van atornillados a la pared.' }],
       cuenta: { fijo: '5 piezas · 2 tipos' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 64 }, piezas: ordenPiezas(), resaltar: ['pz.2'], mueven: [mover('pz.2', 60)],
     },
     {
       id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de empezar',
-      subs: { a: ['Son 4 tornillos A y 4 tarugos B.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El taladro y el destornillador no vienen en la caja.' },
-      usa: ['Taladro con mecha n° 6 (no incluido)', 'Destornillador (no incluido)'], check: [[4, 'A · Tornillos'], [4, 'B · Tarugos n° 6']],
-      cuenta: { fijo: '8 herrajes' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'A', n: 4, tipo: 'tornillo' }, { letra: 'B', n: 4, tipo: 'tarugo' }], false), resaltar: ['h.A'], mueven: [mover('h.A', 60)],
+      subs: { a: ['Son 6 tornillos A y 6 tarugos B.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El taladro y el destornillador no vienen en la caja.' },
+      usa: ['Taladro con mecha de 6 mm (no viene)', 'Destornillador Phillips (no viene)'], check: [[6, 'A · Tornillos'], [6, 'B · Tarugos n° 6']],
+      cuenta: { fijo: '12 herrajes' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
+      piezas: herrajes([{ letra: 'A', n: 6, tipo: 'tornillo' }, { letra: 'B', n: 6, tipo: 'tarugo' }], false), resaltar: ['h.A'], mueven: [mover('h.A', 60)],
     },
-    paso(1, 'marcar', 'Presentá los rieles y marcá', [
-      'Apoyá un estante en la pared con un nivel arriba: te marca dónde van los rieles.',
-      'Presentá cada riel, derecho, y marcá sus dos perforaciones.',
-    ], [pared(), ...rieles(), ...marcas()], {
-      usa: ['2 · Rieles', 'Nivel y lápiz'], titular: 'Los dos rieles a la misma altura', resaltar: ['marca'], unir: ['pared'], encuadrarTodo: true,
-      subs: { a: ['Apoyá un estante en la pared con un nivel arriba: te marca dónde van los rieles.', 'Presentá cada riel, derecho, y marcá sus dos perforaciones.'], b: [], tip: 'Entre riel y riel quedan 36 cm (a confirmar con fábrica).' },
-      mueven: [mover('riel', 100, [0, 1, 0], 0)],
+    paso(1, 'marcar', 'Marcá la pared', [], [pared(), ...rieles(), ...marcas()], {
+      usa: ['2 · Parantes ×2', 'Metro, nivel y lápiz'], titular: 'Parantes a 40 cm uno del otro', resaltar: ['riel', 'marca'], unir: ['pared'], encuadrarTodo: true,
+      subs: { a: ['Apoyá un parante en la pared, derecho, con el borde de arriba a 1,80 m del piso.', 'Marcá sus 3 agujeros.', 'Hacé lo mismo con el otro, a 40 cm y a la misma altura.'], b: [], tip: 'A esa altura los agujeros quedan a 1,04, 1,42 y 1,76 m del piso. Si la querés más alta o más baja, mové los dos por igual.' },
+      mueven: [mover('riel', 120, [0, 1, 0], 0)],
     }),
-    paso(2, 'agujerear', 'Agujereá la pared', ['Sacá los rieles y agujereá en cada marca con una mecha n° 6.'], [pared(), ...marcas(), ...agujeros()], {
-      usa: ['Taladro con mecha n° 6'], titular: 'Mecha n° 6 en cada marca', resaltar: ['agujero'], sinFantasma: true, encuadrarTodo: true,
-      subs: { a: ['Sacá los rieles y agujereá en cada marca con una mecha n° 6.'], b: [], tip: 'Revisá que por ahí no pasen caños ni cables.' },
+    paso(2, 'agujerear', 'Agujereá la pared', [], [pared(), ...marcas(), ...agujeros()], {
+      usa: ['Taladro con mecha de 6 mm'], titular: 'Mecha de 6 mm en cada marca', resaltar: ['agujero'], sinFantasma: true, encuadrarTodo: true,
+      subs: { a: ['Sacá los parantes y agujereá en las 6 marcas con una mecha de 6 mm.'], b: [], tip: 'Revisá que por ahí no pasen caños ni cables.' },
       mueven: [mover('agujero', 30, [0, 1, 0], 0)],
     }),
     paso(3, 'tarugos', 'Los tarugos', ['Meté un tarugo B en cada agujero, hasta que quede al ras.'], [pared(), ...agujeros(), ...tarugos()], {
-      usa: ['B · Tarugos ×4'], hw: { B: 4 }, titular: 'Al ras de la pared', resaltar: ['B'], sinFantasma: true, encuadrarTodo: true,
+      usa: ['B · Tarugos ×6'], hw: { B: 6 }, titular: 'Al ras de la pared', resaltar: ['B'], sinFantasma: true, encuadrarTodo: true,
       mueven: [mover('B', 70, [0, 1, 0], 0)],
     }),
-    paso(4, 'rieles', 'Atornillá los rieles', ['Apoyá cada riel con sus perforaciones sobre los tarugos.'], [pared(), ...tarugos(), ...rieles(), ...tornillos()], {
-      usa: ['2 · Rieles', 'A · Tornillos ×4', 'Destornillador'], hw: { A: 4 }, titular: 'Dos tornillos por riel', resaltar: ['riel', 'A'], sinFantasma: true, encuadrarTodo: true,
-      subs: { a: ['Apoyá cada riel con sus perforaciones sobre los tarugos.'], b: ['Poné un tornillo A en cada perforación y ajustalo hasta que el riel quede firme.'], tip: '' },
-      mueven: [mover('riel', 120, [0, 1, 0], 0), mover('A', 60, [0, 1, 0], .6)],
-      fases: { pieza: ['riel'], hw: HW_A, retener: ['A'], ocultarEnA: HW_A, ref: 'A.0', vistaB: { yaw: -16, pitch: 8 }, titularB: 'Un tornillo en cada perforación', herramienta: { tipo: 'phillips', pos: [FIJ[0][0], T * 2 + 2.4, FIJ[0][1]], eje: [0, 1, 0] } },
+    paso(4, 'rieles', 'Atornillá los parantes', [], [pared(), ...tarugos(), ...rieles(), ...tornillos()], {
+      usa: ['2 · Parantes ×2', 'A · Tornillos ×6', 'Destornillador Phillips'], hw: { A: 6 }, titular: 'El borde con ranuras, hacia adelante', resaltar: ['riel', 'A'], sinFantasma: true, encuadrarTodo: true,
+      subs: { a: ['Apoyá cada parante con sus agujeros sobre los tarugos.', 'El ala con los agujeros va contra la pared; la de las ranuras, hacia adelante.'], b: ['Poné primero el tornillo de arriba, después el de abajo y al final el del medio.', 'Ajustalos hasta que el parante quede firme.'], tip: 'La parte de atrás de las ranuras sube: si queda hacia abajo, el parante está al revés.' },
+      mueven: [mover('riel', 140, [0, 1, 0], 0), mover('A', 60, [0, 1, 0], .6)],
+      fases: { pieza: ['riel'], hw: HW_A, retener: ['A'], ocultarEnA: HW_A, ref: 'A.0', vistaB: { yaw: -34, pitch: 10 }, titularB: 'Arriba, abajo y al medio', herramienta: { tipo: 'phillips', pos: [FIJ[0][0], T * 2 + 2.4, FIJ[0][1]], eje: [0, 1, 0] } },
+      vista: { yaw: -34, pitch: 12 },
     }),
-    paso(5, 'estantes', 'Enganchá los estantes', [
-      'Inclinado, meté la pestaña de atrás de un estante en las ranuras de los dos rieles.',
-      'Bajalo hasta que quede derecho y trabado. Repetí con los otros dos.',
-    ], completa(), {
-      usa: ['1 · Estantes ×3'], titular: 'Inclinado, y después lo bajás', resaltar: ['est0', 'est1', 'est2'], unir: ['riel'], encuadrarTodo: true,
+    paso(5, 'estantes', 'Los estantes', [], completa(), {
+      usa: ['1 · Estantes ×3', 'A mano'], titular: 'Entran de costado, por las ranuras', resaltar: ['est0', 'est1', 'est2'], unir: ['riel'], encuadrarTodo: true,
       cuenta: { de: 'est', n: 3, txt: 'Estante', fin: '3 estantes en su lugar' },
-      subs: { a: ['Inclinado, meté la pestaña de atrás de un estante en las ranuras de los dos rieles.', 'Bajalo hasta que quede derecho y trabado. Repetí con los otros dos.'], b: [], tip: 'Usá la misma ranura en los dos rieles para que el estante quede derecho.' },
-      mueven: ZS.map((z, i) => mover(`est${i}`, 120, [0, 1, 0], i * .4)),
+      subs: { a: ['Con el borde doblado hacia atrás y hacia arriba, meté el estante de costado por la ranura de un parante.', 'Seguí deslizándolo hasta que pase por el otro y quede centrado.', 'Repetí con los otros dos.'], b: [], tip: 'Usá la misma ranura en los dos parantes para que el estante quede derecho.' },
+      mueven: ZS.map((z, i) => mover(`est${i}`, 420, [1, 0, 0], i * .5)), vista: { yaw: -30, pitch: 16 },
     }),
-    paso(6, 'revisar', 'Revisá que esté firme', ['Tirá suave de cada estante: no se tiene que soltar.', 'Si un riel se mueve, ajustá sus tornillos.'], completa(), {
-      usa: ['Destornillador'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['A'], encuadrarTodo: true, vista: { yaw: -34, pitch: 14 },
+    paso(6, 'revisar', 'Revisá que esté firme', ['Tirá suave de cada estante: no se tiene que salir.', 'Si un parante se mueve, ajustá sus tornillos.'], completa(), {
+      usa: ['Destornillador Phillips'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['riel'], encuadrarTodo: true, vista: { yaw: -34, pitch: 14 },
     }),
-    { id: 'fin', grupo: 'Listo', vista: { yaw: -22, pitch: 12 }, piezas: completa(), mueven: [] },
+    { id: 'fin', grupo: 'Listo', vista: { yaw: -26, pitch: 14 }, piezas: completa(), mueven: [] },
   ],
 };

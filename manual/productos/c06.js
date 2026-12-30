@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=cb85631e72';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=5d7dc0b4e4';
 
 const W = 667.7, D = 448, E = 15, Z1 = REG + 60, Z2 = Z1 + E + 265;
 const P = { a: [300, 190], b: [-300, 190], c: [300, -190], d: [-300, -190] }, K = Object.keys(P);
@@ -27,7 +27,7 @@ const ordenPiezas = () => [
 ];
 
 export default {
-  id: 'c06', codigo: 'C06', version: 1, pasosManual: NA, estimado: true,
+  id: 'c06', codigo: 'C06', version: 1, pasosManual: NA,
   marca: marca('https://dege.com.ar/productos/mesa-ratona-industrial1/', ['#C8995B', '#1d1d1b', '#ffffff', '#e9e4d6']),
   materiales: MATS('#232323', { madera: { color: '#C99A5E' } }),
   inventario: [{ id: 'C', n: 4, label: 'C · Regatones' }, { id: 'B', n: 4, label: 'B · Espárragos' }, { id: 'A', n: 4, label: 'A · Tornillos Allen' }],
@@ -61,6 +61,7 @@ export default {
     },
     paso(1, 'patas', 'Las patas', ['Enroscá un regatón C en una punta de cada pata.', 'En la otra punta, enroscá un espárrago B hasta la mitad.'], [manta(), ...s1()], {
       usa: ['3 · Patas ×4', 'C · Regatones ×4', 'B · Espárragos ×4'], hw: { C: 4, B: 4 }, titular: 'Regatón abajo, espárrago arriba', resaltar: ['reg', 'esp'], unir: ['pie'],
+      subs: { a: ['Enroscá un regatón C en una punta de cada pata.', 'En la otra punta, enroscá un espárrago B hasta la mitad.'], b: [], tip: 'Si el regatón ya viene puesto, seguí con el espárrago.' },
       mueven: [mover('reg', 40, [0, 0, -1], 0), mover('esp', 70, [0, 0, 1], .5)], vista: { yaw: -24, pitch: 30 },
     }),
     paso(2, 'estante', 'El estante', ['Apoyá una tabla haciendo coincidir cada espárrago con su agujero.'], [manta(), ...s2()], {

@@ -6,6 +6,13 @@ export const manta = (w = 900, d = 760, extra = {}) => ({ id: 'manta', tipo: 'ma
 export const mover = (p, recorrido = 120, dir = [0, 0, 1], demora = 0) => ({ nombre: [].concat(p).join('+'), p, recorrido, dir, demora });
 export const agujero = (x, y, d = 8.5) => ({ x, y, w: d, d, r: d / 2 });
 
+export const volcar = (piezas, h, baja = 0) => piezas.map((p) => {
+  const [px, py, pz = 0] = p.pos || [0, 0, 0];
+  if (p.tipo === 'cilindro') { const e = p.eje || [0, 0, 1]; return { ...p, pos: [-px, py, h - pz - baja], eje: [-e[0], e[1], -e[2]] }; }
+  const parado = !!p.rotacion, sv = parado ? -1 : 1;   // perfil parado [90,0,0]: el dibujo está en XZ
+  return { ...p, puntos: p.puntos.map(([u, v]) => [-u, sv * v]), huecos: (p.huecos || []).map((q) => ({ ...q, x: -q.x, y: sv * q.y })), pos: [-px, py, parado ? h - pz - baja : h - pz - p.z1 - p.z0 - baja] };
+});
+
 export function barra(id, a, b, r, mat = 'chapa') {
   const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...v);
   return cil(id, a, L, r, mat, { eje: v.map((n) => n / L) });
@@ -49,7 +56,7 @@ export const llave = (x, y) => [
 
 export function herrajes(grupos, conLlave = true, extra = {}) {
   const porFila = (n) => (n > 9 ? 5 : 3);
-  const items = [...grupos.map((g) => ({ g, filas: g.piezas ? 1 : Math.ceil(g.n / porFila(g.n)) })), ...(conLlave ? [{ llave: 1, filas: 2 }] : []), ...(extra.fija ? [{ fija: 1, filas: 3 }] : []), ...(extra.destornillador ? [{ destor: 1, filas: 3 }] : [])];
+  const items = [...grupos.map((g) => ({ g, filas: g.piezas ? 1 : Math.ceil((g.muestra || g.n) / porFila(g.muestra || g.n)) })), ...(conLlave ? [{ llave: 1, filas: 2 }] : []), ...(extra.fija ? [{ fija: 1, filas: 3 }] : []), ...(extra.destornillador ? [{ destor: 1, filas: 3 }] : [])];
   const nk = items.length, cols = nk >= 6 ? Math.ceil(nk / 2) : nk, sep = nk < 3 ? 105 : 125;
   const hileras = [items.slice(0, cols), items.slice(cols)].filter((h) => h.length);
   const alto = hileras.map((h) => Math.max(...h.map((it) => it.filas)) * 50 + 95), total = alto.reduce((a, b) => a + b, 0), D = Math.max(250, total + 30), out = [];
@@ -62,7 +69,7 @@ export function herrajes(grupos, conLlave = true, extra = {}) {
       if (it.llave) { out.push(...llave(cx + 10, y0 - 62)); return rot('llave', extra.rotuloLlave || 'LLAVE'); }
       if (it.destor) { out.push(cil('destor.vastago', [cx, y0 - 140, 10], 80, 2.6, 'acero', { eje: [0, 1, 0], seg: 14 }), cil('destor.mango', [cx, y0 - 60, 10], 85, 10, 'mango', { eje: [0, 1, 0], seg: 20 })); return rot('destor', extra.destornillador); }
       if (it.fija) { const a = y0 - 105; out.push(caja('fija.mango', cx - 6, cx + 6, a, a + 100, 0, 3, 'zinc'), caja('fija.cabeza', cx - 12, cx + 12, a + 100, a + 114, 0, 3, 'zinc'), caja('fija.boca.0', cx - 12, cx - 6, a + 114, a + 128, 0, 3, 'zinc'), caja('fija.boca.1', cx + 6, cx + 12, a + 114, a + 128, 0, 3, 'zinc')); return rot('fija', extra.fija); }
-      const { letra, n, tipo, largo, piezas } = it.g;
+      const { letra, tipo, largo, piezas, muestra } = it.g, n = muestra || it.g.n;   // muestra: dibuja unos pocos y escribe «F ×48» (bolsas con muchos iguales)
       if (piezas) out.push(...piezas(cx, y0));
       else for (let i = 0; i < n; i++) {
         const pf = porFila(n), fila = Math.floor(i / pf), ult = Math.min(pf, n - fila * pf), x = cx + ((ult - 1) / 2 - (i % pf)) * (pf > 3 ? 22 : 36), y = y0 - fila * 50, id = `h.${letra}.${i}`;
@@ -78,7 +85,7 @@ export function herrajes(grupos, conLlave = true, extra = {}) {
           out.push(cil(id + '.cana', [x, y - l / 2, rc], l, fino ? 2.5 : 3.2, 'zinc', { eje: [0, 1, 0], seg: 14 }), cil(id + '.cabeza', [x, y - l / 2, rc], fino ? 3 : 5, rc, 'negro', { eje: [0, -1, 0], seg: 24 }));
         }
       }
-      rot(letra, letra);
+      rot(letra, muestra || it.g.conCantidad ? `${letra} ×${it.g.n}` : letra);
     });
   });
   return [manta(nk < 3 ? 280 : Math.max(420, sep * cols + 60), D, { lineas: 0 }), ...out];

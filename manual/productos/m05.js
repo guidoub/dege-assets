@@ -1,10 +1,10 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG } from './_estimado.js?v=cb85631e72';
+import { manta, mover, herrajes, perfil, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG } from './_estimado.js?v=5d7dc0b4e4';
 
 const W = 667.7, D = 299, E = 15, H = 1670, R_CANO = 14.5;
 const P = { fi: [310, 125], fd: [-310, 125], ti: [310, -125], td: [-310, -125] }, K = Object.keys(P);
 const [PX, PY] = [240, 0];
 const Z1 = REG + 60, Z2 = Z1 + E + 325, ZP = Z2 + E;
-const TRAMOS = [673, 151, 151, 151, 90], ZT = TRAMOS.map((_, i) => ZP + TRAMOS.slice(0, i).reduce((a, b) => a + b, 0));
+const TRAMOS = [673, 151, 151, 151, 90], EG = 2.5, ZT = TRAMOS.map((_, i) => ZP + i * EG + TRAMOS.slice(0, i).reduce((a, b) => a + b, 0));   // EG: espesor de cada chapita gancho
 const ZTOP = ZT[4] + TRAMOS[4];
 const hueco = ([x, y]) => ({ x, y, w: 8.5, d: 8.5, r: 4.25 });
 const tabla = (id, z, quinto = false) => ({ ...caja(id, -W / 2, W / 2, -D / 2, D / 2, z, E, 'madera'), huecos: [...K.map((k) => hueco(P[k])), ...(quinto ? [hueco([PX, PY])] : [])] });
@@ -13,11 +13,13 @@ const pies = () => K.map((k) => cil('pie.' + k, [...P[k], REG], Z1 - REG, R_CANO
 const esp1 = () => K.map((k) => esparrago('esp1.' + k, P[k], Z1));
 const canos = () => K.map((k) => cil('cano.' + k, [...P[k], Z1 + E], Z2 - Z1 - E, R_CANO));
 const DIR = [[-1, 0], [0, 1], [0, -1], [1, 0]];
-const gancho = (k) => { const z = ZT[k + 1], [dx, dy] = DIR[k], id = 'gancho.' + (k + 1), x0 = PX + dx * R_CANO, y0 = PY + dy * R_CANO;
-  return [cil(id + '.brazo', [x0, y0, z], 62, 3.5, 'chapa', { eje: [dx, dy, 0], seg: 14 }),
-    cil(id + '.punta', [x0 + dx * 60, y0 + dy * 60, z - 2], 26, 3.5, 'chapa', { eje: [dx * .45, dy * .45, 1], seg: 14 })]; };
+const gancho = (k) => { const z = ZT[k + 1], [dx, dy] = DIR[k], id = 'gancho.' + (k + 1), z0 = z - EG;
+  const q = (a, b) => [PX + dx * a - dy * b, PY + dy * a + dx * b];   // a: hacia afuera · b: a lo ancho
+  const redondo = Array.from({ length: 13 }, (_, i) => { const t = Math.PI / 2 + Math.PI * i / 12; return q(14 * Math.cos(t), 14 * Math.sin(t)); });
+  return [perfil(id + '.base', [q(66, 11), ...redondo, q(66, -11)], z0, EG),
+    perfil(id + '.punta', [q(66, 11), q(66, -11), q(69, -11), q(69, 11)], z0, 26)]; };
 const tramo = (k) => cil('poste.' + (k + 1), [PX, PY, ZT[k]], TRAMOS[k], R_CANO);
-const tornPoste = () => [cil('A.poste.cana', [PX, PY, Z2], 30, 3, 'zinc', { seg: 14 }), cil('A.poste.cabeza', [PX, PY, Z2], 3, 7, 'negro', { eje: [0, 0, -1], seg: 24 })];
+const tornPoste = () => [cil('F.0', [PX, PY, Z2], 2, 20, 'zinc', { eje: [0, 0, -1] }), cil('E.poste.cana', [PX, PY, Z2 - 2], 38, 3, 'zinc', { seg: 14 }), cil('E.poste.cabeza', [PX, PY, Z2 - 2], 3, 7, 'negro', { eje: [0, 0, -1], seg: 24 })];
 const s1 = () => [...reg(), ...pies(), ...esp1()];
 const s2 = () => [...s1(), tabla('est1', Z1)];
 const s3 = () => [...s2(), ...canos()];
@@ -42,14 +44,14 @@ const ordenPiezas = () => [
 ];
 
 export default {
-  id: 'm05', version: 1, pasosManual: NA, estimado: true,
+  id: 'm05', version: 1, pasosManual: NA,
   marca: marca('https://dege.com.ar/productos/perchero-industrial-m05/', ['#C8995B', '#1d1d1b', '#ffffff', '#e9e4d6']),
   materiales: MATS('#232323', { madera: { color: '#C99A5E' } }),
-  inventario: [{ id: 'C', n: 4, label: 'C · Regatones' }, { id: 'B', n: 8, label: 'B · Espárragos' }, { id: 'A', n: 5, label: 'A · Tornillos Allen' }, { id: 'D', n: 4, label: 'D · Ganchos' }],
+  inventario: [{ id: 'C', n: 4, label: 'C · Regatones' }, { id: 'B', n: 8, label: 'B · Espárragos' }, { id: 'A', n: 4, label: 'A · Tornillos Allen cortos' }, { id: 'E', n: 1, label: 'E · Tornillo Allen largo' }, { id: 'F', n: 1, label: 'F · Chapita redonda' }, { id: 'D', n: 4, label: 'D · Chapitas gancho' }],
   textos: textos({
     nombre: 'Perchero industrial con banco', codigo: 'M05', cabecera: 'Perchero con banco M05', sust: 'perchero', art: 'el',
     ladoCuerpo: 'Un banco de dos niveles y un poste con cuatro ganchos. Seguí los pasos y girá el modelo para ver cada unión.',
-    datos: [['layers', '15 piezas', '+ 21 herrajes'], ['steps', `${NA} pasos`, 'llave incluida'], ['box', '68 × 30 × 167', 'cm · ancho, fondo y alto']],
+    datos: [['layers', '15 piezas', '+ 22 herrajes'], ['steps', `${NA} pasos`, 'llave incluida'], ['box', '68 × 30 × 167', 'cm · ancho, fondo y alto']],
     momTitulo: 'Tu perchero,<br><em>de abajo hacia arriba</em>', momCuerpo: 'Primero el banco y después el poste con los ganchos. La llave viene en la caja.',
     finCuerpo: 'Sentate a ponerte las zapatillas, colgá el abrigo en el poste y dejá el calzado abajo.',
     finTip: 'Apoyalo contra la pared. Cada tanto, repasá los tornillos. ¡Mandanos una foto cuando lo tengas armado!',
@@ -70,13 +72,14 @@ export default {
     },
     {
       id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
-      subs: { a: ['Son 8 espárragos, 5 tornillos Allen, 4 ganchos, 4 regatones y la llave.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'Los 4 ganchos son iguales: va uno en cada unión del poste.' },
-      usa: ['Llave incluida'], check: [[8, 'B · Espárragos'], [5, 'A · Tornillos Allen'], [4, 'D · Ganchos'], [4, 'C · Regatones'], [1, 'Llave']],
-      cuenta: { fijo: '21 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
-      piezas: herrajes([{ letra: 'B', n: 8, tipo: 'esparrago' }, { letra: 'A', n: 5, tipo: 'allen' }, { letra: 'C', n: 4, tipo: 'regaton' }]), resaltar: ['llave'], mueven: [mover('llave', 90)],
+      subs: { a: ['Separá los herrajes por tipo.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'De los 5 tornillos Allen, uno es más largo: guardalo para el poste.' },
+      usa: ['Llave incluida'], check: [[8, 'B · Espárragos'], [4, 'A · Tornillos Allen cortos'], [1, 'E · Tornillo Allen largo'], [1, 'F · Chapita redonda'], [4, 'D · Chapitas gancho'], [4, 'C · Regatones'], [1, 'Llave Allen']],
+      cuenta: { fijo: '22 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
+      piezas: herrajes([{ letra: 'B', n: 8, tipo: 'esparrago' }, { letra: 'A', n: 4, tipo: 'allen' }, { letra: 'E', n: 1, tipo: 'allen', largo: 42 }, { letra: 'F', n: 1, piezas: (cx, y) => [cil('h.F.0', [cx, y - 10, 0], 2, 17, 'zinc'), cil('h.F.luz', [cx, y - 10, 2.1], .2, 3.5, 'oscuro', { sinContorno: true, sinAristas: true })] }, { letra: 'D', n: 4, conCantidad: 1, piezas: (cx, y) => [0, 1].flatMap((i) => [caja(`h.D.${i}.base`, cx - 9 + (i ? -20 : 20), cx + 9 + (i ? -20 : 20), y - 50, y, 0, 2.5, 'negro'), caja(`h.D.${i}.punta`, cx - 9 + (i ? -20 : 20), cx + 9 + (i ? -20 : 20), y - 52, y - 50, 0, 20, 'negro')]) }, { letra: 'C', n: 4, tipo: 'regaton' }]), resaltar: ['llave'], mueven: [mover('llave', 90)],
     },
     paso(1, 'patas', 'Las patas', ['Enroscá un regatón C en una punta de cada pata y un espárrago B en la otra.'], [manta(), ...s1()], {
       usa: ['2 · Patas ×4', 'C · Regatones ×4', 'B · Espárragos ×4'], hw: { C: 4, B: 4 }, titular: 'Regatón abajo, espárrago arriba', resaltar: ['reg', 'esp1'], unir: ['pie'],
+      subs: { a: ['Enroscá un regatón C en una punta de cada pata y un espárrago B en la otra, hasta la mitad.'], b: [], tip: 'Si el regatón ya viene puesto, seguí con el espárrago.' },
       mueven: [mover('reg', 40, [0, 0, -1], 0), mover('esp1', 70, [0, 0, 1], .5)], vista: { yaw: -24, pitch: 30 },
     }),
     paso(2, 'est1', 'El estante de abajo', ['Apoyá un estante haciendo coincidir cada espárrago con su agujero.'], [manta(), ...s2()], {
@@ -93,20 +96,21 @@ export default {
       fases: { pieza: ['est2'], hw: IDS_A, retener: K.map((k) => 'A.' + k), ocultarEnA: IDS_A, ref: 'A.fi', vistaB: { yaw: -24, pitch: 52 }, titularB: 'Un tornillo en cada caño', herramienta: { tipo: 'allen', pos: [...P.fi, Z2 + E + 3] } },
       vista: { yaw: -24, pitch: 24 },
     }),
-    paso(5, 'poste', 'El poste', ['Pará el caño más largo sobre el quinto agujero.', 'Fijalo desde abajo del asiento con un tornillo A.'], [manta(), ...s5()], {
-      usa: ['4 · Caño largo del poste', 'A · Tornillo Allen', 'Llave'], hw: { A: 1 }, titular: 'El tornillo entra desde abajo', resaltar: ['poste.1', 'A.poste'], unir: ['est2'],
-      subs: { a: ['Pará el caño más largo sobre el quinto agujero.', 'Fijalo desde abajo del asiento con un tornillo A.'], b: [], tip: 'A confirmar con fábrica: cómo se fija el poste al asiento.' },
-      mueven: [mover('poste.1', 200, [0, 0, 1], 0), mover('A.poste', 80, [0, 0, -1], .6)],
-      vista: { yaw: -26, pitch: 6 },
+    paso(5, 'poste', 'El poste', ['Pará el caño más largo sobre el quinto agujero.'], s5(), {
+      usa: ['4 · Caño largo del poste', 'F · Chapita redonda', 'E · Tornillo Allen largo', 'Llave Allen'], hw: { E: 1, F: 1 }, titular: 'Sobre el quinto agujero', resaltar: ['poste.1', 'E', 'F'], unir: ['est2'],
+      subs: { a: ['Pará el caño más largo sobre el quinto agujero.'], b: ['Desde abajo del asiento, pasá el tornillo largo E por la chapita F.', 'Enroscalo en el caño y ajustalo con la llave.'], tip: 'Es más fácil entre dos: una persona sostiene el caño y la otra atornilla.' },
+      mueven: [mover('poste.1', 200, [0, 0, 1], 0), mover(['E', 'F'], 60, [0, 0, -1], .6)],
+      fases: { pieza: ['poste.1'], hw: ['E.poste.cabeza', 'F.0'], retener: ['E+F'], ocultarEnA: ['E', 'F'], ref: 'E.poste', vistaB: { yaw: -26, pitch: -24 }, titularB: 'La chapita y el tornillo largo, desde abajo', herramienta: { tipo: 'allen', pos: [PX, PY, Z2 - 5], eje: [0, 0, -1] } },
+      vista: { yaw: -26, pitch: 10 },
     }),
     paso(6, 'ganchos', 'Los ganchos y los tramos cortos', ['En la punta del poste, poné un espárrago B, un gancho D y un tramo corto.', 'Repetí tres veces más: el último es la punta cerrada.'], [manta(), ...perchero()], {
-      usa: ['4 · Tramos cortos ×4', 'D · Ganchos ×4', 'B · Espárragos ×4'], hw: { D: 4, B: 4 }, titular: 'Un gancho en cada unión', resaltar: ['gancho', 'poste.2', 'poste.3', 'poste.4', 'poste.5', 'esp3'], unir: ['poste.1'],
-      subs: { a: ['En la punta del poste, poné un espárrago B, un gancho D y un tramo corto.', 'Repetí tres veces más: el último es la punta cerrada.'], b: [], tip: 'Antes de ajustar cada tramo, orientá el gancho hacia donde lo quieras.' },
+      usa: ['4 · Tramos cortos ×4', 'D · Chapitas gancho ×4', 'B · Espárragos ×4'], hw: { D: 4, B: 4 }, titular: 'Un gancho en cada unión', resaltar: ['gancho', 'poste.2', 'poste.3', 'poste.4', 'poste.5', 'esp3'], unir: ['poste.1'],
+      subs: { a: ['En la punta del poste, enroscá un espárrago B hasta la mitad.', 'Apoyá una chapita gancho D y enroscá encima un tramo corto.', 'Repetí tres veces más: el último es la punta cerrada.'], b: [], tip: 'Antes de ajustar cada tramo, girá el gancho hacia donde lo quieras.' },
       mueven: [1, 2, 3, 4].map((k) => mover(['esp3.' + k, 'gancho.' + k, 'poste.' + (k + 1)], 90 + k * 60, [0, 0, 1], k * .25)),
       vista: { yaw: -26, pitch: 12 },
     }),
     paso(7, 'revisar', 'Revisá que esté firme', ['Repasá los 5 tornillos con la llave.', 'Si algo se mueve, ajustalo un poco más.'], [manta(), ...perchero()], {
-      usa: ['Llave'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['A'], vista: { yaw: -34, pitch: 12 },
+      usa: ['Llave'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['A', 'E'], vista: { yaw: -34, pitch: 12 },
     }),
     { id: 'fin', grupo: 'Listo', vista: { yaw: -24, pitch: 12 }, piezas: perchero(), mueven: [] },
   ],
