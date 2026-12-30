@@ -3,8 +3,8 @@ const XP = 410;               // centro de cada poste (90 cm de larguero, 80 cm 
 const PW = 40;                // ancho de pata (X)
 const Z_TOP = 1220, Z_BEND = 440;
 const Z_PIE = 104, Y_PIE = 228; // placa de la rueda: su borde superior y su distancia al centro (52 cm de base)
-const ZL = [1180, 830];       // centros de los largueros (35 cm entre sí)
-const ZS = 380;               // estante (cara superior ≈ 38 cm)
+const ZL = [1170, 910];       // centros de los largueros (26 cm entre sí)
+const ZS = 350, ZT = 330;     // estante (cara superior ≈ 35 cm) y altura de sus tornillos
 const BX = 160;               // soportes de TV (32 cm entre sí)
 const LADOS = [['der', -1], ['izq', 1]]; // nombre visto desde adelante (con la cámara de frente, +X queda a la izquierda)
 const FRENTE = [['frente', 1], ['atras', -1]];
@@ -58,7 +58,7 @@ const junta = (n, sx) => [
   cil(`07.j.${n}.cabeza`, [sx * XP, -20, Z_JUNTA], 3, 5, 'zinc', { eje: [0, -1, 0] }),
   cil(`08.j.${n}`, [sx * XP, 20, Z_JUNTA], 4, 5, 'zinc', { eje: [0, 1, 0], seg: 6 }),
 ];
-const Y_EST = 10 + (Z_BEND - 350) * (Y_PIE - 10) / (Z_BEND - Z_PIE); // centro de la pata a la altura del tornillo
+const Y_EST = 10 + (Z_BEND - ZT) * (Y_PIE - 10) / (Z_BEND - Z_PIE); // centro de la pata a la altura del tornillo
 const estante = () => [
   caja('estante', [0, 0, ZS], 776, 210, 2.5),
   ...LADOS.map(([n, s]) => caja('estante.ala.' + n, [s * 386.5, 0, ZS - 60], 3, 210, 60)),
@@ -67,14 +67,14 @@ const estante = () => [
 const tornillosEstante = () => LADOS.flatMap(([n, s]) => [1, -1].flatMap((sy) => {
   const id = `07.e.${n}.${sy > 0 ? 'f' : 't'}`, y = sy * Y_EST;
   return [
-    cil(id + '.cana', [s * 385, y, 350], 52, 2.5, 'zinc', { eje: [s, 0, 0], seg: 12 }),
-    cil(id + '.cabeza', [s * 385, y, 350], 3, 5, 'zinc', { eje: [-s, 0, 0] }),
-    cil(`08.e.${n}.${sy > 0 ? 'f' : 't'}`, [s * 430, y, 350], 4, 5, 'zinc', { eje: [s, 0, 0], seg: 6 }),
+    cil(id + '.cana', [s * 385, y, ZT], 52, 2.5, 'zinc', { eje: [s, 0, 0], seg: 12 }),
+    cil(id + '.cabeza', [s * 385, y, ZT], 3, 5, 'zinc', { eje: [-s, 0, 0] }),
+    cil(`08.e.${n}.${sy > 0 ? 'f' : 't'}`, [s * 430, y, ZT], 4, 5, 'zinc', { eje: [s, 0, 0], seg: 6 }),
   ];
 }));
-const Z_SOP = 695, H_SOP = 560;
+const Z_SOP = 778, H_SOP = 450;
 function soporteTV(id, bx) {
-  const huecos = Array.from({ length: 10 }, (_, k) => ({ x: 0, y: -225 + k * 50, w: 7, d: 18, r: 3.5 }));
+  const huecos = Array.from({ length: 8 }, (_, k) => ({ x: 0, y: -175 + k * 50, w: 7, d: 18, r: 3.5 }));
   const gancho = (zl) => [[44, zl - 45], [44, zl + 32], [15, zl + 32], [15, zl + 2], [19, zl + 2], [19, zl + 21], [41, zl + 21], [41, zl - 45]];
   return [
     { id: id + '.barra', tipo: 'perfil', forma: 'redondeada', r: 2, w: 40, d: H_SOP, pos: [bx, 47, Z_SOP + H_SOP / 2], eje: [0, -1, 0], z0: 0, z1: 3, mat: 'chapa', huecos },
@@ -129,7 +129,7 @@ function ordenPiezas() {
     { id: 'rotulo.02', tipo: 'texto', txt: '2 · LARGUEROS ×2', pos: [0, 600, .3], alto: 56 },
     ...estante().map((p) => ({ ...p, pos: [p.pos[0], p.pos[1] - 560, p.pos[2] - ZS + 60] })),
     { id: 'rotulo.03', tipo: 'texto', txt: '3 · ESTANTE', pos: [0, -720, .3], alto: 56 },
-    ...[0, 1].map((i) => ({ id: 'pz.04.' + i, tipo: 'perfil', forma: 'redondeada', r: 2, w: 560, d: 40, pos: [-380 + i * 0, -800 - i * 70, 0], z0: 0, z1: 3, mat: 'chapa' })),
+    ...[0, 1].map((i) => ({ id: 'pz.04.' + i, tipo: 'perfil', forma: 'redondeada', r: 2, w: 450, d: 40, pos: [-380 + i * 0, -800 - i * 70, 0], z0: 0, z1: 3, mat: 'chapa' })),
     { id: 'rotulo.04', tipo: 'texto', txt: '4 · SOPORTES TV ×2', pos: [-380, -930, .3], alto: 56 },
     { id: 'bolsa', tipo: 'perfil', forma: 'redondeada', w: 300, d: 180, r: 26, pos: [370, -850, 0], z0: 0, z1: 26, mat: 'bolsa' },
     { id: 'rotulo.h', tipo: 'texto', txt: 'HERRAJES', pos: [370, -980, .3], alto: 56 },
@@ -283,7 +283,7 @@ export default {
       'Un tornillo C y una tuerca D de cada lado, y ajustá con la llave Allen.',
     ], [manta(), ...estructura()], {
       usa: ['2 · Larguero', 'C · Tornillos Allen ×2', 'D · Tuercas ×2'], hw: { C: 2, D: 2 },
-      titular: '35 cm debajo del primero', resaltar: ['larguero.1', '05.der.1', '05.izq.1', '06.der.1', '06.izq.1'], unir: ['pata'],
+      titular: '26 cm debajo del primero', resaltar: ['larguero.1', '05.der.1', '05.izq.1', '06.der.1', '06.izq.1'], unir: ['pata'],
       mueven: [mover('larguero.1', 220, [0, 1, 0], 0), mover(['05.der.1', '05.izq.1'], 90, [0, -1, 0], .6), mover(['06.der.1', '06.izq.1'], 60, [0, 1, 0], .9)],
       vista: { yaw: -26, pitch: 16 },
     }),

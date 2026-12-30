@@ -1,7 +1,7 @@
 
-const H = 660;                         // alto total
-const TAPA = 3, BASE = 5;
-const XC = 85, R_CANO = 12.5;
+const TAPA = 3, BASE = 4.75;
+const H = BASE + 640 + TAPA;           // 648 (la ficha dice 66 cm)
+const XC = 85, R_CANO = 14.5;
 const CANOS = [[XC + 31, 0], [XC - 31, 0]];
 const TOPES = [[175, -92], [175, 92], [-150, -92], [-150, 92]];
 

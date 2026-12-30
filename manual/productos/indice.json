@@ -50,6 +50,11 @@
   "codigo": "CH11"
  },
  {
+  "id": "ch12",
+  "nombre": "Mesita de luz redonda",
+  "codigo": "CH12"
+ },
+ {
   "id": "ch21",
   "nombre": "Estantería Totem",
   "codigo": "CH21"
@@ -98,6 +103,26 @@
   "id": "ch38",
   "nombre": "Mesa de arrime regulable",
   "codigo": "CH38"
+ },
+ {
+  "id": "ch45",
+  "nombre": "Mesa auxiliar y de luz 2 en 1",
+  "codigo": "CH45"
+ },
+ {
+  "id": "ch49",
+  "nombre": "Mesa auxiliar con bandeja",
+  "codigo": "CH49"
+ },
+ {
+  "id": "ch50",
+  "nombre": "Sillón de exterior",
+  "codigo": "CH50"
+ },
+ {
+  "id": "ch55",
+  "nombre": "Set de exterior",
+  "codigo": "CH55"
  },
  {
   "id": "m02",

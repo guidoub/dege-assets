@@ -1,13 +1,13 @@
 
 const XL = 285, YL = 135;                // centro de cada pata (a 1,5 cm de los bordes de la tapa)
-const TAPA_W = 600, TAPA_D = 300, CHAPA = 2.5, R_CANO = 11, L_CANO = 155, REG = 12;
-const ESP_ANG = 2, ALA = 25, OREJA = 12.5;   // ángulo: chapa de 2 mm, ala vertical de 25 mm, orejas de Ø25
+const TAPA_W = 600, TAPA_D = 300, CHAPA = 2, R_CANO = 11, L_CANO = 151, REG = 12;
+const ESP_ANG = 1.2, ALA = 25, OREJA = 11.3;   // ángulo: chapa de 2 mm, ala vertical de 25 mm, orejas de Ø25
 const Z_ANG = REG + L_CANO;              // 167: apoyo del ángulo sobre la pata de abajo
 const Z_TAPA = Z_ANG + ESP_ANG + L_CANO; // 324: apoyo de la tapa
 const ALTO = Z_TAPA + CHAPA + 3;         // ≈ 33 cm con la cabeza del tornillo
 const XV = XL - OREJA;                   // 272,5: cara de afuera del ala vertical
 const YV = 118;                          // el ala vertical termina antes de las orejas
-const R_BARRA = 6.5, XB = XV - ESP_ANG;  // barras Ø13, de cara interna a cara interna (≈ 54 cm)
+const R_BARRA = 6, XB = XV - ESP_ANG;  // barras Ø12 de 545 (despiece 29/12/2026), de cara interna a cara interna (≈ 54 cm)
 const Z_BARRA = Z_ANG - ALA / 2;         // centro de las barras, a media ala
 const YB = [105, 35, -35, -105];         // 4 barras repartidas en el fondo (0 = la de adelante)
 const DZ_PISO = -(Z_ANG - ALA + ESP_ANG); // para armar el bastidor apoyado en el piso (paso 1)

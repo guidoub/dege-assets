@@ -1,11 +1,11 @@
 
-const A = 310, RC = 125;                 // óvalo 87 × 25: rectas de ±310 y radio 125
-const CHAPA = 2.5, PATA_PL = 12, L_CORTO = 90, L_LARGO = 715, R_CANO = 12.5;
+const A = 312.5, RC = 111.5;                 // óvalo 87 × 25: rectas de ±312,5 y radio 111,5 + orejas de 11
+const CHAPA = 2, PATA_PL = 12, L_CORTO = 90, L_LARGO = 715, R_CANO = 11;
 const Z1 = PATA_PL + L_CORTO;            // 102: chapa de abajo
 const Z2 = Z1 + CHAPA + L_LARGO;         // 819,5: estante de arriba
 const Z3 = Z2 + CHAPA + L_CORTO;         // 912: tapa
 const ALTO = Z3 + CHAPA + 3;             // ≈ 92 cm
-const RL = 132;
+const RL = RC - 2;
 const PATAS = {
   izq: [A + RL, 0],          // punta izquierda (en pantalla)
   centroA: [0, RL],          // medio, adelante
@@ -17,7 +17,7 @@ const K = Object.keys(PATAS);
 const cil = (id, pos, largo, r, mat = 'chapa', extra = {}) => ({ id, tipo: 'cilindro', pos, s0: 0, s1: largo, r, mat, seg: 28, ...extra });
 
 function contorno() {
-  const pts = [], n = 100, RE = 19;
+  const pts = [], n = 100, RE = 13;
   const lado = (x0, x1, y, ny) => { for (let i = 0; i <= n; i++) pts.push([[x0 + (x1 - x0) * i / n, y], [0, ny]]); };
   const curva = (cx, a0, a1) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push([[cx + RC * Math.cos(a), RC * Math.sin(a)], [Math.cos(a), Math.sin(a)]]); } };
   lado(-A, A, -RC, -1); curva(A, -Math.PI / 2, Math.PI / 2); lado(A, -A, RC, 1); curva(-A, Math.PI / 2, 1.5 * Math.PI);

@@ -1,15 +1,15 @@
 
-const BASE = 6, ESTANTE = 2, R = 14.5;          // base 300 × 300 × 6, estante de 2 mm, caño Ø29
-const L_CANO = 270, L_TOPE = 90;
+const BASE = 4.75, ESTANTE = 2, R = 14.5, Y_BASE = 63;   // el caño va 6,3 cm hacia atrás del centro de la base
+const L_CANO = 265, L_TOPE = 90;
 const zCano = (k) => BASE + k * (L_CANO + ESTANTE);       // inicio del caño k (0..4)
 const zEstante = (k) => zCano(k) + L_CANO;               // estante k, encima del caño k
-const Z_TOPE = zCano(5), ALTO = Z_TOPE + L_TOPE;          // ≈ 1456
+const Z_TOPE = zCano(5), ALTO = Z_TOPE + L_TOPE;          // ≈ 1430
 const GIROS = [0, 0, 0, 0, 0];
 
 const cil = (id, pos, largo, r, mat = 'chapa', extra = {}) => ({ id, tipo: 'cilindro', pos, s0: 0, s1: largo, r, mat, seg: 32, ...extra });
 
 function contornoEstante() {
-  const W = 260, D = 195, r = 34, y0 = -8, RE = 23, pts = [];
+  const W = 238, D = 172, r = 44, y0 = -8, RE = 23, pts = [];
   const arco = (cx, cy, rr, a0, a1, n = 10) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); } };
   const a0 = Math.atan2(y0, -Math.sqrt(RE * RE - y0 * y0)) + 2 * Math.PI, a1 = Math.atan2(y0, Math.sqrt(RE * RE - y0 * y0)) + 2 * Math.PI;
   arco(0, 0, RE, a0, a1, 20);                                            // oreja alrededor del caño
@@ -24,7 +24,7 @@ const estante = (id, k, giro = GIROS[k]) => ({
   id, tipo: 'perfil', puntos: CONTORNO, pos: [0, 0, zEstante(k)], z0: 0, z1: ESTANTE, mat: 'chapa', rot: giro,
   huecos: [{ x: 0, y: 0, w: 8.5, d: 8.5, r: 4.25 }],
 });
-const base = () => [{ id: 'base', tipo: 'perfil', forma: 'redondeada', w: 300, d: 300, r: 55, pos: [0, 0, 0], z0: 0, z1: BASE, mat: 'chapa' }];
+const base = () => [{ id: 'base', tipo: 'perfil', forma: 'redondeada', w: 370, d: 370, r: 92, pos: [0, Y_BASE, 0], z0: 0, z1: BASE, mat: 'chapa' }];
 const cano = (id, k) => [cil(id, [0, 0, zCano(k)], L_CANO, R), ...(k > 0 ? [cil(id + '.aro', [0, 0, zCano(k)], 3, R + .8, 'goma')] : [])];
 const tope = () => [cil('tope', [0, 0, Z_TOPE], L_TOPE, R), cil('tope.aro', [0, 0, Z_TOPE], 3, R + .8, 'goma'), cil('tope.tapa', [0, 0, ALTO - .5], .6, R - 3, 'oscuro', { sinContorno: true, sinAristas: true })];
 const esparrago = (k) => [cil('05.' + k, [0, 0, zEstante(k) - 25], 52, 4, 'zinc', { seg: 14 })];
@@ -122,7 +122,7 @@ export default {
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la estantería para girarla', girar: 'Arrastrá para girar la estantería',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>estantería Totem</em>, paso a paso',
-    datos: [['layers', '12 piezas', '+ 6 herrajes'], ['person', '1 persona', 'alcanza'], ['box', '30 × 30 × 145', 'cm · base y alto']],
+    datos: [['layers', '12 piezas', '+ 6 herrajes'], ['person', '1 persona', 'alcanza'], ['box', '37 × 37 × 145', 'cm · base y alto']],
     retomarA: '¿Ya habías empezado?', retomarB: 'Seguí en el paso',
     momKicker: 'Antes de arrancar', momTitulo: 'Tu Totem,<br><em>caño sobre caño</em>', momCuerpo: 'Todo se enrosca a mano. Solo vas a usar un destornillador para el tornillo de la base.',
     momTips: [
@@ -139,9 +139,9 @@ export default {
     pie: 'DEGË Muebles · Muebles de chapa y caño, de Rosario a todo el país.',
     rvEjemplos: ['La armé en un rato 🙌', 'Re claro el paso a paso', 'Ocupa nada y entra todo', 'Firme y hermosa'],
   },
-  cotas: { w: 30, d: 30, h: 145, unidad: 'cm', caja: [-150, 150, -150, 150, 0, ALTO], lineas: [
-    [[150, 150, 0], [-150, 150, 0], [0, 110, 0], 30],
-    [[-150, 150, 0], [-150, -150, 0], [-110, 0, 0], 30],
+  cotas: { w: 37, d: 37, h: 145, unidad: 'cm', caja: [-185, 185, -122, 248, 0, ALTO], lineas: [
+    [[185, 248, 0], [-185, 248, 0], [0, 100, 0], 37],
+    [[-185, 248, 0], [-185, -122, 0], [-100, 0, 0], 37],
     [[0, 0, 0], [0, 0, ALTO], [260, 0, 0], 145],
   ] },
   escenas: [
@@ -151,7 +151,7 @@ export default {
       subs: { a: ['Sacá todo de la caja: la base, 5 estantes, 5 caños largos y 1 corto.', 'El número es el que vas a ver en cada paso.'], b: [], tip: '¿Falta algo o llegó una pieza golpeada? Sacale una foto y escribinos antes de seguir.' },
       usa: ['4 · Base', '2 · Estantes ×5', '3 · Caños grandes ×5', '1 · Caño chico'],
       elegir: [
-        { m: ['pz.03'], t: 'Es la base 4, cuadrada y gruesa, de 30 × 30 cm: va en el piso.' },
+        { m: ['pz.03'], t: 'Es la base 4, cuadrada y gruesa, de 37 × 37 cm: va en el piso.' },
         { m: ['pz.01'], t: 'Son los 5 estantes 2, de 26 × 19,5 cm, con una oreja perforada en un lado.' },
         { m: ['pz.02'], t: 'Son los 5 caños grandes 3, iguales: van entre estante y estante.' },
         { m: ['pz.04'], t: 'Es el caño chico 1, de 9 cm: va arriba de todo.' },

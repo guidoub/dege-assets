@@ -47,21 +47,25 @@ export const llave = (x, y) => [
   cil('llave.largo', [x, y, 3], 82, 3, 'zinc', { eje: [0, 1, 0], seg: 12 }),
 ];
 
-export function herrajes(grupos, conLlave = true) {
-  const out = [manta(Math.max(520, 150 * grupos.length + 220), 320, { lineas: 0 })];
-  const x0 = -((grupos.length - (conLlave ? 0 : 1)) * 150) / 2;
+export function herrajes(grupos, conLlave = true, extra = {}) {
+  const filas = Math.max(...grupos.map((g) => Math.ceil(g.n / 3))), nk = grupos.length + (conLlave ? 1 : 0) + (extra.fija ? 1 : 0), masAlto = Math.max(0, filas - 3) * 50;
+  const out = [manta(Math.max(520, 150 * nk + 70), 320 + masAlto, { lineas: 0, pos: [0, -masAlto / 2, 0] })];
+  const x0 = -((nk - 1) * 150) / 2;
   grupos.forEach(({ letra, n, tipo }, g) => {
     const cx = x0 + g * 150;
     for (let i = 0; i < n; i++) {
-      const x = cx - 40 + (i % 3) * 40, y = -60 + Math.floor(i / 3) * 50, id = `h.${letra}.${i}`;
+      const x = cx - 40 + (i % 3) * 40, y = 50 - Math.floor(i / 3) * 50, id = `h.${letra}.${i}`;
       if (tipo === 'esparrago') out.push(cil(id, [x, y, 4], 44, 4, 'zinc', { eje: [1, 0, 0], seg: 14 }));
       else if (tipo === 'regaton') out.push(cil(id, [x, y, 0], REG, 9.5, 'negro'));
+      else if (tipo === 'tuerca') out.push(cil(id, [x, y, 0], 4.5, 5.5, 'zinc', { seg: 6 }), cil(id + '.luz', [x, y, 4.6], .2, 2.4, 'oscuro', { seg: 16, sinContorno: true, sinAristas: true }));
       else if (tipo === 'tarugo') out.push(cil(id, [x, y, 3.6], 30, 3.6, 'tarugo', { eje: [0, 1, 0] }));
       else out.push(cil(id + '.cana', [x, y, 0], tipo === 'tornillo' ? 16 : 22, tipo === 'tornillo' ? 2.5 : 3, 'zinc', { seg: 14 }), cil(id + '.cabeza', [x, y, tipo === 'tornillo' ? 16 : 22], 3, tipo === 'tornillo' ? 5.5 : 7, 'negro', { seg: 24 }));
     }
     out.push({ id: 'rotulo.' + letra, tipo: 'texto', txt: letra, pos: [cx, 110, .3], alto: 30 });
   });
-  if (conLlave) { const xl = x0 + grupos.length * 150; out.push(...llave(xl, -40), { id: 'rotulo.llave', tipo: 'texto', txt: 'LLAVE', pos: [xl, 110, .3], alto: 22 }); }
+  if (conLlave) { const xl = x0 + grupos.length * 150; out.push(...llave(xl, -40), { id: 'rotulo.llave', tipo: 'texto', txt: extra.rotuloLlave || 'LLAVE', pos: [xl, 110, .3], alto: 22 }); }
+  if (extra.fija) { const xf = x0 + (nk - 1) * 150;
+    out.push(caja('fija.mango', xf - 6, xf + 6, -80, 20, 0, 3, 'zinc'), caja('fija.cabeza', xf - 12, xf + 12, 20, 34, 0, 3, 'zinc'), caja('fija.boca.0', xf - 12, xf - 6, 34, 48, 0, 3, 'zinc'), caja('fija.boca.1', xf + 6, xf + 12, 34, 48, 0, 3, 'zinc'), { id: 'rotulo.fija', tipo: 'texto', txt: extra.fija, pos: [xf, 110, .3], alto: 26 }); }
   return out;
 }
 

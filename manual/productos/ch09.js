@@ -1,11 +1,11 @@
 
-const A = 495, RC = 155;                 // óvalo 130 × 31: rectas de ±495 y radio 155
-const CHAPA = 2.5, PATA_PL = 12, L_PIE = 90, L_CANO = 325, R_CANO = 12.5;
+const A = 500, RC = 139;                 // óvalo 130 × 31: rectas de ±500 y radio 139 + orejas de 11
+const CHAPA = 2, PATA_PL = 12, L_PIE = 90, L_CANO = 325, R_CANO = 11;
 const Z1 = PATA_PL + L_PIE;              // 102: chapa de abajo
 const Z2 = Z1 + CHAPA + L_CANO;          // 429,5: chapa del medio
 const Z3 = Z2 + CHAPA + L_CANO;          // 757: chapa de arriba
 const ALTO = Z3 + CHAPA + 3;             // ≈ 76 cm
-const XL = 215, RL = 162;
+const XL = 216, RL = RC - 2;
 const PATAS = {
   izq: [A + RL, 0], der: [-A - RL, 0],
   fi: [XL, RL], fd: [-XL, RL], ti: [XL, -RL], td: [-XL, -RL],
@@ -15,7 +15,7 @@ const K = Object.keys(PATAS);
 const cil = (id, pos, largo, r, mat = 'chapa', extra = {}) => ({ id, tipo: 'cilindro', pos, s0: 0, s1: largo, r, mat, seg: 28, ...extra });
 
 function contorno() {
-  const pts = [], n = 110, RE = 19;
+  const pts = [], n = 110, RE = 13;
   const lado = (x0, x1, y, ny) => { for (let i = 0; i <= n; i++) pts.push([[x0 + (x1 - x0) * i / n, y], [0, ny]]); };
   const curva = (cx, a0, a1) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push([[cx + RC * Math.cos(a), RC * Math.sin(a)], [Math.cos(a), Math.sin(a)]]); } };
   lado(-A, A, -RC, -1); curva(A, -Math.PI / 2, Math.PI / 2); lado(A, -A, RC, 1); curva(-A, Math.PI / 2, 1.5 * Math.PI);
@@ -114,7 +114,7 @@ export default {
     pie: 'DEGË Muebles · Muebles de chapa y caño, de Rosario a todo el país.',
     rvEjemplos: ['La armé en un rato 🙌', 'Re claro el paso a paso', 'Firme con la tele encima', 'El color, tal cual la foto'],
   },
-  cotas: { w: 130, d: 31, h: 76, unidad: 'cm', caja: [-650, 650, -155, 155, 0, ALTO], lineas: [
+  cotas: { w: 130, d: 31, h: 76, unidad: 'cm', llenar: .66, caja: [-650, 650, -155, 155, 0, ALTO], lineas: [
     [[650, 0, 0], [-650, 0, 0], [0, 260, 0], 130],
     [[-650, 155, 0], [-650, -155, 0], [-70, 0, 0], 31],
     [[650, 0, 0], [650, 0, Z3 + CHAPA], [60, 0, 0], 76],

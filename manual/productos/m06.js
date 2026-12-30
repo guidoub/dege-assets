@@ -1,8 +1,8 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, lateral, REG, R_CANO } from './_estimado.js?v=d78344297c';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, lateral, REG } from './_estimado.js?v=a878e7cd8f';
 
-const W = 680, D = 300, E = 15, H = 1670;
+const W = 667.7, D = 299, E = 15, H = 1670, R_CANO = 14.5;
 const P = { fi: [315, 125], fd: [-315, 125], ti: [315, -125], td: [-315, -125] }, K = Object.keys(P), ATRAS = ['ti', 'td'], ADEL = ['fi', 'fd'];
-const Z1 = 96, Z2 = Z1 + E + 190, Z3 = Z2 + E + 174, ZJ = 1080, ZTOP = 1600;   // estantes a ≈10, 31 y 49 cm; ganchos a ≈108
+const Z1 = REG + 60, Z2 = Z1 + E + 151, Z3 = Z2 + E + 151, ZJ = Z3 + E + 673, ZTOP = ZJ + 2.5 + 536;   // ganchos a ≈109 cm
 const tabla = (id, z) => ({ ...caja(id, -W / 2, W / 2, -D / 2, D / 2, z, E, 'madera'), huecos: K.map((k) => ({ x: P[k][0], y: P[k][1], w: 8.5, d: 8.5, r: 4.25 })) });
 const reg = () => K.map((k) => regaton('reg.' + k, P[k]));
 const pies = () => K.map((k) => cil('pie.' + k, [...P[k], REG], Z1 - REG, R_CANO));
@@ -15,12 +15,12 @@ const gancho = (k) => {
     caja(`gancho.${k}.punta`, Math.min(xt, xt + s * 3), Math.max(xt, xt + s * 3), y - 8, y + 8, ZJ, 24),
   ];
 };
-const TY = -125 + R_CANO, ZT0 = ZTOP - 10;
+const TY = -125 + R_CANO, ZT0 = H - 80;
 const tablaArriba = () => [
-  { id: 'percha.tabla', tipo: 'perfil', puntos: [[-W / 2, 0], [W / 2, 0], [W / 2, 70], [-W / 2, 70]], pos: [0, TY + E, ZT0], z0: 0, z1: E, mat: 'madera', rotacion: [90, 0, 0] },
-  ...[-200, 0, 200].map((x, i) => cil('percha.perilla.' + i, [x, TY + E, ZT0 + 35], 22, 11, 'negro', { eje: [0, 1, 0] })),
+  { id: 'percha.tabla', tipo: 'perfil', puntos: [[-W / 2, 0], [W / 2, 0], [W / 2, 80], [-W / 2, 80]], pos: [0, TY + E, ZT0], z0: 0, z1: E, mat: 'madera', rotacion: [90, 0, 0] },
+  ...[-200, 0, 200].map((x, i) => cil('percha.perilla.' + i, [x, TY + E, ZT0 + 40], 60, 14.5, 'negro', { eje: [0, 1, 0] })),
 ];
-const tornTabla = () => ATRAS.flatMap((k) => lateral('T.' + k, [P[k][0], TY + E, ZT0 + 35], [0, 1, 0]));
+const tornTabla = () => ATRAS.flatMap((k) => lateral('T.' + k, [P[k][0], TY + E, ZT0 + 40], [0, 1, 0]));
 const IDS_T = ATRAS.flatMap((k) => [`T.${k}.cana`, `T.${k}.cabeza`]);
 
 const s1 = () => [...reg(), ...pies(), ...esp('esp1', K, Z1)];
@@ -57,7 +57,7 @@ export default {
   textos: textos({
     nombre: 'Perchero industrial', codigo: 'M06', cabecera: 'Perchero industrial M06', sust: 'perchero', art: 'el',
     ladoCuerpo: 'Tres estantes para el calzado, dos columnas de caño con ganchos y una tabla con perillas arriba. Seguí los pasos y girá el modelo.',
-    datos: [['layers', '24 piezas', '+ 22 herrajes'], ['steps', `${NA} pasos`, 'llave incluida'], ['box', '68 × 30 × 167', 'cm · ancho, fondo y alto']],
+    datos: [['layers', '23 piezas', '+ 22 herrajes'], ['steps', `${NA} pasos`, 'llave incluida'], ['box', '68 × 30 × 167', 'cm · ancho, fondo y alto']],
     momTitulo: 'Tu perchero,<br><em>de abajo hacia arriba</em>', momCuerpo: 'Primero los tres estantes, después las columnas y al final la tabla de arriba. La llave viene en la caja.',
     tips: [['space', 'Hacé lugar', 'Una manta o el cartón de la caja: mide 1,67 m'], ['kids', 'Separá los caños', 'Hay cuatro largos distintos: agrupalos antes de empezar'], ['time', 'Sin apuro', 'Seguí los pasos en orden'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
     finCuerpo: 'Abrigos en las perillas, mochilas en los ganchos y el calzado en los tres estantes.',
@@ -72,10 +72,10 @@ export default {
     { id: 'portada', grupo: 'Portada', vista: { yaw: -24, pitch: 12 }, piezas: perchero(), mueven: [] },
     {
       id: 'orden', grupo: 'Antes de empezar', titulo: 'Ordená las piezas', titular: 'Revisá que estén todas',
-      subs: { a: ['Sacá todo de la caja: 3 estantes, la tabla con perillas y 16 caños.', 'Agrupá los caños por largo.'], b: [], tip: 'A confirmar con fábrica: la cantidad y el largo de cada caño.' },
+      subs: { a: ['Sacá todo de la caja: 3 estantes, la tabla de arriba, sus 3 perillas y 16 caños.', 'Agrupá los caños por largo.'], b: [], tip: 'Los caños miden 6, 15,1, 53,6 y 67,3 cm.' },
       usa: ['1 · Estantes ×3', '2 · Tabla con perillas', '3 · Patas ×4', '4 y 5 · Caños entre estantes ×8', '6 · Caños largos ×4'],
-      elegir: [{ m: ['pz.1'], t: 'Los 3 estantes, iguales.' }, { m: ['pz.2'], t: 'La tabla de arriba, con las perillas.' }, { m: ['pz.3', 'pz.4', 'pz.5'], t: 'Los caños cortos: patas y entre estantes.' }, { m: ['pz.6'], t: 'Los 4 caños largos: forman las dos columnas.' }],
-      cuenta: { fijo: '24 piezas' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 64 }, piezas: ordenPiezas(), resaltar: ['pz.2'], mueven: [mover('pz.2', 60)],
+      elegir: [{ m: ['pz.1'], t: 'Los 3 estantes, iguales.' }, { m: ['pz.2'], t: 'La tabla de arriba, con las perillas.' }, { m: ['pz.3', 'pz.4', 'pz.5'], t: 'Los caños cortos: patas y entre estantes.' }, { m: ['pz.6'], t: 'Los 4 caños largos: 2 de 67,3 cm (van abajo) y 2 de 53,6 cm (arriba).' }],
+      cuenta: { fijo: '23 piezas' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 64 }, piezas: ordenPiezas(), resaltar: ['pz.2'], mueven: [mover('pz.2', 60)],
     },
     {
       id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
@@ -111,19 +111,19 @@ export default {
       vista: { yaw: -24, pitch: 22 },
     }),
     paso(7, 'columnas', 'Las columnas y los ganchos', [
-      'Enroscá un caño largo en cada espárrago de atrás.',
-      'Arriba, un espárrago y un gancho D con la punta hacia afuera; después, el otro caño largo.',
+      'Enroscá un caño de 67,3 cm en cada espárrago de atrás.',
+      'Arriba, un espárrago y un gancho D con la punta hacia afuera; después, el caño de 53,6 cm.',
     ], [manta(), ...s7()], {
       usa: ['6 · Caños largos ×4', 'B · Espárragos ×2', 'D · Ganchos ×2'], hw: { B: 2, D: 2 }, titular: 'El gancho, apretado entre los dos caños', resaltar: ['col1', 'esp4', 'gancho', 'col2'], unir: ['est3'],
-      subs: { a: ['Enroscá un caño largo en cada espárrago de atrás.', 'Arriba, un espárrago y un gancho D con la punta hacia afuera; después, el otro caño largo.'], b: [], tip: 'A confirmar con fábrica: en la versión de chapa (CH35) el gancho va así, entre dos caños.' },
+      subs: { a: ['Enroscá un caño de 67,3 cm en cada espárrago de atrás.', 'Arriba, un espárrago y un gancho D con la punta hacia afuera; después, el caño de 53,6 cm.'], b: [], tip: 'A confirmar con fábrica: en la versión de chapa (CH35) el gancho va así, entre dos caños.' },
       mueven: [mover('col1', 200, [0, 0, 1], 0), mover('esp4', 70, [0, 0, 1], .5), mover('gancho', 80, [0, 0, 1], .8), mover('col2', 220, [0, 0, 1], 1.1)],
       vista: { yaw: -28, pitch: 12 },
     }),
     paso(8, 'tabla', 'La tabla de arriba', ['Apoyá la tabla con perillas delante de las dos columnas, arriba de todo.'], [manta(), ...perchero()], {
       usa: ['2 · Tabla con perillas', 'E · Tornillos ×2', 'Llave'], hw: { E: 2 }, titular: 'Las perillas, hacia adelante', resaltar: ['percha', 'T'], unir: ['col2'],
-      subs: { a: ['Apoyá la tabla con perillas delante de las dos columnas, arriba de todo.'], b: ['Poné un tornillo E de frente en cada columna y ajustalo.'], tip: 'Si te cuesta llegar, hacelo entre dos o con un banquito firme.' },
+      subs: { a: ['Apoyá la tabla con perillas delante de las dos columnas, arriba de todo.'], b: ['Poné un tornillo E de frente en cada columna y ajustalo.'], tip: 'A confirmar con fábrica: cómo se fijan la tabla y las perillas. Si te cuesta llegar, hacelo entre dos o con un banquito firme.' },
       mueven: [mover('percha', 140, [0, 1, 0], 0), mover('T', 50, [0, 1, 0], .6)],
-      fases: { pieza: ['percha'], hw: IDS_T, retener: ['T'], ocultarEnA: IDS_T, ref: 'T.ti', vistaB: { yaw: -20, pitch: 6 }, titularB: 'Un tornillo en cada columna', herramienta: { tipo: 'allen', pos: [P.ti[0], TY + E + 5, ZT0 + 35], eje: [0, 1, 0] } },
+      fases: { pieza: ['percha'], hw: IDS_T, retener: ['T'], ocultarEnA: IDS_T, ref: 'T.ti', vistaB: { yaw: -20, pitch: 6 }, titularB: 'Un tornillo en cada columna', herramienta: { tipo: 'allen', pos: [P.ti[0], TY + E + 5, ZT0 + 40], eje: [0, 1, 0] } },
       vista: { yaw: -26, pitch: 10 },
     }),
     paso(9, 'revisar', 'Revisá que esté firme', ['Repasá los tornillos con la llave.', 'Si algo se mueve, ajustalo un poco más.'], [manta(), ...perchero()], {

@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=d78344297c';
-import { mesa3 } from './_tres_patas.js?v=d78344297c';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=a878e7cd8f';
+import { mesa3 } from './_tres_patas.js?v=a878e7cd8f';
 
 const TAPA = gota(880, 570);
 const M = mesa3({ pre: 'g', contorno: TAPA, patas: { 1: [300, 165], 2: [-350, 0], 3: [170, -195] }, alto: 340 });

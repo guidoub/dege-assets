@@ -79,6 +79,8 @@ function formaU(w, d, banda) {
 function formaRedondeada(w, d, r) {
   r = Math.min(r, w / 2, d / 2);
   const x = -w / 2, y = -d / 2, s = new THREE.Shape();
+  // Sin radio, 4 vértices justos: las curvas de radio 0 dejan puntos casi repetidos y la cara puede salir mal triangulada.
+  if (r < 0.05) { s.moveTo(x, y); s.lineTo(x + w, y); s.lineTo(x + w, y + d); s.lineTo(x, y + d); s.closePath(); return s; }
   s.moveTo(x + r, y);
   s.lineTo(x + w - r, y);
   s.quadraticCurveTo(x + w, y, x + w, y + r);

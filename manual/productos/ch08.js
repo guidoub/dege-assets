@@ -1,10 +1,10 @@
 
-const A = 200, RC = 200;            // óvalo 80 × 40: rectas de ±200 y radio 200
-const CHAPA = 2.5, PATA_PL = 12, L_PIE = 90, L_CANO = 265, R_CANO = 12.5;
+const A = 200, RC = 189;            // óvalo 80 × 40: rectas de ±200 y radio 189 + orejas de 11
+const CHAPA = 2, PATA_PL = 12, L_PIE = 90, L_CANO = 265, R_CANO = 11;
 const Z_ABAJO = PATA_PL + L_PIE;                     // 102
 const Z_ARRIBA = Z_ABAJO + CHAPA + L_CANO;           // 369,5
 const ALTO = Z_ARRIBA + CHAPA + 3;                   // ≈ 37,5 cm
-const RL = 207;
+const RL = RC - 2;
 const PATAS = {
   izq: [A + RL, 0],          // punta izquierda (en pantalla)
   centroA: [0, RL],          // medio, adelante
@@ -16,7 +16,7 @@ const K = Object.keys(PATAS);
 const cil = (id, pos, largo, r, mat = 'chapa', extra = {}) => ({ id, tipo: 'cilindro', pos, s0: 0, s1: largo, r, mat, seg: 28, ...extra });
 
 function contorno() {
-  const pts = [], n = 90, RE = 19;
+  const pts = [], n = 90, RE = 13;
   const lado = (x0, x1, y, ny) => { for (let i = 0; i <= n; i++) pts.push([[x0 + (x1 - x0) * i / n, y], [0, ny]]); };
   const curva = (cx, a0, a1) => { for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push([[cx + RC * Math.cos(a), RC * Math.sin(a)], [Math.cos(a), Math.sin(a)]]); } };
   lado(-A, A, -RC, -1); curva(A, -Math.PI / 2, Math.PI / 2); lado(A, -A, RC, 1); curva(-A, Math.PI / 2, 1.5 * Math.PI);
@@ -116,7 +116,7 @@ export default {
     pie: 'DEGË Muebles · Muebles de chapa y caño, de Rosario a todo el país.',
     rvEjemplos: ['La armé en un rato 🙌', 'Re claro el paso a paso', 'Quedó firme y hermosa', 'El color, tal cual la foto'],
   },
-  cotas: { w: 80, d: 40, h: 37, unidad: 'cm', caja: [-400, 400, -200, 200, 0, ALTO], lineas: [
+  cotas: { w: 80, d: 40, h: 37, unidad: 'cm', llenar: .62, caja: [-400, 400, -200, 200, 0, ALTO], lineas: [
     [[400, 0, 0], [-400, 0, 0], [0, 290, 0], 80],
     [[-400, 200, 0], [-400, -200, 0], [-60, 0, 0], 40],
     [[400, 0, 0], [400, 0, Z_ARRIBA + CHAPA], [40, 0, 0], 37],

@@ -1,6 +1,6 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=d78344297c';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=a878e7cd8f';
 
-const W = 670, D = 450, E = 15, Z1 = 72, Z2 = 345;             // tablas de 15 mm (MDP); estante a 7,2 cm, tapa a 34,5
+const W = 667.7, D = 448, E = 15, Z1 = REG + 60, Z2 = Z1 + E + 265;
 const P = { a: [300, 190], b: [-300, 190], c: [300, -190], d: [-300, -190] }, K = Object.keys(P);
 const tabla = (id, z) => ({ ...caja(id, -W / 2, W / 2, -D / 2, D / 2, z, E, 'madera'), huecos: K.map((k) => ({ x: P[k][0], y: P[k][1], w: 8.5, d: 8.5, r: 4.25 })) });
 const reg = () => K.map((k) => regaton('reg.' + k, P[k]));
@@ -38,7 +38,7 @@ export default {
     momTitulo: 'Tu mesa,<br><em>en 15 minutos</em>', momCuerpo: 'Se arma de abajo hacia arriba, todo enroscado a mano. La llave Allen viene en la caja.',
     finCuerpo: 'Arriba lo de todos los días; abajo, revistas, canastos o una planta.',
   }),
-  cotas: { w: 67, d: 45, h: 36, unidad: 'cm', caja: [-W / 2, W / 2, -D / 2, D / 2, 0, Z2 + E + 3], lineas: [
+  cotas: { w: 67, d: 45, h: 36, unidad: 'cm', llenar: .6, caja: [-W / 2, W / 2, -D / 2, D / 2, 0, Z2 + E + 3], lineas: [
     [[W / 2, D / 2, 0], [-W / 2, D / 2, 0], [0, 80, 0], 67],
     [[W / 2, D / 2, 0], [W / 2, -D / 2, 0], [70, 0, 0], 45],
     [[-W / 2, -D / 2, 0], [-W / 2, -D / 2, Z2 + E], [-80, 0, 0], 36],

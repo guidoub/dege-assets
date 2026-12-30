@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=d78344297c';
-import { mesa3 } from './_tres_patas.js?v=d78344297c';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=a878e7cd8f';
+import { mesa3 } from './_tres_patas.js?v=a878e7cd8f';
 
 const GOTA = gota(880, 570).map(([x, y]) => [-x, y]), CIRC = circulo(245);
 const ANG = (a) => [205 * Math.cos(a * Math.PI / 180), 205 * Math.sin(a * Math.PI / 180)];

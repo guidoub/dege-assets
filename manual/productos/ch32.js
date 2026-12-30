@@ -1,17 +1,16 @@
 
-const E = 170;              // media medida exterior en X (34 cm)
-const ALTO = 340;           // 34 cm
-const PROF = 310;           // 31 cm de profundidad
-const T = 2;                // espesor de la esquina
-const R = 8;                // caño Ø16 (medido en la foto negra: 17 px contra 368 px de ancho)
+const T = 1;                // espesor de la esquina (0,9 de fábrica)
+const R = 6;                // caño Ø12
+const PROF = 305;           // largo de la esquina
 const P = 31;               // paso entre caños de una misma cara
 const HOLGURA = 1;
-const C = 2 * R + T + HOLGURA;                          // 19: lado del hueco de la arista
-const XE = E - C;                                       // 151: puntas de los caños del techo/piso (ala parada)
-const L_CANO = 2 * XE;                                  // 302: los 40 caños son iguales (también los del costado)
-const X_COST = E - R;                                   // 162: eje de los caños del costado
+const C = 2 * R + T + HOLGURA;                          // 14: lado del hueco de la arista
+const XE = 152.5;                                       // puntas de los caños del techo/piso (ala parada)
+const L_CANO = 305;                                     // los 40 caños son iguales (también los del costado)
+const E = XE + C, ALTO = 2 * E;                         // 333: 34 cm con las cabezas de los tornillos
+const X_COST = E - R;                                   // 160,5: eje de los caños del costado
 const Z_TECHO = ALTO - R, Z_PISO = R;                   // ejes de los caños del techo y del piso
-const ZH = ALTO - C;                                    // 321: cara de abajo del ala que sale hacia afuera (arriba)
+const ZH = ALTO - C;                                    // 319: cara de abajo del ala que sale hacia afuera (arriba)
 const YA = Array.from({ length: 10 }, (_, k) => -PROF / 2 + R + P * k);  // techo y piso
 const YB = YA.map((y) => y + P / 2);                                      // costados (medio paso corridos)
 const LADOS = [['izq', 1], ['der', -1]];  // nombre visto desde adelante (con la cámara de frente, +X queda a la izquierda)

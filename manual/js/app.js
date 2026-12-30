@@ -1,12 +1,12 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=d78344297c";
-import { IC, GRUPO_IC } from "./iconos.js?v=d78344297c";
+import { Motor } from "./motor3d.js?v=a878e7cd8f";
+import { IC, GRUPO_IC } from "./iconos.js?v=a878e7cd8f";
 
 const qs = new URLSearchParams(location.search);
 const ID = (qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=d78344297c`)).default;
+const P = (await import(`../productos/${ID}.js?v=a878e7cd8f`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -364,7 +364,7 @@ const hwLeftAt = (i) => hwState(i).reduce((a, h) => a + h.left, 0);
 const hwFirstDrop = (() => { for (let i = 1; i < LAST; i++) if (hwLeftAt(i) < hwTotal) return i; return -1; })();
 function renderStg() {
   const s = S[cur], on = cur > 0 && cur < LAST;
-  stgEl.innerHTML = on ? "<span>" + (GRUPO_IC[s.grupo] || "") + "<span>" + esc(s.grupo) + "</span></span>" + (s.dos ? "<span>" + IC.people + "<span>Mejor de a dos</span></span>" : "") : "";
+  stgEl.innerHTML = on ? "<span>" + (GRUPO_IC[s.grupo] || (s.num ? GRUPO_IC.Armado : "") || "") + "<span>" + esc(s.grupo) + "</span></span>" + (s.dos ? "<span>" + IC.people + "<span>Mejor de a dos</span></span>" : "") : "";
   stgEl.classList.toggle("on", on);
 }
 function renderHw() {
@@ -481,7 +481,7 @@ function setStep(i, opt = {}) {
   bars.forEach((b, j) => { b.className = j < cur ? "done" : j === cur ? "on" : ""; });
   bars[cur].style.setProperty("--dur", dur + "s");
   // Con P.pasosManual, la cabecera sigue la numeración del manual de papel (s.num); los pasos previos dicen su etapa.
-  $("[data-headsub]").textContent = cur && cur < LAST ? (P.pasosManual ? (s.num ? "Paso " + s.num + " de " + P.pasosManual : s.grupo) : "Paso " + cur + " de " + STEPS) : cur ? "¡Terminaste!" : "";
+  $("[data-headsub]").textContent = cur && cur < LAST && s.encabezado ? s.encabezado : cur && cur < LAST ? (P.pasosManual ? (s.num ? "Paso " + s.num + " de " + P.pasosManual : s.grupo) : "Paso " + cur + " de " + STEPS) : cur ? "¡Terminaste!" : "";
   clearTimeout(loopT);
   freeCam = false; pickSet = null;
   startMovers(cur);
