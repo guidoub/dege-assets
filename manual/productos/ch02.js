@@ -87,7 +87,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesita auxiliar 2 pisos CH02 · DEGË Muebles', cabecera: 'Mesita 2 pisos CH02',
     ladoTitulo: 'Tu mesita de 2 pisos, <em>paso a paso</em>',
-    ladoCuerpo: 'Dos chapas redondas de 36 cm y tres patas de caño. Seguí los 5 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Dos chapas redondas de 36 cm y tres patas de caño. Seguí los 5 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesita para girarla', girar: 'Arrastrá para girar la mesita',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesita de 2 pisos</em>, paso a paso',
@@ -97,7 +97,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '3 cortos de 9 cm y 3 largos de 32,5 cm'],
-      ['time', 'Sin apuro', '5 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '5 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',

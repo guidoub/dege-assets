@@ -1,5 +1,5 @@
-import { manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=a878e7cd8f';
-import { rigido, Rx } from './_rigido.js?v=a878e7cd8f';
+import { manta, mover, paso as P_, textos, marca, MATS, cil, perfil, circulo, agujero } from './_estimado.js?v=fb64f578e9';
+import { rigido, Rx } from './_rigido.js?v=fb64f578e9';
 
 const TOPE = 2, BASE = 4.75, L = 520, TAPA = 1.6, R_CANO = 14.5, R_BASE = 150, R_BAND = 175;
 const ZB = TOPE, ZC = ZB + BASE, ZT = ZC + L, ZBAND = ZT + TAPA + 1.5, BORDE = 22, ALTO = ZBAND + BORDE;
@@ -41,7 +41,7 @@ export default {
   inventario: [{ id: 'A', n: 2, label: 'A · Tornillos Phillips' }],
   textos: textos({
     nombre: 'Mesa auxiliar con bandeja', codigo: 'CH49', cabecera: 'Mesa con bandeja CH49', sust: 'mesa', art: 'la',
-    ladoCuerpo: 'Una base, un caño, la tapa y la bandeja que se levanta. Seguí los 4 pasos del manual de fábrica y girá el modelo.',
+    ladoCuerpo: 'Una base, un caño, la tapa y la bandeja que se levanta. Seguí los 4 pasos y girá el modelo.',
     datos: [['layers', '4 piezas', '+ 2 tornillos'], ['steps', '4 pasos', 'con destornillador Phillips'], ['box', '35 × 35 × 55', 'cm · bandeja y alto']],
     momTitulo: 'Tu mesa,<br><em>con dos tornillos</em>', momCuerpo: 'Tené a mano un destornillador Phillips: no viene en la caja.',
     tips: [['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'], ['kids', 'Buscá el destornillador', 'Phillips (cruz): no viene incluido'], ['time', 'Sin apuro', 'Seguí los pasos en orden'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],

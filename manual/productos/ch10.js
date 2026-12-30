@@ -95,7 +95,7 @@ const tramo = (n, num) => paso(num, 'tramo-' + n, `Estante ${n + 1} y cuatro ca�
   usa: ['B · Espárragos ×4', '1 · Chapa', '2 · Caños grandes ×4'], hw: { B: 4 },
   titular: num === 4 ? 'Espárrago, chapa y caños' : 'Igual que el paso 4', cuenta: { fijo: `Estante ${n + 1} de 5` },
   resaltar: [`esp${n}`, `chapa.${n}`, `cano${n}`], unir: [`cano${n - 1}`],
-  subs: { a: ['Enroscá un espárrago B arriba de cada caño grande.', 'Apoyá la chapa siguiente y enroscá otros cuatro caños grandes 2.'], b: [], tip: num === 4 ? 'El manual de papel no nombra los espárragos en este paso, pero van: uno arriba de cada caño, antes de la chapa.' : 'El paso 5 del manual es repetir el 4 dos veces más.' },
+  subs: { a: ['Enroscá un espárrago B arriba de cada caño grande.', 'Apoyá la chapa siguiente y enroscá otros cuatro caños grandes 2.'], b: [], tip: num === 4 ? 'Va un espárrago arriba de cada caño, antes de la chapa.' : 'Este paso repite el 4 dos veces más.' },
   mueven: [mover(`esp${n}`, 70, [0, 0, 1], 0), mover(`chapa.${n}`, 160, [0, 0, 1], .5), mover(`cano${n}`, 180, [0, 0, 1], 1)],
   zoom: n > 1 ? .45 : 0, sinFantasma: n > 1,
 });
@@ -115,7 +115,7 @@ export default {
   textos: {
     titulo: 'Armá tu Biblioteca CH10 · DEGË Muebles', cabecera: 'Biblioteca CH10',
     ladoTitulo: 'Tu biblioteca, <em>paso a paso</em>',
-    ladoCuerpo: 'Cinco estantes ovalados de 80 × 27 cm y cuatro columnas de caño. Seguí los 7 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Cinco estantes ovalados de 80 × 27 cm y cuatro columnas de caño. Seguí los 7 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la biblioteca para girarla', girar: 'Arrastrá para girar la biblioteca',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>biblioteca</em>, paso a paso',
@@ -202,7 +202,7 @@ export default {
       'Si la biblioteca se mueve, ajustá un poco más.',
     ], [manta(), ...biblioteca()], {
       usa: ['D · Llave Allen'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['T'],
-      subs: { a: ['Repasá los cuatro tornillos con la llave.', 'Si la biblioteca se mueve, ajustá un poco más.'], b: [], tip: 'El manual de papel numera este paso como 5: es el 7, el último.' },
+      subs: { a: ['Repasá los cuatro tornillos con la llave.', 'Si la biblioteca se mueve, ajustá un poco más.'], b: [], tip: '' },
       vista: { yaw: -26, pitch: 12 },
     }),
     { id: 'fin', grupo: 'Listo', vista: { yaw: -24, pitch: 10 }, piezas: biblioteca(), mueven: [] },

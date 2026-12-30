@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, caja, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=fb64f578e9';
 
 const W = 667.7, D = 448, E = 15, Z1 = REG + 60, Z2 = Z1 + E + 265;
 const P = { a: [300, 190], b: [-300, 190], c: [300, -190], d: [-300, -190] }, K = Object.keys(P);

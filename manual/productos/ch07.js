@@ -121,7 +121,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesita de luz 3 pisos · DEGË Muebles', cabecera: 'Mesita 3 pisos',
     ladoTitulo: 'Tu mesita de 3 pisos, <em>paso a paso</em>',
-    ladoCuerpo: 'Tres chapas de 28 cm a tres alturas, sobre tres patas de caño. Seguí los 9 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas de 28 cm a tres alturas, sobre tres patas de caño. Seguí los 9 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesita para girarla', girar: 'Arrastrá para girar la mesita',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesita de 3 pisos</em>, paso a paso',
@@ -131,7 +131,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o un cartón en el piso'],
       ['kids', 'Separá los caños', 'Son de 4 largos: 53 · 36 · 26 · 9 cm'],
-      ['time', 'Sin apuro', '9 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '9 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',
@@ -231,7 +231,7 @@ export default {
     ], [manta(), ...mesita()], {
       usa: ['5 · Chapa', 'A · Tornillos Allen ×2', 'D · Llave Allen'], hw: { A: 2 },
       titular: 'Cada agujero, sobre su caño', resaltar: ['chapa.arriba', 'T.A', 'T.C'], unir: ['cano536', 'cano265.C'],
-      subs: { a: ['Apoyá la tercera chapa sobre el caño 2 y el caño 4.'], b: ['Poné los dos tornillos A.', 'Ajustalos con la llave Allen.'], tip: 'El manual de papel numera este paso como 6 (y el siguiente como 5): son el 8 y el 9.' },
+      subs: { a: ['Apoyá la tercera chapa sobre el caño 2 y el caño 4.'], b: ['Poné los dos tornillos A.', 'Ajustalos con la llave Allen.'], tip: '' },
       mueven: [mover('chapa.arriba', 160, [0, 0, 1], 0), mover(['T.A', 'T.C'], 90, [0, 0, 1], .5)],
       fases: {
         pieza: ['chapa.arriba'], hw: ['T.A.cana', 'T.A.cabeza', 'T.A.hexagono', 'T.C.cana', 'T.C.cabeza', 'T.C.hexagono'], retener: ['T.A+T.C'], ocultarEnA: ['T.A.cana', 'T.A.cabeza', 'T.A.hexagono', 'T.C.cana', 'T.C.cabeza', 'T.C.hexagono'],

@@ -202,11 +202,11 @@ export default {
   textos: {
     titulo: 'Armá tu Rack de TV móvil CH31 · DEGË Muebles', cabecera: 'Rack de TV CH31',
     ladoTitulo: 'Tu rack de TV móvil, <em>paso a paso</em>',
-    ladoCuerpo: 'Cuatro patas con ruedas, dos largueros, un estante y los soportes para la tele. Seguí los 11 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Cuatro patas con ruedas, dos largueros, un estante y los soportes para la tele. Seguí los 11 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá el rack para girarlo', girar: 'Arrastrá para girar el rack',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>rack de TV móvil</em>, paso a paso',
-    datos: [['layers', '9 piezas', '+ 40 herrajes'], ['steps', '11 pasos', 'como el manual de papel'], ['box', '90 × 52 × 122', 'cm · ancho, base y alto']],
+    datos: [['layers', '9 piezas', '+ 40 herrajes'], ['steps', '11 pasos', 'llave Allen incluida'], ['box', '90 × 52 × 122', 'cm · ancho, base y alto']],
     retomarA: '¿Ya habías empezado?', retomarB: 'Seguí en el paso',
     momKicker: 'Antes de arrancar', momTitulo: 'Tu rack,<br><em>sin estrés</em>', momCuerpo: 'Llave Allen incluida. Para los tornillos chicos vas a usar un destornillador.',
     momTips: [

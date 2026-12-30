@@ -75,7 +75,7 @@ const paso = (num, id, titulo, a, piezas, extra = {}) => ({
   vista: { yaw: -28, pitch: 22 }, piezas, mueven: [], resaltar: [], encuadrarTodo: false, ...extra,
 });
 const ORDINAL = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto'];
-const TIP_ESP = 'El manual de papel dice "coincidir la perforación con el regatón": es el espárrago A, la varilla roscada.';
+const TIP_ESP = 'El espárrago A es la varilla roscada sin cabeza.';
 const pasoEstante = (k, num, titulo) => paso(num, 'estante-' + (k + 1), titulo || `Espárrago y ${ORDINAL[k]} estante`, [
   'Enroscá un espárrago A en la punta de arriba del caño, hasta la mitad.',
   'Pasá el estante 2 por el espárrago, con la oreja apoyada sobre el caño.',
@@ -118,7 +118,7 @@ export default {
   textos: {
     titulo: 'Armá tu Estantería Totem CH21 · DEGË Muebles', cabecera: 'Estantería Totem CH21',
     ladoTitulo: 'Tu estantería Totem, <em>paso a paso</em>',
-    ladoCuerpo: 'Una base, seis caños y cinco estantes que se enroscan uno sobre otro. Seguí los pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Una base, seis caños y cinco estantes que se enroscan uno sobre otro. Seguí los pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la estantería para girarla', girar: 'Arrastrá para girar la estantería',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>estantería Totem</em>, paso a paso',

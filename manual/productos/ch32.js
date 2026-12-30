@@ -108,7 +108,7 @@ export default {
   textos: {
     titulo: 'Armá tu Cubo modular CH32 · DEGË Muebles', cabecera: 'Cubo modular CH32',
     ladoTitulo: 'Tu cubo modular, <em>paso a paso</em>',
-    ladoCuerpo: 'Cuatro caras de diez caños unidas por cuatro esquinas. Seguí los 6 pasos del manual de fábrica y girá el modelo para ver cómo se intercalan los caños en cada esquina.',
+    ladoCuerpo: 'Cuatro caras de diez caños unidas por cuatro esquinas. Seguí los 6 pasos y girá el modelo para ver cómo se intercalan los caños en cada esquina.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá el cubo para girarlo', girar: 'Arrastrá para girar el cubo',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>cubo modular</em>, paso a paso',

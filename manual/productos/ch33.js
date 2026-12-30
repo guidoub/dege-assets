@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=fb64f578e9';
 
 const CH = 2, L_PIE = 90, L_CANO = 265;
 const Z1 = REG + L_PIE, Z2 = Z1 + CH + L_CANO, Z3 = Z2 + CH + L_CANO;   // chapa de abajo, del medio y redonda
@@ -46,10 +46,10 @@ export default {
   inventario: [{ id: '06', n: 3, label: '06 · Regatones' }, { id: '07', n: 5, label: '07 · Espárragos' }, { id: '05', n: 3, label: '05 · Tornillos' }],
   textos: textos({
     nombre: 'Mesa lateral 3 niveles', codigo: 'CH33', cabecera: 'Mesa lateral CH33', sust: 'mesa', art: 'la',
-    ladoCuerpo: 'Dos chapas ovaladas y una redonda arriba, sobre caños de 26,5 cm. Seguí los 9 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Dos chapas ovaladas y una redonda arriba, sobre caños de 26,5 cm. Seguí los 9 pasos y girá el modelo para ver cada unión.',
     datos: [['layers', '11 piezas', '+ 11 herrajes'], ['steps', `${NA} pasos`, 'llave Allen incluida'], ['box', '60 × 28 × 65', 'cm · largo, fondo y alto']],
     momTitulo: 'Tu mesa,<br><em>nivel por nivel</em>', momCuerpo: 'Se arma de abajo hacia arriba, todo enroscado a mano. La llave Allen viene en la caja.',
-    tips: [['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'], ['kids', 'Separá los caños', '3 cortos de 9 cm y 5 largos de 26,5 cm'], ['time', 'Sin apuro', '9 pasos, como en el manual de papel'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
+    tips: [['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'], ['kids', 'Separá los caños', '3 cortos de 9 cm y 5 largos de 26,5 cm'], ['time', 'Sin apuro', '9 pasos y listo'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
     finCuerpo: 'Arriba, la planta o la lámpara; en las dos chapas ovaladas, libros y lo que quieras tener a mano.',
   }),
   cotas: { w: 60, d: 28, h: 65, unidad: 'cm', caja: [-300, 300, -140, 140, 0, Z3 + CH], lineas: [
@@ -114,7 +114,7 @@ export default {
     }),
     paso(9, 'revisar', 'Ajustá bien todo', ['Repasá los 3 tornillos con la llave.', 'Si algo se mueve, ajustalo un poco más.'], [manta(), ...mesa()], {
       usa: ['08 · Llave Allen'], titular: 'Que no se mueva nada', sinFantasma: true, resaltar: ['T'],
-      subs: { a: ['Repasá los 3 tornillos con la llave.', 'Si algo se mueve, ajustalo un poco más.'], b: [], tip: 'El manual de papel numera este último paso como 7 (y repite el 7 antes): es el 9.' },
+      subs: { a: ['Repasá los 3 tornillos con la llave.', 'Si algo se mueve, ajustalo un poco más.'], b: [], tip: '' },
       vista: { yaw: -34, pitch: 18 },
     }),
     { id: 'fin', grupo: 'Listo', vista: { yaw: -26, pitch: 14 }, piezas: mesa(), mueven: [] },

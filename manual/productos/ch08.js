@@ -95,7 +95,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesa Ratona CH08 · DEGË Muebles', cabecera: 'Mesa Ratona CH08',
     ladoTitulo: 'Tu mesa ratona, <em>paso a paso</em>',
-    ladoCuerpo: 'Dos chapas ovaladas de 80 × 40 cm y cuatro patas de caño. Seguí los 5 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Dos chapas ovaladas de 80 × 40 cm y cuatro patas de caño. Seguí los 5 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesa para girarla', girar: 'Arrastrá para girar la mesa',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesa ratona</em>, paso a paso',
@@ -105,7 +105,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o un cartón en el piso'],
       ['kids', 'Separá los caños', '4 cortos de 9 cm y 4 largos de 26,5 cm'],
-      ['time', 'Sin apuro', '5 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '5 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',

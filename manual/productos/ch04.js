@@ -92,7 +92,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesa auxiliar 3 pisos CH04 · DEGË Muebles', cabecera: 'Mesa 3 pisos CH04',
     ladoTitulo: 'Tu mesa de 3 pisos, <em>paso a paso</em>',
-    ladoCuerpo: 'Tres chapas redondas de 36 cm, una cada 33 cm, sobre tres patas de caño. Seguí los 7 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas redondas de 36 cm, una cada 33 cm, sobre tres patas de caño. Seguí los 7 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesa para girarla', girar: 'Arrastrá para girar la mesa',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesa de 3 pisos</em>, paso a paso',
@@ -102,7 +102,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '3 cortos de 9 cm y 6 largos de 32,5 cm'],
-      ['time', 'Sin apuro', '7 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '7 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',
@@ -165,7 +165,7 @@ export default {
       'Enroscá un espárrago B arriba de cada caño largo, hasta la mitad.',
     ], [manta(), ...piso1(), ...esparragos('esp2', Z2)], {
       usa: ['B · Espárragos ×3'], hw: { B: 3 }, titular: 'Antes de la segunda chapa', resaltar: ['esp2'], unir: ['cano'],
-      subs: { a: ['Enroscá un espárrago B arriba de cada caño largo, hasta la mitad.'], b: [], tip: 'En el manual de papel este paso es el 5, pero va acá: sin los espárragos, la segunda chapa no se puede apoyar.' },
+      subs: { a: ['Enroscá un espárrago B arriba de cada caño largo, hasta la mitad.'], b: [], tip: 'Los espárragos van antes que la segunda chapa: sin ellos no se puede apoyar.' },
       mueven: [mover('esp2', 70, [0, 0, 1], 0)], zoom: .4, vista: { yaw: -18, pitch: 26 },
     }),
     paso(5, 'medio', 'Segunda chapa y tres caños largos', [
@@ -173,7 +173,7 @@ export default {
       'Enroscá los otros tres caños largos 2 en los espárragos.',
     ], [manta(), ...piso2()], {
       usa: ['1 · Chapa', '2 · Caños largos ×3'], titular: 'Igual que con la primera chapa', resaltar: ['chapa.medio', 'cano2'], unir: ['cano', 'esp2'],
-      subs: { a: ['Apoyá la segunda chapa haciendo coincidir cada espárrago con su agujero.', 'Enroscá los otros tres caños largos 2 en los espárragos.'], b: [], tip: 'En el manual de papel este paso es el 4.' },
+      subs: { a: ['Apoyá la segunda chapa haciendo coincidir cada espárrago con su agujero.', 'Enroscá los otros tres caños largos 2 en los espárragos.'], b: [], tip: '' },
       mueven: [mover('chapa.medio', 150, [0, 0, 1], 0), ...K.map((k, i) => mover('cano2.' + k, 160, [0, 0, 1], .6 + i * .3))],
       vista: { yaw: -18, pitch: 24 },
     }),

@@ -96,7 +96,7 @@ export default {
   textos: {
     titulo: 'Armá tu Recibidor CH11 · DEGË Muebles', cabecera: 'Recibidor CH11',
     ladoTitulo: 'Tu recibidor, <em>paso a paso</em>',
-    ladoCuerpo: 'Tres chapas ovaladas de 87 × 25 cm y cuatro patas de caño. Seguí los 3 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas ovaladas de 87 × 25 cm y cuatro patas de caño. Seguí los 3 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá el recibidor para girarlo', girar: 'Arrastrá para girar el recibidor',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>recibidor</em>, paso a paso',
@@ -106,7 +106,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '8 cortos de 9 cm y 4 largos de 71,5 cm'],
-      ['time', 'Sin apuro', '3 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '3 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',

@@ -112,7 +112,7 @@ export default {
   textos: {
     titulo: 'Armá tu Zapatero de entrada CH36 · DEGË Muebles', cabecera: 'Zapatero CH36',
     ladoTitulo: 'Tu zapatero, <em>paso a paso</em>',
-    ladoCuerpo: 'Una tapa de 60 × 30 cm, cuatro patas de caño y un estante de barras para los zapatos. Seguí los 6 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Una tapa de 60 × 30 cm, cuatro patas de caño y un estante de barras para los zapatos. Seguí los 6 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá el zapatero para girarlo', girar: 'Arrastrá para girar el zapatero',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>zapatero</em>, paso a paso',
@@ -122,7 +122,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '4 largos para el estante y 8 cortos para las patas'],
-      ['time', 'Sin apuro', '6 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '6 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',
@@ -181,7 +181,7 @@ export default {
     ], [manta(), ...patas()], {
       usa: ['4 · Caños cortos ×4', 'D · Regatones ×4', 'C · Espárragos ×4'], hw: { D: 4, C: 4 },
       titular: 'Una pata en cada esquina', resaltar: ['reg', 'esp'], unir: ['pie'],
-      subs: { a: ['Enroscá un regatón D en una punta de 4 caños cortos.', 'En la otra punta de cada uno, enroscá un espárrago C hasta la mitad.'], b: [], tip: 'El manual de papel dice "los dos caños": son los cuatro, uno por pata.' },
+      subs: { a: ['Enroscá un regatón D en una punta de 4 caños cortos.', 'En la otra punta de cada uno, enroscá un espárrago C hasta la mitad.'], b: [], tip: 'Son cuatro caños, uno por pata.' },
       mueven: [mover('reg', 50, [0, 0, -1], 0), mover('esp', 80, [0, 0, 1], .5)],
       vista: { yaw: -24, pitch: 28 },
     }),

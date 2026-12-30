@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=a878e7cd8f';
-import { mesa3 } from './_tres_patas.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, circulo, cil, perfil } from './_estimado.js?v=fb64f578e9';
+import { mesa3 } from './_tres_patas.js?v=fb64f578e9';
 
 const GOTA = gota(880, 570).map(([x, y]) => [-x, y]), CIRC = circulo(245);
 const ANG = (a) => [205 * Math.cos(a * Math.PI / 180), 205 * Math.sin(a * Math.PI / 180)];
@@ -94,7 +94,7 @@ export default {
     }),
     paso(6, 'redonda-trav', 'Redonda: los travesaños', ['Igual que en la gota: un travesaño al caño 2, el otro al caño 1, y uní todo con el caño 3.'], [manta(1300, 900), ...G.completa(), ...C.estructura()], {
       usa: ['1, 2, 3 · Caños altos', '4 · Travesaños ×2', 'A · Tornillos ×4'], hw: { A: 4 }, titular: 'Igual que en la gota', resaltar: ['c.trav', 'c.A'], unir: ['c.cano'],
-      subs: { a: ['Igual que en la gota: un travesaño al caño 2, el otro al caño 1, y uní todo con el caño 3.'], b: ['Cuatro tornillos A en total.'], tip: 'Es el manual de la mesa redonda CH23: los pasos 2 a 4 son los mismos que en la gota.' },
+      subs: { a: ['Igual que en la gota: un travesaño al caño 2, el otro al caño 1, y uní todo con el caño 3.'], b: ['Cuatro tornillos A en total.'], tip: 'Los pasos 2 a 4 son los mismos que en la mesa gota.' },
       mueven: [mover('c.trav', 120, [0, 0, 1], 0)],
       fases: { pieza: ['c.trav'], hw: ids(C, [[1, 'lejos'], [1, 'centro'], [3, 'lejos'], [3, 'centro']]), retener: [], ocultarEnA: ids(C, [[1, 'lejos'], [1, 'centro'], [3, 'lejos'], [3, 'centro']]), ref: 'c.A.3.lejos', vistaB: { yaw: -60, pitch: 14 }, titularB: 'Un tornillo A en cada punta', herramienta: herrA(C, 3, 'lejos') },
     }),

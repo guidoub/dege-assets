@@ -38,7 +38,7 @@ export default {
     datos: [['layers', '5 piezas', '3 tornillos y 4 felpas'], ['check', '4 pasos', 'más las felpas'], ['space', '40 × 27 × 65', 'cm · largo, ancho y alto']],
     retomarA: '¿Ya habías empezado?', retomarB: 'Seguí en el paso', momKicker: 'Antes de arrancar', momTitulo: 'Tu CH29,<br><em>en minutos</em>', momCuerpo: 'Contá las piezas y prepará un lugar cómodo.',
     momTips: [['space', 'Protegé la tapa', 'Trabajá sobre una manta o cartón.'], ['kids', 'Contá las piezas', '1 tapa · 3 caños · 1 base · 3 tornillos A · 4 felpas.'], ['time', 'Prepará el Phillips', 'Necesitás un destornillador Phillips: no viene incluido.']],
-    momCta: 'Empezar a armar', finTitulo: '¡Tu CH29 <em>está lista</em>!', finCuerpo: 'Ya tenés tu mueble armado. Revisá que apoye firme y disfrutá tu mesa de arrime.', finTip: 'Guardá el manual para repasar los ajustes cuando haga falta.',
+    momCta: 'Empezar a armar', finTitulo: '¡Tu CH29 <em>está lista</em>!', finCuerpo: 'Ya tenés tu mueble armado. Revisá que apoye firme y disfrutá tu mesa de arrime.', finTip: 'Cada tanto, repasá los ajustes. ¡Mandanos una foto cuando la tengas armada!',
     waTexto: '¡Hola DEGË! Estoy armando la Mesa de arrime CH29 y tengo una duda.', pie: 'DEGË Muebles · De Rosario a todo el país.', rvEjemplos: ['La armé en minutos', 'Re claro el paso a paso', 'Ya tengo mi CH29 lista'],
   },
   cotas: { w: 40, d: 27, h: 65, unidad: 'cm', caja: [-180, 220, -135, 135, 0, 650], lineas: [

@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, perfil } from './_estimado.js?v=a878e7cd8f';
-import { COLOR, ALTO, sillon, mReg, mCanos, mChapa, mTorn, mesita, IDS_MB, POS_MB, chapaSuelta, pataSuelta, pasosSillon, situar } from './_exterior.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, perfil } from './_estimado.js?v=fb64f578e9';
+import { COLOR, ALTO, sillon, mReg, mCanos, mChapa, mTorn, mesita, IDS_MB, POS_MB, chapaSuelta, pataSuelta, pasosSillon, situar } from './_exterior.js?v=fb64f578e9';
 
 const NA = 10, paso = P_(NA, { yaw: -28, pitch: 20 }), M = () => manta(1060, 1000), MM = () => manta(900, 760);
 const S1 = () => situar(sillon(), 's1.', -38, [840, 60, 0]), S2 = () => situar(sillon(), 's2.', 38, [-840, 60, 0]);
@@ -36,7 +36,7 @@ export default {
       elegir: [{ m: ['pz.1'], t: 'Las 4 chapas de los sillones, iguales.' }, { m: ['pz.2'], t: 'Las 2 patas A (en el dibujo, una): muesca hacia arriba.' }, { m: ['pz.3'], t: 'Las 2 patas B (en el dibujo, una): muesca hacia abajo.' }, { m: ['pz.m1', 'pz.m2'], t: 'La mesita: su chapa y los 4 caños.' }, { m: ['pz.4'], t: 'Las 8 chapitas para pasto, opcionales.' }],
       cuenta: { fijo: '13 piezas · 8 chapitas' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 62 }, piezas: ordenPiezas(), resaltar: ['pz.m1', 'pz.m2'], mueven: [mover(['pz.m1', 'pz.m2'], 60)] },
     { id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
-      subs: { a: ['Son 60 herrajes y dos llaves: la fija G y la Allen H.', 'Para cada sillón: 4 A, 1 B, 1 C, 8 D, 8 E y 4 F. Para la mesita: 4 A y 4 F.'], b: [], tip: 'En el manual de papel, los tornillos de la mesita figuran como «B» y su llave como «C»: son los F y la H.' },
+      subs: { a: ['Son 60 herrajes y dos llaves: la fija G y la Allen H.', 'Para cada sillón: 4 A, 1 B, 1 C, 8 D, 8 E y 4 F. Para la mesita: 4 A y 4 F.'], b: [], tip: 'La mesita usa los mismos tornillos F y la llave H que los sillones.' },
       usa: ['G y H · Llaves incluidas', 'Destornillador Phillips'], check: [[12, 'A · Regatones'], [2, 'B · Tornillos largos'], [2, 'C · Tuercas grandes'], [16, 'D · Tornillos'], [16, 'E · Tuercas'], [12, 'F · Tornillos Allen'], [1, 'G · Llave fija'], [1, 'H · Llave Allen']],
       cuenta: { fijo: '60 herrajes · 2 llaves' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
       piezas: herrajes([{ letra: 'A', n: 12, tipo: 'regaton' }, { letra: 'B', n: 2, tipo: 'allen' }, { letra: 'C', n: 2, tipo: 'tuerca' }, { letra: 'D', n: 16, tipo: 'tornillo' }, { letra: 'E', n: 16, tipo: 'tuerca' }, { letra: 'F', n: 12, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },

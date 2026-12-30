@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=a878e7cd8f';
-import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil } from './_estimado.js?v=fb64f578e9';
+import { COLOR, ALTO, sillon, chapitas, chapaSuelta, pataSuelta, pasosSillon } from './_exterior.js?v=fb64f578e9';
 
 const NA = 7, paso = P_(NA, { yaw: -28, pitch: 20 }), M = () => manta(1060, 1000);
 const ordenPiezas = () => [
@@ -16,7 +16,7 @@ export default {
   inventario: [{ id: 'A', n: 4, label: 'A · Regatones' }, { id: 'B', n: 1, label: 'B · Tornillo largo' }, { id: 'C', n: 1, label: 'C · Tuerca' }, { id: 'D', n: 8, label: 'D · Tornillos' }, { id: 'E', n: 8, label: 'E · Tuercas' }, { id: 'F', n: 4, label: 'F · Tornillos Allen' }],
   textos: textos({
     nombre: 'Sillón de exterior', codigo: 'CH50', cabecera: 'Sillón de exterior CH50', sust: 'sillón', art: 'el',
-    ladoCuerpo: 'Dos patas que se cruzan en X y dos chapas que forman el asiento y el respaldo. Seguí los 7 pasos del manual de fábrica y girá el modelo.',
+    ladoCuerpo: 'Dos patas que se cruzan en X y dos chapas que forman el asiento y el respaldo. Seguí los 7 pasos y girá el modelo.',
     datos: [['layers', '4 piezas', '+ 4 chapitas para pasto'], ['steps', '7 pasos', 'llaves incluidas'], ['box', '60 × 64 × 69', 'cm · asiento a 35']],
     momTitulo: 'Tu sillón,<br><em>de abajo hacia arriba</em>', momCuerpo: 'Primero las patas, después las chapas. Tené a mano un destornillador Phillips.',
     tips: [['space', 'Hacé lugar', 'Trabajá sobre una manta o el cartón de la caja'], ['kids', 'Buscá el destornillador', 'Phillips (cruz): no viene incluido'], ['time', 'Sin apuro', 'No ajustes del todo hasta el final'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
@@ -34,7 +34,7 @@ export default {
       elegir: [{ m: ['pz.1'], t: 'Las 2 chapas, iguales: una es el asiento y la otra el respaldo.' }, { m: ['pz.2'], t: 'La pata A: tiene la muesca hacia arriba.' }, { m: ['pz.3'], t: 'La pata B: tiene la muesca hacia abajo.' }, { m: ['pz.4'], t: 'Las 4 chapitas para pasto, opcionales.' }],
       cuenta: { fijo: '4 piezas · 4 chapitas' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 62 }, piezas: ordenPiezas(), resaltar: ['pz.2'], mueven: [mover('pz.2', 60)] },
     { id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
-      subs: { a: ['Son 26 herrajes y dos llaves: la fija G y la Allen H.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El manual de papel no trae las cantidades: estas son las que usan los pasos.' },
+      subs: { a: ['Son 26 herrajes y dos llaves: la fija G y la Allen H.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: '' },
       usa: ['G y H · Llaves incluidas', 'Destornillador Phillips'], check: [[4, 'A · Regatones'], [1, 'B · Tornillo largo'], [1, 'C · Tuerca'], [8, 'D · Tornillos'], [8, 'E · Tuercas'], [4, 'F · Tornillos Allen'], [1, 'G · Llave fija'], [1, 'H · Llave Allen']],
       cuenta: { fijo: '26 herrajes · 2 llaves' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
       piezas: herrajes([{ letra: 'A', n: 4, tipo: 'regaton' }, { letra: 'B', n: 1, tipo: 'allen' }, { letra: 'C', n: 1, tipo: 'tuerca' }, { letra: 'D', n: 8, tipo: 'tornillo' }, { letra: 'E', n: 8, tipo: 'tuerca' }, { letra: 'F', n: 4, tipo: 'allen' }], true, { fija: 'G', rotuloLlave: 'H' }), resaltar: ['llave', 'fija'], mueven: [mover(['llave', 'fija'], 90)] },

@@ -1,12 +1,14 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=a878e7cd8f";
-import { IC, GRUPO_IC } from "./iconos.js?v=a878e7cd8f";
+import { Motor } from "./motor3d.js?v=fb64f578e9";
+import { IC, GRUPO_IC } from "./iconos.js?v=fb64f578e9";
 
 const qs = new URLSearchParams(location.search);
-const ID = (qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=a878e7cd8f`)).default;
+// página para clientes (manuales.dege.com.ar/<id>): cada manual trae window.MANUAL_CLIENTE = { id } y no muestra el desplegable del equipo
+const CLIENTE = window.MANUAL_CLIENTE || null;
+const ID = (CLIENTE?.id || qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
+const P = (await import(`../productos/${ID}.js?v=fb64f578e9`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,7 +30,11 @@ function medir(ev, datos, cadaVez) {
 // ── selector de producto para el equipo ──
 // Se muestra cuando el manual se abre directo (no dentro del modal de la ficha). Con ?solo se oculta (p. ej. el QR de la caja).
 const enMarco = (() => { try { return window.self !== window.top; } catch { return true; } })();
-if (!enMarco && !qs.has("solo")) {
+if (CLIENTE) {
+  const volver = '<a class="volver" href="./">' + IC.prev + "<span>Todos los manuales</span></a>";
+  document.querySelectorAll("[data-elegir]").forEach((el) => { el.innerHTML = volver; el.classList.add("elegir--cliente"); el.hidden = false; });
+  $("[data-index]").insertAdjacentHTML("beforeend", volver);
+} else if (!enMarco && !qs.has("solo")) {
   fetch("productos/indice.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((lista) => {
     if (!lista.length) return;
     const opciones = lista.map((p) => '<option value="' + p.id + '"' + (p.id === ID ? " selected" : "") + ">" + p.codigo + " · " + p.nombre + "</option>").join("")

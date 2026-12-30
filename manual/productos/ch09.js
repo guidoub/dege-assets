@@ -93,7 +93,7 @@ export default {
   textos: {
     titulo: 'Armá tu Estantería baja CH09 · DEGË Muebles', cabecera: 'Estantería baja CH09',
     ladoTitulo: 'Tu estantería baja, <em>paso a paso</em>',
-    ladoCuerpo: 'Tres chapas ovaladas de 130 × 31 cm y seis patas de caño. Seguí los 8 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas ovaladas de 130 × 31 cm y seis patas de caño. Seguí los 8 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la estantería para girarla', girar: 'Arrastrá para girar la estantería',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>estantería baja</em>, paso a paso',
@@ -179,7 +179,7 @@ export default {
     ], [manta(), ...nivel2(), ...canos(2, Z2)], {
       usa: ['2 · Caños grandes ×6'], titular: 'Seis caños más', cuenta: { de: 'cano2.', n: 6, txt: 'Caño', fin: '6 caños en su lugar' },
       resaltar: ['cano2'], unir: ['chapa.2'],
-      subs: { a: ['Enroscá los otros seis caños grandes 2 en los espárragos.'], b: [], tip: 'El manual de papel dice "caños cortos 3" en este paso: son los caños grandes 2 (los cortos ya están abajo, de patas).' },
+      subs: { a: ['Enroscá los otros seis caños grandes 2 en los espárragos.'], b: [], tip: 'Son los caños grandes 2: los cortos ya están abajo, de patas.' },
       mueven: K.map((k, i) => mover('cano2.' + k, 170, [0, 0, 1], i * .2)),
     }),
     paso(7, 'tapa', 'Última chapa y tornillos', [

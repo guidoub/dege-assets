@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, cil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=fb64f578e9';
 
 const CHAPA = 2, L_CORTO = 60, L_LARGO = 361, RB = 169, RP = 167, RE = 13;   // disco de 36 cm con sus orejas
 const Z1 = REG + L_CORTO, Z2 = Z1 + CHAPA + L_LARGO, Z3 = Z2 + CHAPA + L_CORTO, ALTO = Z3 + CHAPA + 3;
@@ -43,7 +43,7 @@ export default {
   inventario: [{ id: 'C', n: 3, label: 'C · Regatones' }, { id: 'B', n: 6, label: 'B · Espárragos' }, { id: 'A', n: 3, label: 'A · Tornillos Allen' }],
   textos: textos({
     nombre: 'Mesita de luz redonda', codigo: 'CH12', cabecera: 'Mesita de luz CH12', sust: 'mesita', art: 'la',
-    ladoCuerpo: 'Tres chapas redondas y tres patas de caño. Seguí los 7 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Tres chapas redondas y tres patas de caño. Seguí los 7 pasos y girá el modelo para ver cada unión.',
     datos: [['layers', '12 piezas', '+ 12 herrajes'], ['steps', '7 pasos', 'llave Allen incluida'], ['box', '36 × 36 × 51', 'cm · ancho, fondo y alto']],
     momTitulo: 'Tu mesita,<br><em>de abajo hacia arriba</em>', momCuerpo: 'Todo se enrosca a mano; la llave Allen, que viene en la caja, es para el final.',
     tips: [['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'], ['kids', 'Separá los caños', '3 largos de 36 cm y 6 cortos de 6 cm'], ['time', 'Sin apuro', 'Seguí los pasos en orden'], ['music', 'Y poné música', 'La que te acompañe mientras armás']],
@@ -76,11 +76,11 @@ export default {
       usa: ['1 · Chapa', 'B · Espárragos ×3'], hw: { B: 3 }, titular: 'Chapa y espárragos', resaltar: ['chapa.2', 'B2'], unir: ['largo'], mueven: [mover('chapa.2', 110), mover('B2', 80, [0, 0, 1], .6)] }),
     paso(5, 'cortos', 'Los caños cortos', ['Enroscá los 3 caños cortos que quedan en los espárragos.'], [manta(), ...s5()], {
       usa: ['3 · Caños cortos ×3'], titular: 'El estante angosto', cuenta: { de: 'corto.', n: 3, txt: 'Caño', fin: '3 caños en su lugar' }, resaltar: ['corto'], unir: ['chapa.2', 'B2'],
-      subs: { a: ['Enroscá los 3 caños cortos que quedan en los espárragos.'], b: [], tip: 'El manual de papel les pone el número 2: son los cortos (3).' },
+      subs: { a: ['Enroscá los 3 caños cortos que quedan en los espárragos.'], b: [], tip: 'Son los caños cortos, los número 3.' },
       mueven: K.map((k, i) => mover('corto.' + k, 110, [0, 0, 1], i * .3)) }),
     paso(6, 'chapa3', 'La última chapa', ['Apoyá la última chapa 1 con cada agujero sobre un caño.'], [manta(), ...mesa()], {
       usa: ['1 · Chapa', 'A · Tornillos ×3', 'D · Llave Allen'], hw: { A: 3 }, titular: 'Cada agujero, sobre su caño', resaltar: ['chapa.3', 'A'], unir: ['corto'],
-      subs: { a: ['Apoyá la última chapa 1 con cada agujero sobre un caño.'], b: ['Poné un tornillo A en cada agujero.', 'Ajustalos con la llave Allen D.'], tip: 'El manual de papel dice «tornillos B»: son los A.' },
+      subs: { a: ['Apoyá la última chapa 1 con cada agujero sobre un caño.'], b: ['Poné un tornillo A en cada agujero.', 'Ajustalos con la llave Allen D.'], tip: '' },
       mueven: [mover('chapa.3', 120), mover('A', 70, [0, 0, 1], .6)],
       fases: { pieza: ['chapa.3'], hw: IDS_A, retener: ['A'], ocultarEnA: IDS_A, ref: 'A.A', vistaB: { yaw: -26, pitch: 50 }, titularB: 'Un tornillo en cada caño', herramienta: { tipo: 'allen', pos: [...P.A, Z3 + CHAPA + 3] } } }),
     paso(7, 'revisar', 'Revisá que esté firme', ['Verificá que todo esté bien ajustado.', 'Si el piso está desparejo, girá los regatones para nivelarla.'], [manta(), ...mesa()], {

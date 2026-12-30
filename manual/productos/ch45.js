@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, textos, marca, MATS, cil, caja, perfil } from './_estimado.js?v=a878e7cd8f';
-import { rigido, prefijo, punto, Rx, Rz } from './_rigido.js?v=a878e7cd8f';
+import { manta, mover, herrajes, textos, marca, MATS, cil, caja, perfil } from './_estimado.js?v=fb64f578e9';
+import { rigido, prefijo, punto, Rx, Rz } from './_rigido.js?v=fb64f578e9';
 
 const T = 2, PANEL = 260, PATA = 306, AN = 34.7 * Math.PI / 180, SA = Math.sin(AN), CA = Math.cos(AN);
 const ZD = T + PATA * CA, ALTO = ZD + PANEL;       // doblez a 253,6 · alto 513,6
@@ -78,7 +78,7 @@ export default {
       usa: ['1 · Laterales ×2', '2 · Nervio'], elegir: [{ m: ['pz.1'], t: 'Los 2 laterales, iguales: cada uno es una sola chapa plegada.' }, { m: ['pz.2'], t: 'El nervio: la tira que une las dos patas. Solo se usa en la opción 1.' }],
       cuenta: { fijo: '3 piezas' }, encuadrarTodo: true, vista: { yaw: -10, pitch: 46 }, piezas: ordenPiezas(), resaltar: ['pz.2'], mueven: [mover('pz.2', 60)] },
     { id: 'herrajes', grupo: 'Antes de empezar', encabezado: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
-      subs: { a: ['Para armarla junta: 6 tornillos A y 6 tuercas B, con la llave C.', 'Para la pared: 4 tornillos D y 4 tarugos E.'], b: [], tip: 'La lista del manual de papel dice otras cantidades: estas son las que usan los pasos.' },
+      subs: { a: ['Para armarla junta: 6 tornillos A y 6 tuercas B, con la llave C.', 'Para la pared: 4 tornillos D y 4 tarugos E.'], b: [], tip: '' },
       usa: ['C · Llave hexagonal incluida', 'Destornillador Phillips'], check: [[6, 'A · Tornillos'], [6, 'B · Tuercas'], [1, 'C · Llave hexagonal'], [4, 'D · Tornillos para pared'], [4, 'E · Tarugos n.º 6']],
       cuenta: { fijo: '20 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 56 },
       piezas: herrajes([{ letra: 'A', n: 6, tipo: 'tornillo' }, { letra: 'B', n: 6, tipo: 'tuerca' }, { letra: 'D', n: 4, tipo: 'allen' }, { letra: 'E', n: 4, tipo: 'tarugo' }], false, { fija: 'C · LLAVE' }), resaltar: ['fija'], mueven: [mover('fija', 90)] },

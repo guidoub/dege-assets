@@ -62,7 +62,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesa de arrime XL CH37 · DEGË Muebles', cabecera: 'Mesa de arrime XL',
     ladoTitulo: 'Tu mesa de arrime XL, <em>paso a paso</em>',
-    ladoCuerpo: 'Una tapa de 50 × 30 cm, dos caños y una base que se mete debajo del sillón. Seguí los pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Una tapa de 50 × 30 cm, dos caños y una base que se mete debajo del sillón. Seguí los pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesa para girarla', girar: 'Arrastrá para girar la mesa',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesa de arrime XL</em>, paso a paso',
@@ -139,7 +139,7 @@ export default {
       'Dala vuelta y apoyala en el piso.',
     ], mesa(), {
       titular: 'Listo, a usarla', sinFantasma: true, vista: { yaw: -30, pitch: 16 }, encuadrarTodo: false,
-      subs: { a: ['Verificá que los caños y los tornillos estén bien ajustados.', 'Dala vuelta y apoyala en el piso.'], b: [], tip: 'En el manual de papel este paso figura como "5": no falta ninguno, el 4 no existe.' },
+      subs: { a: ['Verificá que los caños y los tornillos estén bien ajustados.', 'Dala vuelta y apoyala en el piso.'], b: [], tip: '' },
       mueven: [mover('*', 40, [0, 0, 1], 0)],
     }),
     { id: 'fin', grupo: 'Listo', vista: { yaw: -32, pitch: 14 }, piezas: mesa(), mueven: [] },

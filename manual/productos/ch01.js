@@ -90,7 +90,7 @@ export default {
   textos: {
     titulo: 'Armá tu Mesita Matera CH01 · DEGË Muebles', cabecera: 'Mesita Matera CH01',
     ladoTitulo: 'Tu mesita Matera, <em>paso a paso</em>',
-    ladoCuerpo: 'Una chapa redonda, tres patas y la manija para llevarla con una mano. Seguí los 5 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Una chapa redonda, tres patas y la manija para llevarla con una mano. Seguí los 5 pasos y girá el modelo para ver cada unión.',
     ladoNota: 'Abrilo desde el celu y tenelo al lado mientras armás.',
     teclaSig: 'Siguiente paso', teclaAnt: 'Paso anterior', teclaGirar: 'Arrastrá la mesita para girarla', girar: 'Arrastrá para girar la mesita',
     portadaKicker: 'Manual de armado', portadaTitulo: 'Armá tu <em>mesita Matera</em>, paso a paso',
@@ -100,7 +100,7 @@ export default {
     momTips: [
       ['space', 'Hacé lugar', 'Una manta o el cartón de la caja en el piso'],
       ['kids', 'Separá los caños', '3 largos de 41,5 cm y 1 corto de 9 cm'],
-      ['time', 'Sin apuro', '5 pasos, como en el manual de papel'],
+      ['time', 'Sin apuro', '5 pasos y listo'],
       ['music', 'Y poné música', 'La que te acompañe mientras armás'],
     ],
     momCta: 'Empezar a armar',
@@ -131,7 +131,7 @@ export default {
     },
     {
       id: 'herrajes', grupo: 'Antes de empezar', titulo: 'Contá los herrajes', titular: 'Contá antes de armar',
-      subs: { a: ['Son 1 espárrago, 2 tornillos Allen, 3 regatones y la llave.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El espárrago es la varilla roscada sin cabeza: une una pata con la manija, a través de la chapa. El listado de papel dice "Caño largo ×1": son 3.' },
+      subs: { a: ['Son 1 espárrago, 2 tornillos Allen, 3 regatones y la llave.', 'Tocá cada grupo a medida que lo contás.'], b: [], tip: 'El espárrago es la varilla roscada sin cabeza: une una pata con la manija, a través de la chapa.' },
       usa: ['D · Llave Allen incluida'], check: [[1, 'B · Espárrago'], [2, 'A · Tornillos Allen'], [3, 'C · Regatones'], [1, 'D · Llave Allen']],
       cuenta: { fijo: '6 herrajes · 1 llave' }, encuadrarTodo: true, vista: { yaw: -6, pitch: 58 },
       piezas: herrajesPiezas(), resaltar: ['llave'], mueven: [mover('llave', 110)],

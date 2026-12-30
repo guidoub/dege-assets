@@ -1,5 +1,5 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=a878e7cd8f';
-import { mesa3 } from './_tres_patas.js?v=a878e7cd8f';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, gota, cil, perfil } from './_estimado.js?v=fb64f578e9';
+import { mesa3 } from './_tres_patas.js?v=fb64f578e9';
 
 const TAPA = gota(880, 570);
 const M = mesa3({ pre: 'g', contorno: TAPA, patas: { 1: [300, 165], 2: [-350, 0], 3: [170, -195] }, alto: 340 });
@@ -28,7 +28,7 @@ export default {
   herramientas: [{ id: 'D', n: 1, label: 'D · Llave Allen', incluida: true }, { id: 'phillips', n: 1, label: 'Destornillador Phillips', incluida: false }],
   textos: textos({
     nombre: 'Mesa ratona gota', codigo: 'CH22', cabecera: 'Mesa ratona gota CH22', sust: 'mesa', art: 'la',
-    ladoCuerpo: 'Una chapa en forma de gota, tres caños y dos travesaños. Seguí los 7 pasos del manual de fábrica y girá el modelo para ver cada unión.',
+    ladoCuerpo: 'Una chapa en forma de gota, tres caños y dos travesaños. Seguí los 7 pasos y girá el modelo para ver cada unión.',
     datos: [['layers', '6 piezas', '+ 10 herrajes'], ['steps', `${NA} pasos`, 'llave Allen incluida'], ['box', '88 × 57 × 34', 'cm · largo, fondo y alto']],
     momTitulo: 'Tu mesa,<br><em>en 15 minutos</em>', momCuerpo: 'Tres caños, dos travesaños y la chapa. La llave Allen viene en la caja; para los travesaños vas a usar un destornillador Phillips.',
     finCuerpo: 'La curva ancha va hacia el sillón y la punta angosta deja pasar.',
@@ -56,7 +56,7 @@ export default {
     },
     paso(1, 'regatones', 'Un regatón en cada caño', ['Enroscá un regatón C en una punta de los caños 1, 2 y 3.'], [manta(), ...M.patas()], {
       usa: ['1, 2 y 3 · Caños', 'C · Regatones ×3'], hw: { C: 3 }, titular: 'En la punta más cerca de los agujeros', resaltar: ['g.reg'], unir: ['g.cano'],
-      subs: { a: ['Enroscá un regatón C en una punta de los caños 1, 2 y 3.'], b: [], tip: 'El regatón va en la punta más cerca de los agujeros. El manual de papel dice "caños A, B y C": son los caños 1, 2 y 3.' },
+      subs: { a: ['Enroscá un regatón C en una punta de los caños 1, 2 y 3.'], b: [], tip: 'El regatón va en la punta más cerca de los agujeros.' },
       mueven: [mover('g.reg', 50, [0, 0, -1], 0)], vista: { yaw: -24, pitch: 26 },
     }),
     paso(2, 'trav-2', 'Un travesaño al caño 2', ['Uní un travesaño 4 al agujero de arriba del caño 2.'], [manta(), M.reg(2), M.pata(2), M.travesano(3), ...M.tornA(3, 'centro')], {
