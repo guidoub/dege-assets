@@ -1,14 +1,14 @@
 // Manual de armado DEGË · interfaz
 // Carga el producto (?p=mesa-ratona por defecto), arma las escenas con el motor 3D y maneja todo el recorrido:
 // portada → «Antes de arrancar» → pasos (con dos tiempos cuando hay herrajes) → cierre → reseña.
-import { Motor } from "./motor3d.js?v=b4cfff137d";
-import { IC, GRUPO_IC } from "./iconos.js?v=b4cfff137d";
+import { Motor } from "./motor3d.js?v=b154db12b7";
+import { IC, GRUPO_IC } from "./iconos.js?v=b154db12b7";
 
 const qs = new URLSearchParams(location.search);
 // página para clientes (manuales.dege.com.ar/<id>): cada manual trae window.MANUAL_CLIENTE = { id } y no muestra el desplegable del equipo
 const CLIENTE = window.MANUAL_CLIENTE || null;
 const ID = (CLIENTE?.id || qs.get("p") || "ch29").replace(/[^a-z0-9-]/g, "");
-const P = (await import(`../productos/${ID}.js?v=b4cfff137d`)).default;
+const P = (await import(`../productos/${ID}.js?v=b154db12b7`)).default;
 const T = P.textos, S = P.escenas, N = S.length, LAST = N - 1, STEPS = N - 2;
 const KEY = "dege:manual:" + P.id;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -520,8 +520,8 @@ function goNext() { if (cur === 0) { medir("empezar"); showMoment(); } else if (
 // ── «Antes de arrancar» ──
 const mom = $("[data-mom]");
 const MOM_IC = { space: IC.m_space, kids: IC.m_kids, time: IC.m_time, music: IC.m_music };
-// «Poné música» va en todos los manuales. /home (y no la raíz) es lo que abre la app de Spotify en el celu; sin la app, abre la web.
-const SPOTIFY = P.marca.spotify || "https://open.spotify.com/home";
+// «Poné música» va en todos los manuales. El link de la lista abre la app de Spotify en el celu; sin la app, abre la web.
+const SPOTIFY = P.marca.spotify || "https://open.spotify.com/playlist/0TeSI2jSqV7K7qapU3RoE3";
 const TIPS = T.momTips.some(([ic]) => ic === "music") ? T.momTips : [...T.momTips, ["music", "Y poné música", "La que te acompañe mientras armás"]];
 mom.innerHTML = '<div class="mom-hd"><span class="mom-heart">' + IC.heart + '</span><p class="kick">' + esc(T.momKicker) + "</p></div><h3>" + T.momTitulo + '</h3><p class="mbody">' + esc(T.momCuerpo) + '</p><ul class="mtips' + ((TIPS.length - 1) % 3 === 1 || TIPS.length === 3 ? " dos" : "") + '">' +
   TIPS.map(([ic, b, t]) => '<li class="mt' + (ic === "music" ? " music" : "") + '"><span class="mt-ic">' + (MOM_IC[ic] || "") + '</span><span class="mt-tx"><b>' + esc(b) + "</b><span>" + esc(t) + "</span></span>" + (ic === "music" ? '<a class="sp" href="' + esc(SPOTIFY) + '" target="_blank" rel="noopener" aria-label="Abrir Spotify para poner música" data-mtsp>' + IC.playS + "Abrir Spotify</a>" : "") + "</li>").join("") +

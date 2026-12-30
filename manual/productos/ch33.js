@@ -1,4 +1,4 @@
-import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=b4cfff137d';
+import { manta, mover, herrajes, paso as P_, textos, marca, MATS, estadio, circulo, cil, perfil, agujero, regaton, esparrago, allen, idsAllen, REG, R_CANO } from './_estimado.js?v=b154db12b7';
 
 const CH = 2, L_PIE = 90, L_CANO = 265;
 const Z1 = REG + L_PIE, Z2 = Z1 + CH + L_CANO, Z3 = Z2 + CH + L_CANO;   // chapa de abajo, del medio y redonda
